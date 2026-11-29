@@ -239,7 +239,13 @@ struct StatisticsAvatarView: View {
 struct StatisticsPreviewClient: NetworkClient {
     func send(request: NetworkRequest) async throws -> Data {
         let users: [[String: Any]] = [
-            ["id": "1", "name": "Алиса", "description": "Коллекционирую цифровое искусство.", "nfts": ["1", "2", "3", "4", "5"]],
+            [
+                "id": "1",
+                "name": "Алиса",
+                "description": "Коллекционирую цифровое искусство.",
+                "website": "https://example.com",
+                "nfts": ["1", "2", "3", "4", "5"]
+            ],
             ["id": "2", "name": "Марк", "nfts": ["6", "7", "8"]],
             ["id": "3", "name": "София", "nfts": ["9", "10"]],
             ["id": "4", "name": "Лев", "nfts": ["11"]],

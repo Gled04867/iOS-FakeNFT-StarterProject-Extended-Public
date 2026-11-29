@@ -50,6 +50,7 @@
 		F17E9D3C452A4DD49EA10016 /* UserByIdRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */; };
 		F17E9D3C452A4DD49EA10017 /* StatisticsUserDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */; };
 		F17E9D3C452A4DD49EA10018 /* StatisticsUserDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */; };
+		F17E9D3C452A4DD49EA10019 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10009 /* WebView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -114,6 +115,7 @@
 		F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserByIdRequest.swift; sourceTree = "<group>"; };
 		F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsUserDetailsView.swift; sourceTree = "<group>"; };
 		F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsUserDetailsViewModel.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10009 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -288,6 +290,7 @@
 				ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */,
 				ABC5E1C82C3203E9002B4068 /* NftDetails */,
 				F17E9D3C452A4DD49EA10021 /* Statistics */,
+				F17E9D3C452A4DD49EA10009 /* WebView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -492,6 +495,7 @@
 				F17E9D3C452A4DD49EA10016 /* UserByIdRequest.swift in Sources */,
 				F17E9D3C452A4DD49EA10017 /* StatisticsUserDetailsView.swift in Sources */,
 				F17E9D3C452A4DD49EA10018 /* StatisticsUserDetailsViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA10019 /* WebView.swift in Sources */,
 				ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */,
 				ABC5E1A62C31F815002B4068 /* NetworkRequest.swift in Sources */,
 				ABC5E1D52C320446002B4068 /* NftDetailInput.swift in Sources */,
@@ -687,6 +691,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"iOS-FakeNFT-Extended/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS-FakeNFT-Extended/Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -715,6 +720,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"iOS-FakeNFT-Extended/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS-FakeNFT-Extended/Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

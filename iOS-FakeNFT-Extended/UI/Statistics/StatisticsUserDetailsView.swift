@@ -52,6 +52,12 @@ struct StatisticsUserDetailsView: View {
                         .font(.footnote)
                 }
 
+                if let website = user.websiteURL {
+                    websiteLink(to: website)
+                        .padding(.top, 8)
+                        .padding(.bottom, 36)
+                }
+
                 Text("Statistics.user.collection \(user.nfts.count)")
                     .font(.body.bold())
             }
@@ -59,6 +65,29 @@ struct StatisticsUserDetailsView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 20)
         }
+    }
+
+    private func websiteLink(to url: URL) -> some View {
+        NavigationLink {
+            WebView(url: url)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar(.hidden, for: .tabBar)
+        } label: {
+            Text("Statistics.user.website")
+                .font(.subheadline)
+                .tracking(-0.24)
+                .foregroundStyle(Color(.ypBlack))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .contentShape(.rect(cornerRadius: 16))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16)
+                        .strokeBorder(Color(.ypBlack), lineWidth: 1)
+                }
+        }
+        .buttonStyle(.plain)
     }
 }
 
