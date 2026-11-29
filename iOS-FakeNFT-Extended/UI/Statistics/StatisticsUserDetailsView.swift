@@ -5,8 +5,10 @@ struct StatisticsUserDetailsView: View {
     @State private var viewModel: StatisticsUserDetailsViewModel
     @State private var retryCount = 0
     @ScaledMetric(relativeTo: .title2) private var avatarSize = 70.0
+    private let nftService: NftService
 
-    init(userID: String, usersService: UsersService) {
+    init(userID: String, usersService: UsersService, nftService: NftService) {
+        self.nftService = nftService
         _viewModel = State(initialValue: StatisticsUserDetailsViewModel(userID: userID, usersService: usersService))
     }
 
@@ -58,8 +60,19 @@ struct StatisticsUserDetailsView: View {
                         .padding(.bottom, 36)
                 }
 
-                Text("Statistics.user.collection \(user.nfts.count)")
-                    .font(.body.bold())
+                NavigationLink {
+                    StatisticsCollectionView(nftIDs: user.nfts, nftService: nftService)
+                } label: {
+                    HStack {
+                        Text("Statistics.user.collection \(user.nfts.count)")
+                            .font(.body.bold())
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.forward")
+                            .font(.system(size: 14, weight: .semibold))
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
@@ -93,10 +106,12 @@ struct StatisticsUserDetailsView: View {
 
 #if DEBUG
 #Preview("Карточка пользователя") {
+    let networkClient = StatisticsPreviewClient()
     NavigationStack {
         StatisticsUserDetailsView(
             userID: "1",
-            usersService: UsersService(networkClient: StatisticsPreviewClient())
+            usersService: UsersService(networkClient: networkClient),
+            nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl())
         )
     }
 }

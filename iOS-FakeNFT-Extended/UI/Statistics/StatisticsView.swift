@@ -7,9 +7,11 @@ struct StatisticsView: View {
     @State private var showsSortOptions = false
     @State private var selectedUserID: String?
     private let usersService: UsersService
+    private let nftService: NftService
 
-    init(usersService: UsersService) {
+    init(usersService: UsersService, nftService: NftService) {
         self.usersService = usersService
+        self.nftService = nftService
         _viewModel = State(initialValue: StatisticsViewModel(usersService: usersService))
     }
 
@@ -20,7 +22,7 @@ struct StatisticsView: View {
             content
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationDestination(item: $selectedUserID) { id in
-                    StatisticsUserDetailsView(userID: id, usersService: usersService)
+                    StatisticsUserDetailsView(userID: id, usersService: usersService, nftService: nftService)
                 }
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -233,11 +235,33 @@ struct StatisticsAvatarView: View {
 
 #if DEBUG
 #Preview("Статистика") {
-    StatisticsView(usersService: UsersService(networkClient: StatisticsPreviewClient()))
+    let networkClient = StatisticsPreviewClient()
+    StatisticsView(
+        usersService: UsersService(networkClient: networkClient),
+        nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl())
+    )
 }
 
 struct StatisticsPreviewClient: NetworkClient {
     func send(request: NetworkRequest) async throws -> Data {
+        if let request = request as? NFTRequest {
+            let names: [String: String] = [
+                "1": "Archie",
+                "2": "Emma",
+                "3": "Stella",
+                "4": "Toast",
+                "5": "Zeus"
+            ]
+            let payload: [String: Any] = [
+                "id": request.id,
+                "name": names[request.id] ?? "NFT \(request.id)",
+                "images": [String](),
+                "rating": 2,
+                "price": 1.78
+            ]
+            return try JSONSerialization.data(withJSONObject: payload)
+        }
+
         let users: [[String: Any]] = [
             [
                 "id": "1",
