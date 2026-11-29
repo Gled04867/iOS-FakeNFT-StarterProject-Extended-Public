@@ -44,6 +44,7 @@
 		ABC5E1EB2C32084F002B4068 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E1E92C32084F002B4068 /* Localizable.strings */; };
 		C0125E5130B876E9009DE0D5 /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0125E5030B876E4009DE0D5 /* ProfileService.swift */; };
 		C0125E5630B89832009DE0D5 /* ProfileRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0125E5530B89830009DE0D5 /* ProfileRequests.swift */; };
+		C0125E5830BB4F1A009DE0D5 /* GetNftsRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0125E5730BB4F18009DE0D5 /* GetNftsRequest.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -102,12 +103,14 @@
 		ABC5E1EA2C32084F002B4068 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C0125E5030B876E4009DE0D5 /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
 		C0125E5530B89830009DE0D5 /* ProfileRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequests.swift; sourceTree = "<group>"; };
+		C0125E5730BB4F18009DE0D5 /* GetNftsRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNftsRequest.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C0125E0230ADFD10009DE0D5 /* Profile */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Profile; sourceTree = "<group>"; };
 		C0125E2F30B73442009DE0D5 /* Profile */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Profile; sourceTree = "<group>"; };
 		C0125E4C30B73D0F009DE0D5 /* ViewModels */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ViewModels; sourceTree = "<group>"; };
+		C0125E5C30BB5280009DE0D5 /* Nft */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Nft; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -265,6 +268,7 @@
 		ABC5E1AC2C31FB6C002B4068 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				C0125E5730BB4F18009DE0D5 /* GetNftsRequest.swift */,
 				C0125E5530B89830009DE0D5 /* ProfileRequests.swift */,
 				ABC5E1B12C31FBD4002B4068 /* ExampleRequest.swift */,
 				ABC5E1AD2C31FB7F002B4068 /* NftByIdRequest.swift */,
@@ -276,6 +280,7 @@
 		ABC5E1B32C31FC03002B4068 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				C0125E5C30BB5280009DE0D5 /* Nft */,
 				C0125E0230ADFD10009DE0D5 /* Profile */,
 				ABC5E16D2C31F5AF002B4068 /* ContentView.swift */,
 				ABC5E1B42C31FC57002B4068 /* TabBarView.swift */,
@@ -339,6 +344,7 @@
 				C0125E0230ADFD10009DE0D5 /* Profile */,
 				C0125E2F30B73442009DE0D5 /* Profile */,
 				C0125E4C30B73D0F009DE0D5 /* ViewModels */,
+				C0125E5C30BB5280009DE0D5 /* Nft */,
 			);
 			name = "iOS-FakeNFT-Extended";
 			packageProductDependencies = (
@@ -491,6 +497,7 @@
 				C0125E5630B89832009DE0D5 /* ProfileRequests.swift in Sources */,
 				ABC5E1B22C31FBD4002B4068 /* ExampleRequest.swift in Sources */,
 				ABC5E1CD2C32040C002B4068 /* NftImageCollectionViewCell.swift in Sources */,
+				C0125E5830BB4F1A009DE0D5 /* GetNftsRequest.swift in Sources */,
 				ABC5E1A82C31FA90002B4068 /* DateFormatters+Presets.swift in Sources */,
 				ABC5E1D12C32042C002B4068 /* NftDetailPresenter.swift in Sources */,
 				ABC5E1B02C31FB90002B4068 /* RequestConstants.swift in Sources */,
