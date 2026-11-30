@@ -27,15 +27,6 @@ class ProfileService: ProfileServiceProtocol {
         
         let request = GetProfileRequest(id: profileId)
         return try await networkClient.send(request: request)
-       /* return UserProfile(
-                    id: "1",
-                    name: "Студентус Практикумс",
-                    avatar: "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/574.jpg",
-                    description: "Дизайнер из Казани, люблю цифровое искусство и бейглы...",
-                    website: "https://practicum.yandex.ru/async-python/",
-                    nfts: [],
-                    likes: []
-                )*/
     }
     
     func updateProfile(name: String, description: String, website: String, avatarUrl: String?) async throws -> UserProfile {
