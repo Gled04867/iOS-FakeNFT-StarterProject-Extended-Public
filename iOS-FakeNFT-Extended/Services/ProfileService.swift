@@ -17,7 +17,7 @@ class ProfileService: ProfileServiceProtocol {
     
     private let networkClient: NetworkClient
     
-    private let profileId = "431a48d1-40cf-4242-9b09-492dc61af689"
+    private let profileId = ""
     
     init(networkClient: NetworkClient) {
             self.networkClient = networkClient
