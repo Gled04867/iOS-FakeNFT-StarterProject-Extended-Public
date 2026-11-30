@@ -13,6 +13,8 @@ final class ServicesAssembly {
     ) {
         self.networkClient = networkClient
         self.nftStorage = nftStorage
+        
+        
     }
 
     var nftService: NftService {

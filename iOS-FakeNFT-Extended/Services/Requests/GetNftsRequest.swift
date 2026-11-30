@@ -8,6 +8,8 @@ import Foundation
 
 struct GetNftsRequest: NetworkRequest {
     var endpoint: URL? {
-        URL(string: "https://d5dn3j2ouj72b0ejt1jg.apigw.yandexcloud.net/api/v1/nft?page=1&size=10")
-            }
-        }
+        URL(string: "https://d5dn3j2ouj72b0ejt1jg.apigw.yandexcloud.net/api/v1/nft/")
+    }
+    var httpMethod: HttpMethod { .get }
+    var dto: Encodable? { nil }
+}

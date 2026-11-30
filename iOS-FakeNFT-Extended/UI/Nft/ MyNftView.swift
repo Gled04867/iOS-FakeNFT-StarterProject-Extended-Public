@@ -7,15 +7,14 @@
 import SwiftUI
 
 struct MyNftView: View {
-    @StateObject private var viewModel: MyNftViewModel
+    @State private var viewModel: MyNftViewModel
     @Environment(\.dismiss) private var dismiss
     
+    @State private var isSortDialogPresented = false
+    
     init(myNftIds: [String], services: ServicesAssembly) {
-        _viewModel = StateObject(wrappedValue: MyNftViewModel(
-            myNftIds: myNftIds,
-            services: services
-        ))
-    }
+            _viewModel = State(initialValue: MyNftViewModel(myNftIds: myNftIds, services: services))
+        }
     
     var body: some View {
         NavigationStack {
@@ -51,6 +50,28 @@ struct MyNftView: View {
                             .foregroundColor(.blackDay)
                     }
                 }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isSortDialogPresented = true
+                    } label: {
+                        Image(systemName: "line.3.horizontal.decrease")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(.blackDay)
+                    }
+                }
+            }
+            .confirmationDialog("Сортировка", isPresented: $isSortDialogPresented) {
+                Button("По цене") {
+                    viewModel.currentSort = .byPrice
+                }
+                Button("По рейтингу") {
+                    viewModel.currentSort = .byRating
+                }
+                Button("По названию") {
+                    viewModel.currentSort = .byName
+                }
+                Button("Закрыть", role: .cancel) {}
             }
             .task {
                 await viewModel.loadNfts()
