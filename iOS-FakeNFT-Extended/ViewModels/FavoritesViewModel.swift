@@ -5,14 +5,19 @@
 //  Created by Наринэ  Овсепян on 29.11.2026.
 //
 import Foundation
-import SwiftUI
+import Observation
 
+@Observable
 @MainActor
-class FavoritesViewModel: ObservableObject {
-    @Published var nfts: [Nft] = []
+class FavoritesViewModel {
+  /*  @Published var nfts: [Nft] = []
     @Published var isLoading = false
-    @Published var errorMessage: String?
+    @Published var errorMessage: String?*/
     
+    
+    var nfts: [Nft] = []
+    var isLoading = false
+    var errorMessage: String?
     // Массив ID избранных NFT (из профиля)
     let likedIds: [String]
     
