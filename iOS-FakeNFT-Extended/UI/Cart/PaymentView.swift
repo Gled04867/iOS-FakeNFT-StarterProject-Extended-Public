@@ -1,0 +1,138 @@
+import SwiftUI
+
+struct PaymentView: View {
+    let viewModel: PaymentViewModel
+
+    private let columns = [
+        GridItem(.flexible(), spacing: 8),
+        GridItem(.flexible(), spacing: 8)
+    ]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            paymentPanel
+        }
+        .background(Color.ypWhite)
+        .navigationTitle(Text("Payment.title"))
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            if viewModel.state == .idle {
+                await viewModel.loadCurrencies()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch viewModel.state {
+        case .idle, .loading:
+            ProgressView()
+
+        case .loaded:
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 8) {
+                    ForEach(viewModel.currencies) { currency in
+                        currencyCell(currency)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 16)
+            }
+
+        case .empty:
+            Text("Payment.empty")
+
+        case .error:
+            VStack(spacing: 16) {
+                Text("Error.network")
+                Button("Error.repeat") {
+                    Task { await viewModel.loadCurrencies() }
+                }
+            }
+        }
+    }
+
+    private func currencyCell(_ currency: Currency) -> some View {
+        let isSelected = viewModel.selectedCurrencyID == currency.id
+        let shape = RoundedRectangle(cornerRadius: 12)
+
+        return Button {
+            viewModel.selectCurrency(id: currency.id)
+        } label: {
+            HStack(spacing: 4) {
+                AsyncImage(url: currency.imageURL) { image in
+                    image.resizable().scaledToFit()
+                } placeholder: {
+                    Color.blackUniversal
+                }
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(currency.title.replacingOccurrences(of: "_", with: " "))
+                        .foregroundStyle(Color.ypBlack)
+                    Text(ticker(for: currency))
+                        .foregroundStyle(Color.greenUniversal)
+                }
+                .font(.system(size: 13))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.ypLightGray, in: shape)
+            .overlay {
+                if isSelected {
+                    shape.strokeBorder(Color.ypBlack, lineWidth: 1)
+                }
+            }
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private func ticker(for currency: Currency) -> String {
+        switch currency.name.uppercased() {
+        case "BITCOIN": "BTC"
+        case "DOGECOIN": "DOGE"
+        case "ETHEREUM": "ETH"
+        default: currency.name
+        }
+    }
+
+    private var paymentPanel: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Payment.terms.notice")
+                .foregroundStyle(Color.ypBlack)
+
+            Text("Payment.terms.link")
+                .foregroundStyle(Color.blueUniversal)
+
+            Text("Payment.pay")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Color.whiteUniversal)
+                .frame(maxWidth: .infinity, minHeight: 60)
+                .background(Color.blackUniversal, in: RoundedRectangle(cornerRadius: 16))
+                .padding(.top, 14)
+        }
+        .font(.system(size: 13))
+        .padding(16)
+        .background(Color.ypLightGray, in: RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+#Preview {
+    let services = ServicesAssembly(
+        networkClient: DefaultNetworkClient(),
+        nftStorage: NftStorageImpl()
+    )
+
+    NavigationStack {
+        PaymentView(
+            viewModel: PaymentViewModel(currencyService: services.currencyService)
+        )
+    }
+}

@@ -17,3 +17,8 @@
 "Cart.remove.confirm" = "Удалить";
 "Cart.remove.cancel" = "Отмена";
 "Cart.remove.return" = "Вернуться";
+"Payment.title" = "Выберите способ оплаты";
+"Payment.empty" = "Нет доступных валют";
+"Payment.terms.notice" = "Совершая покупку, вы соглашаетесь с условиями";
+"Payment.terms.link" = "Пользовательского соглашения";
+"Payment.pay" = "Оплатить";
