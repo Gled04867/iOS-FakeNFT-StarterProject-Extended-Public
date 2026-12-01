@@ -18,6 +18,8 @@ struct PaymentView: View {
         .background(Color.ypWhite)
         .navigationTitle(Text("Payment.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .toolbar(.hidden, for: .tabBar)
         .task {
             if viewModel.state == .idle {
                 await viewModel.loadCurrencies()

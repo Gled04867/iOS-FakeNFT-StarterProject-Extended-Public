@@ -3,13 +3,23 @@ import SwiftUI
 struct CartTabView: View {
     @Environment(ServicesAssembly.self) private var services
     @State private var viewModel: CartViewModel?
+    @State private var paymentViewModel: PaymentViewModel?
+    @State private var isPaymentPresented = false
 
     var body: some View {
-        Group {
-            if let viewModel {
-                CartView(viewModel: viewModel)
-            } else {
-                ProgressView()
+        NavigationStack {
+            Group {
+                if let viewModel {
+                    CartView(viewModel: viewModel, onPayTap: openPayment)
+                } else {
+                    ProgressView()
+                }
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(isPresented: $isPaymentPresented) {
+                if let paymentViewModel {
+                    PaymentView(viewModel: paymentViewModel)
+                }
             }
         }
         .task {
@@ -17,5 +27,10 @@ struct CartTabView: View {
                 viewModel = CartViewModel(cartService: services.cartService)
             }
         }
+    }
+
+    private func openPayment() {
+        paymentViewModel = PaymentViewModel(currencyService: services.currencyService)
+        isPaymentPresented = true
     }
 }

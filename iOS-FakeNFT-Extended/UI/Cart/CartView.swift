@@ -3,6 +3,7 @@ import SwiftUI
 struct CartView: View {
 
     let viewModel: CartViewModel
+    let onPayTap: () -> Void
 
     @AppStorage("Cart.sortOption") private var sortOption: CartViewModel.SortOption = .name
     @State private var isSortSheetPresented = false
@@ -62,7 +63,7 @@ struct CartView: View {
             CartPaymentPanel(
                 nftCount: viewModel.nftCount,
                 totalPrice: viewModel.totalPrice,
-                onPayTap: {}
+                onPayTap: onPayTap
             )
         }
     }
