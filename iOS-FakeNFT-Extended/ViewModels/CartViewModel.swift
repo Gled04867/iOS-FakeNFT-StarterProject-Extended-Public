@@ -4,6 +4,7 @@ import Observation
 @Observable
 @MainActor
 final class CartViewModel {
+
     enum State {
         case loading
         case loaded
@@ -11,17 +12,17 @@ final class CartViewModel {
         case error
     }
 
+    enum SortOption: String {
+        case name
+        case price
+        case rating
+    }
+
     private(set) var state: State = .loading
     private(set) var nfts: [Nft] = []
 
     var nftCount: Int {
         nfts.count
-    }
-    
-    var nftsSortedByName: [Nft] {
-        nfts.sorted {
-            $0.name.localizedStandardCompare($1.name) == .orderedAscending
-        }
     }
 
     var totalPrice: Double {
@@ -38,6 +39,7 @@ final class CartViewModel {
         if nfts.isEmpty {
             state = .loading
         }
+
         do {
             nfts = try await cartService.loadCartNfts()
             state = nfts.isEmpty ? .empty : .loaded
@@ -47,6 +49,19 @@ final class CartViewModel {
             return
         } catch {
             state = .error
+        }
+    }
+
+    func sortedNfts(by option: SortOption) -> [Nft] {
+        switch option {
+        case .name:
+            return nfts.sorted {
+                $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+        case .price:
+            return nfts.sorted { $0.price < $1.price }
+        case .rating:
+            return nfts.sorted { $0.rating > $1.rating }
         }
     }
 }

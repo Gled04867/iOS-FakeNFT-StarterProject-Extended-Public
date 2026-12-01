@@ -8,3 +8,8 @@
 "Tab.cart" = "Корзина";
 "Cart.pay" = "К оплате";
 "Cart.empty" = "Корзина пуста";
+"Cart.sort.title" = "Сортировка";
+"Cart.sort.price" = "По цене";
+"Cart.sort.rating" = "По рейтингу";
+"Cart.sort.name" = "По названию";
+"Cart.sort.close" = "Закрыть";
