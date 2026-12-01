@@ -17,8 +17,6 @@ final class CollectionViewModel {
     let collection: NftCollection
     let nftService: NftService
 
-    private var loadingTask: Task<Void, Never>?
-
     init(
         collection: NftCollection,
         nftService: NftService
@@ -28,15 +26,6 @@ final class CollectionViewModel {
     }
 
     // MARK: - Public Methods
-    func startLoadingCollectionData() {
-        guard loadingTask == nil else { return }
-
-        loadingTask = Task {
-            await loadCollectionData()
-            loadingTask = nil
-        }
-    }
-
     func loadCollectionData() async {
         guard !isLoading else { return }
 
@@ -57,11 +46,11 @@ final class CollectionViewModel {
         }
     }
 
-    func retryLoading() {
+    func retryLoading() async {
         guard error != nil else { return }
 
         error = nil
-        startLoadingCollectionData()
+        await loadCollectionData()
     }
 
     func clearError() {

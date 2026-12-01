@@ -106,7 +106,7 @@ struct CollectionView: View {
                     collection: collection,
                     nftService: service.nftService
                 )
-                viewModel?.startLoadingCollectionData()
+                await viewModel?.loadCollectionData()
             }
         }
         .alert(
@@ -114,7 +114,9 @@ struct CollectionView: View {
             isPresented: $isErrorAlertPresented
         ) {
             Button("Repeat.word") {
-                viewModel?.retryLoading()
+                Task {
+                    await viewModel?.retryLoading()
+                }
             }
 
             Button("Cancel.word", role: .cancel) {
