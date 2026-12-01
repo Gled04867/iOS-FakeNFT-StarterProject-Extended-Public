@@ -19,6 +19,9 @@
 		336BE9C930B599BD001975EF /* CartNftCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9C830B599BD001975EF /* CartNftCell.swift */; };
 		336BE9CB30B59CDE001975EF /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9CA30B59CDE001975EF /* CartView.swift */; };
 		336BE9CD30B59D3F001975EF /* CartTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9CC30B59D3F001975EF /* CartTabView.swift */; };
+		33B2B01C30BEE515000613A7 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B01B30BEE515000613A7 /* Currency.swift */; };
+		33B2B01E30BEE52B000613A7 /* CurrenciesRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */; };
+		33B2B02030BEE567000613A7 /* CurrencyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B01F30BEE567000613A7 /* CurrencyService.swift */; };
 		ABC5E16C2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */; };
 		ABC5E16E2C31F5AF002B4068 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E16D2C31F5AF002B4068 /* ContentView.swift */; };
 		ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E16F2C31F5AF002B4068 /* Assets.xcassets */; };
@@ -86,6 +89,9 @@
 		336BE9C830B599BD001975EF /* CartNftCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartNftCell.swift; sourceTree = "<group>"; };
 		336BE9CA30B59CDE001975EF /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
 		336BE9CC30B59D3F001975EF /* CartTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartTabView.swift; sourceTree = "<group>"; };
+		33B2B01B30BEE515000613A7 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
+		33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrenciesRequest.swift; sourceTree = "<group>"; };
+		33B2B01F30BEE567000613A7 /* CurrencyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyService.swift; sourceTree = "<group>"; };
 		ABC5E1682C31F5AF002B4068 /* iOS-FakeNFT-Extended.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "iOS-FakeNFT-Extended.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS_FakeNFT_ExtendedApp.swift; sourceTree = "<group>"; };
 		ABC5E16D2C31F5AF002B4068 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -274,6 +280,7 @@
 			children = (
 				ABC5E1A02C31F6D7002B4068 /* Nft.swift */,
 				336BE9B830B436AF001975EF /* Order.swift */,
+				33B2B01B30BEE515000613A7 /* Currency.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -295,6 +302,7 @@
 				ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */,
 				336BE9BC30B43A32001975EF /* OrderService.swift */,
 				336BE9BE30B44B94001975EF /* CartService.swift */,
+				33B2B01F30BEE567000613A7 /* CurrencyService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -306,6 +314,7 @@
 				ABC5E1AD2C31FB7F002B4068 /* NftByIdRequest.swift */,
 				ABC5E1AF2C31FB90002B4068 /* RequestConstants.swift */,
 				336BE9BA30B43954001975EF /* OrderRequest.swift */,
+				33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -506,8 +515,10 @@
 				ABC5E1DD2C3204DC002B4068 /* CellsReusingUtils.swift in Sources */,
 				336BE9BF30B44B94001975EF /* CartService.swift in Sources */,
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
+				33B2B01E30BEE52B000613A7 /* CurrenciesRequest.swift in Sources */,
 				ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */,
 				ABC5E1A62C31F815002B4068 /* NetworkRequest.swift in Sources */,
+				33B2B01C30BEE515000613A7 /* Currency.swift in Sources */,
 				336BE9C530B596ED001975EF /* RatingView.swift in Sources */,
 				ABC5E1D52C320446002B4068 /* NftDetailInput.swift in Sources */,
 				ABC5E16E2C31F5AF002B4068 /* ContentView.swift in Sources */,
@@ -523,6 +534,7 @@
 				336BE9C230B58AE2001975EF /* CartViewModel.swift in Sources */,
 				336BE9CD30B59D3F001975EF /* CartTabView.swift in Sources */,
 				ABC5E16C2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift in Sources */,
+				33B2B02030BEE567000613A7 /* CurrencyService.swift in Sources */,
 				336BE9C730B59996001975EF /* Nft+Mock.swift in Sources */,
 				ABC5E1CB2C3203FC002B4068 /* NftDetailCellModel.swift in Sources */,
 				336BE9C930B599BD001975EF /* CartNftCell.swift in Sources */,

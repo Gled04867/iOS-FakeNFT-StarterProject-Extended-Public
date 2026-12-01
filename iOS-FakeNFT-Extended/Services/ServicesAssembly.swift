@@ -29,4 +29,8 @@ final class ServicesAssembly {
     var cartService: CartService {
         CartServiceImpl(orderService: orderService, nftService: nftService)
     }
+    
+    var currencyService: CurrencyService {
+        CurrencyServiceImpl(networkClient: networkClient)
+    }
 }
