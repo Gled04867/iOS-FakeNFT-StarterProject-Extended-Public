@@ -2,6 +2,7 @@ import Foundation
 
 protocol CartService: Sendable {
     func loadCartNfts() async throws -> [Nft]
+    func removeNft(id: String) async throws
 }
 
 actor CartServiceImpl: CartService {
@@ -16,6 +17,15 @@ actor CartServiceImpl: CartService {
     func loadCartNfts() async throws -> [Nft] {
         let order = try await orderService.loadOrder()
         return try await loadNfts(ids: order.nfts)
+    }
+
+    func removeNft(id: String) async throws {
+        let order = try await orderService.loadOrder()
+        guard order.nfts.contains(id) else { return }
+        let updatedOrder = try await orderService.updateOrder(nftIDs: order.nfts.filter { $0 != id })
+        guard !updatedOrder.nfts.contains(id) else {
+            throw NetworkClientError.incorrectRequest("The NFT is still in the order")
+        }
     }
 
     private func loadNfts(ids: [String]) async throws -> [Nft] {

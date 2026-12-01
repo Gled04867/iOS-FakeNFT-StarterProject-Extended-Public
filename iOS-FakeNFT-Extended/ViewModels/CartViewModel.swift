@@ -20,6 +20,8 @@ final class CartViewModel {
 
     private(set) var state: State = .loading
     private(set) var nfts: [Nft] = []
+    private(set) var isRemovingNft = false
+    private(set) var isLoadingCart = false
 
     var nftCount: Int {
         nfts.count
@@ -36,6 +38,10 @@ final class CartViewModel {
     }
 
     func loadCart() async {
+        guard !isLoadingCart, !isRemovingNft else { return }
+        isLoadingCart = true
+        defer { isLoadingCart = false }
+
         if nfts.isEmpty {
             state = .loading
         }
@@ -50,6 +56,16 @@ final class CartViewModel {
         } catch {
             state = .error
         }
+    }
+
+    func removeNft(id: String) async throws {
+        guard !isLoadingCart, !isRemovingNft else { return }
+        isRemovingNft = true
+        defer { isRemovingNft = false }
+
+        try await cartService.removeNft(id: id)
+        nfts.removeAll { $0.id == id }
+        state = nfts.isEmpty ? .empty : .loaded
     }
 
     func sortedNfts(by option: SortOption) -> [Nft] {

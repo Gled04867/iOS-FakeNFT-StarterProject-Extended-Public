@@ -6,6 +6,9 @@ struct CartView: View {
 
     @AppStorage("Cart.sortOption") private var sortOption: CartViewModel.SortOption = .name
     @State private var isSortSheetPresented = false
+    @State private var nftPendingRemoval: Nft?
+    @State private var nftToRemove: Nft?
+    @State private var showRemovalError = false
 
     var body: some View {
         content
@@ -16,6 +19,14 @@ struct CartView: View {
                 sortSheet
                     .presentationDetents([.height(240)])
                     .presentationDragIndicator(.hidden)
+            }
+            .fullScreenCover(item: $nftPendingRemoval, onDismiss: removeConfirmedNft) { nft in
+                removalConfirmation(for: nft)
+                    .presentationBackground(.clear)
+            }
+            .alert("Error.network", isPresented: $showRemovalError) {
+                Button("Error.repeat", action: removeConfirmedNft)
+                Button("Cart.remove.cancel", role: .cancel) { nftToRemove = nil }
             }
     }
 
@@ -37,7 +48,8 @@ struct CartView: View {
 
     private var nftList: some View {
         List(viewModel.sortedNfts(by: sortOption), id: \.id) { nft in
-            CartNftCell(nft: nft, onDeleteTap: {})
+            CartNftCell(nft: nft) { nftPendingRemoval = nft }
+                .disabled(viewModel.isLoadingCart || viewModel.isRemovingNft)
                 .listRowInsets(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
                 .listRowSeparator(.hidden)
         }
@@ -52,6 +64,68 @@ struct CartView: View {
                 totalPrice: viewModel.totalPrice,
                 onPayTap: {}
             )
+        }
+    }
+
+    private func removalConfirmation(for nft: Nft) -> some View {
+        VStack(spacing: 12) {
+            AsyncImage(url: nft.imagesURL.first) { image in
+                image.resizable().scaledToFill()
+            } placeholder: {
+                Color.ypLightGray
+            }
+            .frame(width: 108, height: 108)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+
+            Text("Cart.remove.confirmation")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundStyle(Color.ypBlack)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 200)
+                .accessibilityAddTraits(.isHeader)
+
+            HStack(spacing: 8) {
+                removalButton("Cart.remove.confirm", color: .redUniversal, role: .destructive) {
+                    nftToRemove = nft
+                    nftPendingRemoval = nil
+                }
+                removalButton("Cart.remove.return", color: .whiteUniversal, role: .cancel) {
+                    nftPendingRemoval = nil
+                }
+            }
+            .frame(maxWidth: 260)
+            .padding(.top, 8)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.regularMaterial, ignoresSafeAreaEdges: .all)
+    }
+
+    private func removalButton(
+        _ title: LocalizedStringKey,
+        color: Color,
+        role: ButtonRole,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(role: role, action: action) {
+            Text(title)
+                .font(.system(size: 17, weight: .regular))
+                .foregroundStyle(color)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Color.blackUniversal, in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func removeConfirmedNft() {
+        guard let nftToRemove else { return }
+        Task {
+            do {
+                try await viewModel.removeNft(id: nftToRemove.id)
+                self.nftToRemove = nil
+            } catch {
+                showRemovalError = true
+            }
         }
     }
 

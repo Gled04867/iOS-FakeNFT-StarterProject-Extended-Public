@@ -13,3 +13,7 @@
 "Cart.sort.rating" = "По рейтингу";
 "Cart.sort.name" = "По названию";
 "Cart.sort.close" = "Закрыть";
+"Cart.remove.confirmation" = "Вы уверены, что хотите удалить объект из корзины?";
+"Cart.remove.confirm" = "Удалить";
+"Cart.remove.cancel" = "Отмена";
+"Cart.remove.return" = "Вернуться";
