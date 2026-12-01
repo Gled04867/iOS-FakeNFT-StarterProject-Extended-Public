@@ -10,7 +10,7 @@ struct GetProfileRequest: NetworkRequest {
     let id: String
     
     var endpoint: URL? {
-        URL(string: "https://d5dn3j2ouj72b0ejucbl.apigw.yandexcloud.net/api/v1/profile/1")
+        URL(string: "\(RequestConstants.baseURL)/api/v1/profile/1")
             }
         }
 
@@ -19,7 +19,7 @@ struct UpdateProfileRequest: NetworkRequest {
     let dto: Encodable?
     
     var endpoint: URL? {
-        URL(string: "https://d5dn3j2ouj72b0ejucbl.apigw.yandexcloud.net/api/v1/profile/1")
+        URL(string: "\(RequestConstants.baseURL)/api/v1/profile/1")
     }
     var httpMethod: HttpMethod { .put }
     var contentType: String { "application/x-www-form-urlencoded" }
