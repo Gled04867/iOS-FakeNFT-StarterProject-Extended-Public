@@ -17,6 +17,12 @@ final class CartViewModel {
     var nftCount: Int {
         nfts.count
     }
+    
+    var nftsSortedByName: [Nft] {
+        nfts.sorted {
+            $0.name.localizedStandardCompare($1.name) == .orderedAscending
+        }
+    }
 
     var totalPrice: Double {
         nfts.reduce(0) { $0 + $1.price }
