@@ -95,6 +95,7 @@ struct CollectionView: View {
                     }
                 }
                 .toolbarBackground(.hidden, for: .navigationBar)
+                .toolbar(.hidden, for: .tabBar)
                 .ignoresSafeArea(edges: .top)
             } else {
                 ProgressView()
