@@ -29,22 +29,33 @@ struct UpdateProfileDto: Encodable {
     let description: String
     let website: String
     let avatar: String?
+    let likes: [String]?
     
     
     func toFormURLEncoded() -> Data? {
-        var components = URLComponents()
-        var queryItems: [URLQueryItem] = []
+        var components: [(String, String)] = [
+                    ("name", name),
+                    ("description", description),
+                    ("website", website)
+                ]
         
-        queryItems.append(URLQueryItem(name: "name", value: name))
-        queryItems.append(URLQueryItem(name: "description", value: description))
-        queryItems.append(URLQueryItem(name: "website", value: website))
+        if let avatar, !avatar.isEmpty {
+                    components.append(("avatar", avatar))
+                }
         
-        if let avatar = avatar, !avatar.isEmpty {
-            queryItems.append(URLQueryItem(name: "avatar", value: avatar))
+        if let likes {
+                    for id in likes {
+                        components.append(("likes", id))
+                    }
+                }
+        let body = components
+                    .map { "\(urlEncode($0.0))=\(urlEncode($0.1))" }
+                    .joined(separator: "&")
+
+                return Data(body.utf8)
+            }
+
+    private func urlEncode(_ string: String) -> String {
+            string.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? string
         }
-        
-        components.queryItems = queryItems
-        
-        return components.query?.data(using: .utf8)
     }
-}

@@ -66,8 +66,13 @@ struct FavoritesNftView: View {
                     ScrollView {
                         LazyVGrid(columns: columns, spacing: 16) {
                             ForEach(viewModel.nfts) { nft in
-                                FavoriteNftCardView(nft: nft) {
-                                    viewModel.unlikeNft(nft.id)
+                                FavoriteNftCardView(
+                                    nft: nft,
+                                    isLiked: viewModel.isLiked(nft.id)
+                                ) {
+                                    withAnimation(.easeInOut(duration: 0.25)) {
+                                        viewModel.unlikeNft(nft.id)
+                                    }
                                 }
                             }
                         }

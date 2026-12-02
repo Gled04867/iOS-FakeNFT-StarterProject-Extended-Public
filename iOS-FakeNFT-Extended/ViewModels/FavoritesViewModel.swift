@@ -10,22 +10,24 @@ import Observation
 @Observable
 @MainActor
 class FavoritesViewModel {
-  /*  @Published var nfts: [Nft] = []
-    @Published var isLoading = false
-    @Published var errorMessage: String?*/
+    /*  @Published var nfts: [Nft] = []
+     @Published var isLoading = false
+     @Published var errorMessage: String?*/
     
     
     var nfts: [Nft] = []
     var isLoading = false
     var errorMessage: String?
     // Массив ID избранных NFT (из профиля)
-    let likedIds: [String]
+    var likedIds: [String]
     
     private let nftService: NftService
+    private let profileService: ProfileServiceProtocol
     
     init(favoriteIds: [String], services: ServicesAssembly) {
         self.likedIds = favoriteIds
         self.nftService = services.nftService
+        self.profileService = services.profileService
     }
     
     func loadNfts() async {
@@ -60,8 +62,31 @@ class FavoritesViewModel {
         isLoading = false
     }
     
-    // Метод для удаления из избранного (если нужно будет реализовать)
+    func isLiked(_ id: String) -> Bool {
+        likedIds.contains(id)
+    }
+    
+    
+    // Метод для удаления из избранного
+    
     func unlikeNft(_ id: String) {
-        // Здесь будет вызов API для удаления лайка
+        guard likedIds.contains(id) else { return }
+        
+        let previousLikedIds = likedIds
+        likedIds.removeAll { $0 == id }
+        
+        Task { [weak self] in
+            guard let self else { return }
+            do {
+                let updatedProfile = try await self.profileService.updateLikes(likedIds)
+                self.likedIds = updatedProfile.likes
+                self.nfts.removeAll { $0.id == id }
+            } catch {
+                // 3. Откат при ошибке
+                self.likedIds = previousLikedIds
+                self.errorMessage = "Не удалось убрать из избранного"
+                print("❌ Ошибка снятия лайка: \(error)")
+            }
+        }
     }
 }
