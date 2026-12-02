@@ -14,7 +14,7 @@ struct TabBarView: View {
                 }
                 .backgroundStyle(.background)
 
-            StatisticsView(usersService: servicesAssembly.usersService)
+            StatisticsView(usersService: servicesAssembly.usersService, nftService: servicesAssembly.nftService)
                 .tabItem {
                     Label {
                         Text("Tab.statistics")

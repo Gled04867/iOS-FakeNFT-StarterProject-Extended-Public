@@ -1,7 +1,9 @@
 import Foundation
 
-protocol NftService {
+@MainActor
+protocol NftService: Sendable {
     func loadNft(id: String) async throws -> Nft
+    func loadNfts(ids: [String]) async throws -> [Nft]
 }
 
 @MainActor
@@ -24,5 +26,30 @@ final class NftServiceImpl: NftService {
         let nft: Nft = try await networkClient.send(request: request)
         await storage.saveNft(nft)
         return nft
+    }
+
+    func loadNfts(ids: [String]) async throws -> [Nft] {
+        try await withThrowingTaskGroup(of: (Int, Nft).self) { group in
+            let maxConcurrentRequests = 4
+            var results = Array<Nft?>(repeating: nil, count: ids.count)
+
+            for (index, id) in ids.enumerated() {
+                if index >= maxConcurrentRequests, let (finishedIndex, nft) = try await group.next() {
+                    results[finishedIndex] = nft
+                }
+
+                group.addTask {
+                    try Task.checkCancellation()
+                    return (index, try await self.loadNft(id: id))
+                }
+            }
+
+            for try await (index, nft) in group {
+                results[index] = nft
+            }
+
+            try Task.checkCancellation()
+            return results.compactMap { $0 }
+        }
     }
 }
