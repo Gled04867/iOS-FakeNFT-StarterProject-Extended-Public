@@ -7,6 +7,9 @@ struct OrderRequest: NetworkRequest {
 
     var formBody: Data? {
         guard let nftIDs else { return nil }
+        if nftIDs.isEmpty {
+            return Data()
+        }
         var components = URLComponents()
         components.queryItems = [URLQueryItem(name: "nfts", value: nftIDs.joined(separator: ","))]
         return components.percentEncodedQuery?.data(using: .utf8)
