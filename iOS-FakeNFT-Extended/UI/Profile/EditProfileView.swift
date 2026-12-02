@@ -102,7 +102,6 @@ struct EditProfileView: View {
                             .background(.lightGrey)
                             .cornerRadius(12)
                             .keyboardType(.URL)
-                        /*.autocapitalization(.none)*/
                             .textInputAutocapitalization(.never) // Отключает заглавные буквы
                         
                     }
@@ -146,39 +145,6 @@ struct EditProfileView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
-            
-            /*  .sheet(isPresented: $isPhotoDialogPresented) {
-             VStack(spacing: 20) {
-             Text("Фото профиля")
-             .font(.headline)
-             .foregroundColor(.secondary)
-             
-             Button("Изменить фото") {
-             inputUrl = viewModel.avatarUrl ?? ""
-             isPhotoDialogPresented = false
-             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-             isUrlAlertPresented = true
-             }
-             }
-             .font(.title3)
-             
-             Button("Удалить фото", role: .destructive) {
-             viewModel.avatarUrl = nil
-             isPhotoDialogPresented = false
-             }
-             .font(.title3)
-             .frame(maxWidth: .infinity)
-             .padding()
-             .background(Color(.systemGray5))
-             .cornerRadius(12)
-             /*.presentationDetents([.height(120)])*/
-             
-             Spacer()
-             }
-             .padding(.horizontal)
-             .padding(.top, 20)
-             .presentationDetents([.height(220)])
-             }*/
             .confirmationDialog("Фото профиля", isPresented: $isPhotoDialogPresented, titleVisibility: .visible) {
                 Button("Изменить фото") {
                     inputUrl = viewModel.avatarUrl ?? ""
@@ -208,7 +174,4 @@ struct EditProfileView: View {
         }
     }
 }
-/*#Preview {
-     EditProfileView()
-     }*/
     

@@ -42,16 +42,6 @@ class ProfileViewModel: ObservableObject {
                 }
                 
                 isLoading = false
-        
-        /*
-         do {
-         let service = ProfileService()
-                     self.profile = try await service.fetchProfile()
-                 } catch {
-                     print("Ошибка загрузки: \(error)")
-                 }
-             }
-         */
             }
     
     func openEditScreen() {
