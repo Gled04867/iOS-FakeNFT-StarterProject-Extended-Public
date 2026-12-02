@@ -6,13 +6,15 @@ struct TabBarView: View {
     
     var body: some View {
         TabView {
-            ProfileView(services: services)
-                .tabItem {
-                    Label(
-                        NSLocalizedString("Профиль", comment: ""),
-                        image: "profile_No_Active"
-                    )
-                }
+            NavigationStack {
+                ProfileView(services: services)
+            }
+            .tabItem {
+                Label(
+                    NSLocalizedString("Профиль", comment: ""),
+                    image: "profile_No_Active"
+                )
+            }
             
             TestCatalogView()
                 .tabItem {
