@@ -8,3 +8,17 @@
 "Tab.cart" = "Корзина";
 "Cart.pay" = "К оплате";
 "Cart.empty" = "Корзина пуста";
+"Cart.sort.title" = "Сортировка";
+"Cart.sort.price" = "По цене";
+"Cart.sort.rating" = "По рейтингу";
+"Cart.sort.name" = "По названию";
+"Cart.sort.close" = "Закрыть";
+"Cart.remove.confirmation" = "Вы уверены, что хотите удалить объект из корзины?";
+"Cart.remove.confirm" = "Удалить";
+"Cart.remove.cancel" = "Отмена";
+"Cart.remove.return" = "Вернуться";
+"Payment.title" = "Выберите способ оплаты";
+"Payment.empty" = "Нет доступных валют";
+"Payment.terms.notice" = "Совершая покупку, вы соглашаетесь с условиями";
+"Payment.terms.link" = "Пользовательского соглашения";
+"Payment.pay" = "Оплатить";

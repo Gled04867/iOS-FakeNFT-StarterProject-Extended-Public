@@ -1,6 +1,6 @@
 import Foundation
 
-struct Nft: Decodable, Sendable {
+struct Nft: Decodable, Identifiable, Sendable {
     let id: String
     let name: String
     let imagesURL: [URL]
