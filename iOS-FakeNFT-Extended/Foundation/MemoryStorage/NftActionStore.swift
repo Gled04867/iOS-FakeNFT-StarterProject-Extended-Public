@@ -19,6 +19,8 @@ final class NftActionStore {
 
     private var profile: Profile?
     private(set) var isLoading = false
+    private(set) var isUpdating = false
+    private(set) var hasLoaded = false
 
     init(
         orderService: OrderService,
@@ -29,7 +31,7 @@ final class NftActionStore {
     }
 
     func load() async {
-        guard !isLoading else { return }
+        guard !isLoading, !hasLoaded else { return }
 
         isLoading = true
         defer { isLoading = false }
@@ -43,8 +45,56 @@ final class NftActionStore {
             cartIDs = Set(orderResult.nfts)
             favoriteIDs = Set(profileResult.likes)
             profile = profileResult
+            hasLoaded = true
         } catch {
-            print("NFT ACTION STORE LOAD ERROR:", error)
+            print("NFT action store load error:", error)
+        }
+    }
+
+    func toggleCart(for id: String) async {
+        guard hasLoaded, !isUpdating else { return }
+
+        isUpdating = true
+        defer { isUpdating = false }
+
+        var updatedIDs = cartIDs
+
+        if updatedIDs.contains(id) {
+            updatedIDs.remove(id)
+        } else {
+            updatedIDs.insert(id)
+        }
+
+        do {
+            let order = try await orderService.updateOrder(nfts: Array(updatedIDs))
+            cartIDs = Set(order.nfts)
+        } catch {
+            print("Cart update error:", error)
+        }
+    }
+
+    func toggleFavorite(for id: String) async {
+        guard hasLoaded, !isUpdating, var updatedProfile = profile else { return }
+
+        isUpdating = true
+        defer { isUpdating = false }
+
+        var updatedIDs = favoriteIDs
+
+        if updatedIDs.contains(id) {
+            updatedIDs.remove(id)
+        } else {
+            updatedIDs.insert(id)
+        }
+
+        updatedProfile.likes = Array(updatedIDs)
+
+        do {
+            let result = try await profileService.updateProfile(updatedProfile)
+            profile = result
+            favoriteIDs = Set(result.likes)
+        } catch {
+            print("Favorite update error:", error)
         }
     }
 }

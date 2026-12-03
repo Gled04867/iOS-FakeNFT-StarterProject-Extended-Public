@@ -82,9 +82,9 @@ struct CollectionView: View {
                             } else {
                                 LazyVGrid(columns: columns, spacing: 8) {
                                     ForEach(
-                                        Array(viewModel.nfts.enumerated()),
-                                        id: \.offset
-                                    ) { _, nft in
+                                        viewModel.nfts.uniqued(by: \.id),
+                                        id: \.id
+                                    ) { nft in
                                         NftCell(nft: nft)
                                     }
                                 }
@@ -102,6 +102,8 @@ struct CollectionView: View {
             }
         }
         .task {
+            await service.nftActionStore.load()
+            
             if viewModel == nil {
                 viewModel = CollectionViewModel(
                     collection: collection,

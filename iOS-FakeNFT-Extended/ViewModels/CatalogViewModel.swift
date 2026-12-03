@@ -59,7 +59,7 @@ final class CatalogViewModel {
 
             if sortOption == .byNftCount {
                 collections.sort {
-                    $0.nfts.count > $1.nfts.count
+                    $0.uniqueNftCount > $1.uniqueNftCount
                 }
             }
         } catch is CancellationError {

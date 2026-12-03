@@ -16,6 +16,10 @@ struct NftCollection: Decodable, Sendable {
     let author: String
     let website: URL
 
+    var uniqueNftCount: Int {
+        Set(nfts).count
+    }
+
     enum CodingKeys: String, CodingKey {
         case id, name, nfts, description, author, website
         case coverURL = "cover"

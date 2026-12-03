@@ -9,7 +9,7 @@ import SwiftUI
 
 struct NftCell: View {
     let nft: Nft
-    
+
     var body: some View {
         VStack(spacing: 0) {
             ZStack(alignment: .topTrailing) {
@@ -24,19 +24,12 @@ struct NftCell: View {
                 .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
-                Button {
-
-                } label: {
-                    Image(.like)
-                        .resizable()
-                        .foregroundStyle(.whiteUniversal)
-                }
-                .frame(width: 42, height: 42)
+                NftFavoriteButton(nftID: nft.id)
             }
             .padding(.bottom, 8)
 
             HStack(spacing: 2) {
-                ForEach (1...5, id: \.self) { number in
+                ForEach(1...5, id: \.self) { number in
                     Image(.star)
                         .resizable()
                         .frame(width: 12, height: 12)
@@ -59,13 +52,7 @@ struct NftCell: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                Button {
-
-                } label: {
-                    Image(.cartAdd)
-                        .resizable()
-                }
-                .frame(width: 40, height: 40)
+                NftCartButton(nftID: nft.id)
             }
             .frame(height: 40)
 
@@ -74,3 +61,51 @@ struct NftCell: View {
         .frame(width: 108, height: 192)
     }
 }
+
+private struct NftFavoriteButton: View {
+    @Environment(ServicesAssembly.self) private var service
+
+    let nftID: String
+
+    var body: some View {
+        Button {
+            Task {
+                await service.nftActionStore.toggleFavorite(for: nftID)
+            }
+        } label: {
+            Image(.like)
+                .resizable()
+                .foregroundStyle(
+                    service.nftActionStore.favoriteIDs.contains(nftID)
+                        ? .redUniversal
+                        : .whiteUniversal
+                )
+        }
+        .frame(width: 42, height: 42)
+        .allowsHitTesting(!service.nftActionStore.isUpdating)
+    }
+}
+
+private struct NftCartButton: View {
+    @Environment(ServicesAssembly.self) private var service
+
+    let nftID: String
+
+    var body: some View {
+        Button {
+            Task {
+                await service.nftActionStore.toggleCart(for: nftID)
+            }
+        } label: {
+            Image(
+                service.nftActionStore.cartIDs.contains(nftID)
+                    ? .cartRemove
+                    : .cartAdd
+            )
+            .resizable()
+        }
+        .frame(width: 40, height: 40)
+        .allowsHitTesting(!service.nftActionStore.isUpdating)
+    }
+}
+

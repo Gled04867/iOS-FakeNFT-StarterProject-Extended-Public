@@ -26,6 +26,8 @@ struct ProfileRequest: NetworkRequest {
             ("description", profile.description),
             ("avatar", profile.avatar?.absoluteString ?? ""),
             ("website", profile.website?.absoluteString ?? "")
-        ] + profile.likes.map { ("likes", $0) }
+        ] + (profile.likes.isEmpty
+             ? [("likes", "null")]
+             : profile.likes.map { ("likes", $0) })
     }
 }

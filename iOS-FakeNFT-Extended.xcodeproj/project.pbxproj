@@ -24,6 +24,7 @@
 		7C8D6A3C30C1A7CB0043CB99 /* ProfileRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */; };
 		7C8D6A3E30C1AC6C0043CB99 /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3D30C1AC620043CB99 /* ProfileService.swift */; };
 		7C8D6A4030C1AF410043CB99 /* NftActionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3F30C1AF320043CB99 /* NftActionStore.swift */; };
+		7C8D6A4230C1B6D80043CB99 /* ArrayExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */; };
 		7C95702030AEF056000756F4 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95701F30AEF050000756F4 /* CatalogView.swift */; };
 		7C95702230AEF05E000756F4 /* CollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95702130AEF058000756F4 /* CollectionCell.swift */; };
 		7C95702430AF3B50000756F4 /* CatalogSortOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95702330AF3B47000756F4 /* CatalogSortOption.swift */; };
@@ -104,6 +105,7 @@
 		7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequest.swift; sourceTree = "<group>"; };
 		7C8D6A3D30C1AC620043CB99 /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
 		7C8D6A3F30C1AF320043CB99 /* NftActionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftActionStore.swift; sourceTree = "<group>"; };
+		7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrayExtension.swift; sourceTree = "<group>"; };
 		7C95701F30AEF050000756F4 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
 		7C95702130AEF058000756F4 /* CollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionCell.swift; sourceTree = "<group>"; };
 		7C95702330AF3B47000756F4 /* CatalogSortOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSortOption.swift; sourceTree = "<group>"; };
@@ -180,6 +182,7 @@
 		7C0BAF0130B36BB9005D2E9F /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */,
 				7C0BAF0430B36C60005D2E9F /* SystemImages.swift */,
 				7C0BAF0230B36BDD005D2E9F /* AppStorageKeys.swift */,
 			);
@@ -560,6 +563,7 @@
 				ABC5E1CF2C32041D002B4068 /* NftDetailViewController.swift in Sources */,
 				7C85ED5F30B8AFB400630348 /* WebView.swift in Sources */,
 				ABC5E1B72C31FC70002B4068 /* ServicesAssembly.swift in Sources */,
+				7C8D6A4230C1B6D80043CB99 /* ArrayExtension.swift in Sources */,
 				ABC5E19D2C31F6A6002B4068 /* NftStorage.swift in Sources */,
 				7C0BAF0330B36BE1005D2E9F /* AppStorageKeys.swift in Sources */,
 				ABC5E1E82C320610002B4068 /* NftDetailBridgeView.swift in Sources */,
