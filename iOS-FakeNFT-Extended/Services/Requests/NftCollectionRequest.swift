@@ -8,7 +8,6 @@
 import Foundation
 
 struct NftCollectionRequest: NetworkRequest {
-
     let id: String
 
     var endpoint: URL? {
