@@ -49,6 +49,7 @@ final class CollectionViewModel {
     func retryLoading() async {
         guard error != nil else { return }
 
+        nfts = []
         error = nil
         await loadCollectionData()
     }

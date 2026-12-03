@@ -21,6 +21,21 @@ final class NftActionStore {
     private(set) var isLoading = false
     private(set) var isUpdating = false
     private(set) var hasLoaded = false
+    private(set) var error: CatalogError?
+
+    enum ActiveAction: Equatable {
+        case cart(String)
+        case favorite(String)
+    }
+    private(set) var activeAction: ActiveAction?
+
+    private enum FailedAction {
+        case load
+        case cart(String)
+        case favorite(String)
+    }
+
+    private var failedAction: FailedAction?
 
     init(
         orderService: OrderService,
@@ -33,6 +48,7 @@ final class NftActionStore {
     func load() async {
         guard !isLoading, !hasLoaded else { return }
 
+        error = nil
         isLoading = true
         defer { isLoading = false }
 
@@ -46,16 +62,23 @@ final class NftActionStore {
             favoriteIDs = Set(profileResult.likes)
             profile = profileResult
             hasLoaded = true
+            failedAction = nil
         } catch {
-            print("NFT action store load error:", error)
+            failedAction = .load
+            self.error = mapError(error)
         }
     }
 
     func toggleCart(for id: String) async {
         guard hasLoaded, !isUpdating else { return }
 
+        error = nil
         isUpdating = true
-        defer { isUpdating = false }
+        activeAction = .cart(id)
+        defer {
+            isUpdating = false
+            activeAction = nil
+        }
 
         var updatedIDs = cartIDs
 
@@ -68,16 +91,23 @@ final class NftActionStore {
         do {
             let order = try await orderService.updateOrder(nfts: Array(updatedIDs))
             cartIDs = Set(order.nfts)
+            failedAction = nil
         } catch {
-            print("Cart update error:", error)
+            failedAction = .cart(id)
+            self.error = mapError(error)
         }
     }
 
     func toggleFavorite(for id: String) async {
         guard hasLoaded, !isUpdating, var updatedProfile = profile else { return }
 
+        error = nil
         isUpdating = true
-        defer { isUpdating = false }
+        activeAction = .favorite(id)
+        defer {
+            isUpdating = false
+            activeAction = nil
+        }
 
         var updatedIDs = favoriteIDs
 
@@ -93,8 +123,78 @@ final class NftActionStore {
             let result = try await profileService.updateProfile(updatedProfile)
             profile = result
             favoriteIDs = Set(result.likes)
+            failedAction = nil
         } catch {
-            print("Favorite update error:", error)
+            failedAction = .favorite(id)
+            self.error = mapError(error)
+        }
+    }
+
+    func retryLastAction() async {
+        guard let failedAction else { return }
+
+        error = nil
+
+        switch failedAction {
+        case .load:
+            await load()
+        case .cart(let id):
+            await toggleCart(for: id)
+        case .favorite(let id):
+            await toggleFavorite(for: id)
+        }
+    }
+
+    func clearError() {
+        error = nil
+        failedAction = nil
+    }
+
+    private func mapError(_ error: Error) -> CatalogError {
+        if let networkError = error as? NetworkClientError {
+            switch networkError {
+            case .httpStatusCode(let statusCode):
+                switch statusCode {
+                case 400..<500:
+                    return .clientError(statusCode)
+                case 500..<600:
+                    return .serverError(statusCode)
+                default:
+                    return .unknownError
+                }
+            case .urlRequestError(let underlyingError):
+                guard let urlError = underlyingError as? URLError else {
+                    return .unknownError
+                }
+                return mapURLError(urlError)
+            case .urlSessionError:
+                return .unknownError
+            case .parsingError:
+                return .parsingError
+            case .incorrectRequest:
+                return .requestError
+            }
+        }
+
+        if let urlError = error as? URLError {
+            return mapURLError(urlError)
+        }
+
+        return .unknownError
+    }
+
+    private func mapURLError(_ error: URLError) -> CatalogError {
+        switch error.code {
+        case .notConnectedToInternet,
+             .cannotFindHost,
+             .cannotConnectToHost,
+             .dnsLookupFailed,
+             .networkConnectionLost:
+            return .networkError
+        case .timedOut:
+            return .timeoutError
+        default:
+            return .networkError
         }
     }
 }

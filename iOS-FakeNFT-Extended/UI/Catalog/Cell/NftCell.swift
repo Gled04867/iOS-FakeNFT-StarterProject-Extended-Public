@@ -64,8 +64,19 @@ struct NftCell: View {
 
 private struct NftFavoriteButton: View {
     @Environment(ServicesAssembly.self) private var service
+    @State private var isPulsing = false
 
     let nftID: String
+
+    private var isActive: Bool {
+        service.nftActionStore.activeAction == .favorite(nftID)
+    }
+
+    private var normalColor: Color {
+        service.nftActionStore.favoriteIDs.contains(nftID)
+            ? .redUniversal
+            : .whiteUniversal
+    }
 
     var body: some View {
         Button {
@@ -75,21 +86,37 @@ private struct NftFavoriteButton: View {
         } label: {
             Image(.like)
                 .resizable()
-                .foregroundStyle(
-                    service.nftActionStore.favoriteIDs.contains(nftID)
-                        ? .redUniversal
-                        : .whiteUniversal
-                )
+                .foregroundColor(isPulsing ? .grayUniversal : normalColor)
         }
         .frame(width: 42, height: 42)
-        .allowsHitTesting(!service.nftActionStore.isUpdating)
+        .disabled(service.nftActionStore.isUpdating)
+        .onChange(of: isActive, initial: true) { _, active in
+            if active {
+                isPulsing = false
+                withAnimation(
+                    .easeInOut(duration: 0.8)
+                        .repeatForever(autoreverses: true)
+                ) {
+                    isPulsing = true
+                }
+            } else {
+                withAnimation(.easeOut(duration: 0.2)) {
+                    isPulsing = false
+                }
+            }
+        }
     }
 }
 
 private struct NftCartButton: View {
     @Environment(ServicesAssembly.self) private var service
+    @State private var isPulsing = false
 
     let nftID: String
+
+    private var isActive: Bool {
+        service.nftActionStore.activeAction == .cart(nftID)
+    }
 
     var body: some View {
         Button {
@@ -103,9 +130,25 @@ private struct NftCartButton: View {
                     : .cartAdd
             )
             .resizable()
+            .foregroundColor(isPulsing ? .grayUniversal : .primary)
         }
         .frame(width: 40, height: 40)
-        .allowsHitTesting(!service.nftActionStore.isUpdating)
+        .disabled(service.nftActionStore.isUpdating)
+        .onChange(of: isActive, initial: true) { _, active in
+            if active {
+                isPulsing = false
+                withAnimation(
+                    .easeInOut(duration: 0.8)
+                        .repeatForever(autoreverses: true)
+                ) {
+                    isPulsing = true
+                }
+            } else {
+                withAnimation(.easeOut(duration: 0.2)) {
+                    isPulsing = false
+                }
+            }
+        }
     }
 }
 
