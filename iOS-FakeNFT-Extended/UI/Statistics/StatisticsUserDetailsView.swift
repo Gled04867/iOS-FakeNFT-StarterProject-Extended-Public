@@ -6,9 +6,11 @@ struct StatisticsUserDetailsView: View {
     @State private var retryCount = 0
     @ScaledMetric(relativeTo: .title2) private var avatarSize = 70.0
     private let nftService: NftService
+    private let profileService: ProfileService
 
-    init(userID: String, usersService: UsersService, nftService: NftService) {
+    init(userID: String, usersService: UsersService, nftService: NftService, profileService: ProfileService) {
         self.nftService = nftService
+        self.profileService = profileService
         _viewModel = State(initialValue: StatisticsUserDetailsViewModel(userID: userID, usersService: usersService))
     }
 
@@ -61,7 +63,7 @@ struct StatisticsUserDetailsView: View {
                 }
 
                 NavigationLink {
-                    StatisticsCollectionView(nftIDs: user.nfts, nftService: nftService)
+                    StatisticsCollectionView(nftIDs: user.nfts, nftService: nftService, profileService: profileService)
                 } label: {
                     HStack {
                         Text("Statistics.user.collection \(user.nfts.count)")
@@ -111,7 +113,8 @@ struct StatisticsUserDetailsView: View {
         StatisticsUserDetailsView(
             userID: "1",
             usersService: UsersService(networkClient: networkClient),
-            nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl())
+            nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
+            profileService: ProfileServiceImpl(networkClient: networkClient)
         )
     }
 }
