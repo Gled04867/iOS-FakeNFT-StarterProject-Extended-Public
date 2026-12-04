@@ -35,7 +35,14 @@ struct StatisticsCollectionView: View {
             ScrollView {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
                     ForEach(nfts.indices, id: \.self) { index in
-                        StatisticsNftCard(nft: nfts[index])
+                        let nft = nfts[index]
+                        StatisticsNftCard(
+                            nft: nft,
+                            isFavorite: viewModel.favoriteNFTIDs.contains(nft.id),
+                            isInCart: viewModel.cartNFTIDs.contains(nft.id),
+                            onFavoriteTap: { viewModel.toggleFavorite(id: nft.id) },
+                            onCartTap: { viewModel.toggleCart(id: nft.id) }
+                        )
                     }
                 }
                 .padding(.horizontal, 16)
@@ -55,6 +62,10 @@ struct StatisticsCollectionView: View {
 
 private struct StatisticsNftCard: View {
     let nft: Nft
+    let isFavorite: Bool
+    let isInCart: Bool
+    let onFavoriteTap: () -> Void
+    let onCartTap: () -> Void
     @ScaledMetric(relativeTo: .caption2) private var priceSize = 10.0
 
     var body: some View {
@@ -72,6 +83,9 @@ private struct StatisticsNftCard: View {
                     }
                 }
                 .clipShape(.rect(cornerRadius: 12))
+                .overlay(alignment: .topTrailing) {
+                    favoriteButton
+                }
 
             VStack(alignment: .leading, spacing: 4) {
                 if let rating = nft.rating {
@@ -85,24 +99,57 @@ private struct StatisticsNftCard: View {
                     }
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
-                    if let name = nft.name {
-                        Text(verbatim: name)
-                            .font(.body.bold())
-                            .lineLimit(2)
-                    }
+                HStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let name = nft.name {
+                            Text(verbatim: name)
+                                .font(.body.bold())
+                                .lineLimit(2)
+                        }
 
-                    if let price = nft.price {
-                        let amount = price.formatted(.number.precision(.fractionLength(2)))
-                        Text("Statistics.collection.price \(amount)")
-                            .font(.system(size: priceSize, weight: .medium))
-                            .tracking(-0.24)
+                        if let price = nft.price {
+                            let amount = price.formatted(.number.precision(.fractionLength(2)))
+                            Text("Statistics.collection.price \(amount)")
+                                .font(.system(size: priceSize, weight: .medium))
+                                .tracking(-0.24)
+                        }
                     }
+                    .frame(maxWidth: .infinity, minHeight: 40, alignment: .topLeading)
+
+                    cartButton
                 }
-                .frame(minHeight: 40, alignment: .topLeading)
             }
         }
         .foregroundStyle(Color(.ypBlack))
+    }
+
+    private var favoriteButton: some View {
+        Button(action: onFavoriteTap) {
+            Label {
+                Text(isFavorite ? "Statistics.collection.favorite.remove" : "Statistics.collection.favorite.add")
+            } icon: {
+                Image(.like)
+            }
+            .labelStyle(.iconOnly)
+            .foregroundStyle(isFavorite ? Color(.redUniversal) : Color(.whiteUniversal))
+            .frame(width: 42, height: 42)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var cartButton: some View {
+        Button(action: onCartTap) {
+            Label {
+                Text(isInCart ? "Statistics.collection.cart.remove" : "Statistics.collection.cart.add")
+            } icon: {
+                Image(isInCart ? .cartRemove : .cartAdd)
+            }
+            .labelStyle(.iconOnly)
+            .frame(width: 40, height: 40)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
