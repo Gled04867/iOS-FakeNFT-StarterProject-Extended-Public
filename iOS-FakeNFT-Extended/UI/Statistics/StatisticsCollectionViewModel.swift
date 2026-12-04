@@ -9,9 +9,17 @@ final class StatisticsCollectionViewModel {
         case failed
     }
 
+    enum Update {
+        case favorite(id: String, isFavorite: Bool)
+        case cart(id: String, isInCart: Bool)
+    }
+
     private(set) var state: State = .loading
     private(set) var favoriteNFTIDs: Set<String> = []
     private(set) var cartNFTIDs: Set<String> = []
+    private(set) var pendingUpdate: Update?
+    var showsUpdateError = false
+    private var failedUpdate: Update?
     private let nftIDs: [String]
     private let nftService: NftService
     private let profileService: ProfileService
@@ -51,12 +59,41 @@ final class StatisticsCollectionViewModel {
     }
 
     func toggleFavorite(id: String) async {
-        guard let profile = try? await profileService.toggleFavorite(id: id) else { return }
-        favoriteNFTIDs = Set(profile.likes)
+        await update(.favorite(id: id, isFavorite: !favoriteNFTIDs.contains(id)))
     }
 
     func toggleCart(id: String) async {
-        guard let order = try? await orderService.toggleCart(id: id) else { return }
-        cartNFTIDs = Set(order.nfts)
+        await update(.cart(id: id, isInCart: !cartNFTIDs.contains(id)))
+    }
+
+    func retryUpdate() async {
+        guard let failedUpdate else { return }
+        await update(failedUpdate)
+    }
+
+    func dismissUpdateError() {
+        failedUpdate = nil
+    }
+
+    private func update(_ update: Update) async {
+        guard pendingUpdate == nil else { return }
+        failedUpdate = nil
+        pendingUpdate = update
+        defer { pendingUpdate = nil }
+
+        do {
+            switch update {
+            case .favorite(let id, let isFavorite):
+                let profile = try await profileService.setFavorite(id: id, isFavorite: isFavorite)
+                favoriteNFTIDs = Set(profile.likes)
+            case .cart(let id, let isInCart):
+                let order = try await orderService.setInCart(id: id, isInCart: isInCart)
+                cartNFTIDs = Set(order.nfts)
+            }
+        } catch {
+            guard !Task.isCancelled else { return }
+            failedUpdate = update
+            showsUpdateError = true
+        }
     }
 }

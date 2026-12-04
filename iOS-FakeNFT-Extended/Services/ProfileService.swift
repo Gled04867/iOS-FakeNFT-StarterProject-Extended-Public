@@ -1,6 +1,6 @@
 protocol ProfileService: Sendable {
     func loadProfile() async throws -> Profile
-    func toggleFavorite(id: String) async throws -> Profile
+    func setFavorite(id: String, isFavorite: Bool) async throws -> Profile
 }
 
 actor ProfileServiceImpl: ProfileService {
@@ -19,13 +19,14 @@ actor ProfileServiceImpl: ProfileService {
         try await networkClient.send(request: ProfileRequest.load)
     }
 
-    func toggleFavorite(id: String) async throws -> Profile {
+    func setFavorite(id: String, isFavorite: Bool) async throws -> Profile {
         guard !isUpdatingLikes else { throw UpdateError.inProgress }
         isUpdatingLikes = true
         defer { isUpdatingLikes = false }
 
         let profile = try await loadProfile()
-        let likes = profile.likes.contains(id) ? profile.likes.filter { $0 != id } : profile.likes + [id]
+        guard profile.likes.contains(id) != isFavorite else { return profile }
+        let likes = isFavorite ? profile.likes + [id] : profile.likes.filter { $0 != id }
 
         try Task.checkCancellation()
         return try await networkClient.send(request: ProfileRequest.updateLikes(likes))

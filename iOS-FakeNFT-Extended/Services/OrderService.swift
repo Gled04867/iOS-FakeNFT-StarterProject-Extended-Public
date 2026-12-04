@@ -3,7 +3,7 @@ import Foundation
 protocol OrderService: Sendable {
     func loadOrder() async throws -> Order
     func updateOrder(nfts: [String]) async throws -> Order
-    func toggleCart(id: String) async throws -> Order
+    func setInCart(id: String, isInCart: Bool) async throws -> Order
 }
 
 actor OrderServiceImpl: OrderService {
@@ -26,13 +26,14 @@ actor OrderServiceImpl: OrderService {
         try await networkClient.send(request: OrderRequest(nfts: nfts))
     }
 
-    func toggleCart(id: String) async throws -> Order {
+    func setInCart(id: String, isInCart: Bool) async throws -> Order {
         guard !isUpdatingCart else { throw UpdateError.inProgress }
         isUpdatingCart = true
         defer { isUpdatingCart = false }
 
         let order = try await loadOrder()
-        let nfts = order.nfts.contains(id) ? order.nfts.filter { $0 != id } : order.nfts + [id]
+        guard order.nfts.contains(id) != isInCart else { return order }
+        let nfts = isInCart ? order.nfts + [id] : order.nfts.filter { $0 != id }
 
         try Task.checkCancellation()
         return try await updateOrder(nfts: nfts)

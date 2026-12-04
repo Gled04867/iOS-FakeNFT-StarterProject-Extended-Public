@@ -17,12 +17,18 @@ struct StatisticsCollectionView: View {
     }
 
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         content
             .navigationTitle("Statistics.collection.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .tabBar)
             .task(id: retryCount) {
                 await viewModel.load()
+            }
+            .alert("Statistics.collection.updateError", isPresented: $viewModel.showsUpdateError) {
+                Button("Error.cancel", role: .cancel, action: viewModel.dismissUpdateError)
+                Button("Error.repeat") { Task { await viewModel.retryUpdate() } }
             }
     }
 
@@ -45,6 +51,7 @@ struct StatisticsCollectionView: View {
                             nft: nft,
                             isFavorite: viewModel.favoriteNFTIDs.contains(nft.id),
                             isInCart: viewModel.cartNFTIDs.contains(nft.id),
+                            pendingUpdate: viewModel.pendingUpdate,
                             onFavoriteTap: { Task { await viewModel.toggleFavorite(id: nft.id) } },
                             onCartTap: { Task { await viewModel.toggleCart(id: nft.id) } }
                         )
@@ -69,6 +76,7 @@ private struct StatisticsNftCard: View {
     let nft: Nft
     let isFavorite: Bool
     let isInCart: Bool
+    let pendingUpdate: StatisticsCollectionViewModel.Update?
     let onFavoriteTap: () -> Void
     let onCartTap: () -> Void
     @ScaledMetric(relativeTo: .caption2) private var priceSize = 10.0
@@ -126,6 +134,7 @@ private struct StatisticsNftCard: View {
             }
         }
         .foregroundStyle(Color(.ypBlack))
+        .disabled(pendingUpdate != nil)
     }
 
     private var favoriteButton: some View {
@@ -133,7 +142,11 @@ private struct StatisticsNftCard: View {
             Label {
                 Text(isFavorite ? "Statistics.collection.favorite.remove" : "Statistics.collection.favorite.add")
             } icon: {
-                Image(.like)
+                if case .favorite(let id, _) = pendingUpdate, id == nft.id {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Image(.like)
+                }
             }
             .labelStyle(.iconOnly)
             .foregroundStyle(isFavorite ? Color(.redUniversal) : Color(.whiteUniversal))
@@ -148,7 +161,11 @@ private struct StatisticsNftCard: View {
             Label {
                 Text(isInCart ? "Statistics.collection.cart.remove" : "Statistics.collection.cart.add")
             } icon: {
-                Image(isInCart ? .cartRemove : .cartAdd)
+                if case .cart(let id, _) = pendingUpdate, id == nft.id {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Image(isInCart ? .cartRemove : .cartAdd)
+                }
             }
             .labelStyle(.iconOnly)
             .frame(width: 40, height: 40)
