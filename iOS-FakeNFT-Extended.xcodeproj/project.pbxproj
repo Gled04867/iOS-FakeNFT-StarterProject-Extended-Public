@@ -56,6 +56,9 @@
 		F17E9D3C452A4DD49EA1001C /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000C /* Profile.swift */; };
 		F17E9D3C452A4DD49EA1001D /* ProfileRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000D /* ProfileRequest.swift */; };
 		F17E9D3C452A4DD49EA1001E /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000E /* ProfileService.swift */; };
+		F17E9D3C452A4DD49EA1001F /* Order.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000F /* Order.swift */; };
+		F17E9D3C452A4DD49EA10023 /* OrderRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10024 /* OrderRequest.swift */; };
+		F17E9D3C452A4DD49EA10025 /* OrderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10026 /* OrderService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -126,6 +129,9 @@
 		F17E9D3C452A4DD49EA1000C /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
 		F17E9D3C452A4DD49EA1000D /* ProfileRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequest.swift; sourceTree = "<group>"; };
 		F17E9D3C452A4DD49EA1000E /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000F /* Order.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Order.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10024 /* OrderRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderRequest.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10026 /* OrderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -256,6 +262,7 @@
 				ABC5E1A02C31F6D7002B4068 /* Nft.swift */,
 				F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */,
 				F17E9D3C452A4DD49EA1000C /* Profile.swift */,
+				F17E9D3C452A4DD49EA1000F /* Order.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -277,6 +284,7 @@
 				ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */,
 				F17E9D3C452A4DD49EA10003 /* UsersService.swift */,
 				F17E9D3C452A4DD49EA1000E /* ProfileService.swift */,
+				F17E9D3C452A4DD49EA10026 /* OrderService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -290,6 +298,7 @@
 				F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */,
 				F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */,
 				F17E9D3C452A4DD49EA1000D /* ProfileRequest.swift */,
+				F17E9D3C452A4DD49EA10024 /* OrderRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -516,6 +525,9 @@
 				F17E9D3C452A4DD49EA1001C /* Profile.swift in Sources */,
 				F17E9D3C452A4DD49EA1001D /* ProfileRequest.swift in Sources */,
 				F17E9D3C452A4DD49EA1001E /* ProfileService.swift in Sources */,
+				F17E9D3C452A4DD49EA1001F /* Order.swift in Sources */,
+				F17E9D3C452A4DD49EA10023 /* OrderRequest.swift in Sources */,
+				F17E9D3C452A4DD49EA10025 /* OrderService.swift in Sources */,
 				ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */,
 				ABC5E1A62C31F815002B4068 /* NetworkRequest.swift in Sources */,
 				ABC5E1D52C320446002B4068 /* NftDetailInput.swift in Sources */,

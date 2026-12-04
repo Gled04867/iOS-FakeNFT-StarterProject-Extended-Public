@@ -9,11 +9,13 @@ struct StatisticsView: View {
     private let usersService: UsersService
     private let nftService: NftService
     private let profileService: ProfileService
+    private let orderService: OrderService
 
-    init(usersService: UsersService, nftService: NftService, profileService: ProfileService) {
+    init(usersService: UsersService, nftService: NftService, profileService: ProfileService, orderService: OrderService) {
         self.usersService = usersService
         self.nftService = nftService
         self.profileService = profileService
+        self.orderService = orderService
         _viewModel = State(initialValue: StatisticsViewModel(usersService: usersService))
     }
 
@@ -28,7 +30,8 @@ struct StatisticsView: View {
                         userID: id,
                         usersService: usersService,
                         nftService: nftService,
-                        profileService: profileService
+                        profileService: profileService,
+                        orderService: orderService
                     )
                 }
                 .toolbar {
@@ -246,14 +249,23 @@ struct StatisticsAvatarView: View {
     StatisticsView(
         usersService: UsersService(networkClient: networkClient),
         nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
-        profileService: ProfileServiceImpl(networkClient: networkClient)
+        profileService: ProfileServiceImpl(networkClient: networkClient),
+        orderService: OrderServiceImpl(networkClient: networkClient)
     )
 }
 
 actor StatisticsPreviewClient: NetworkClient {
     private var likes = ["2"]
+    private var orderNFTs = ["3"]
 
     func send(request: NetworkRequest) async throws -> Data {
+        if let request = request as? OrderRequest {
+            if let nfts = request.nfts {
+                orderNFTs = nfts
+            }
+            return try JSONEncoder().encode(Order(id: "1", nfts: orderNFTs))
+        }
+
         if let request = request as? ProfileRequest {
             if case .updateLikes(let newLikes) = request {
                 likes = newLikes

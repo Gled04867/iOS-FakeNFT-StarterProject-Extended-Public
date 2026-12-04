@@ -7,11 +7,12 @@ struct StatisticsCollectionView: View {
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3)
 
-    init(nftIDs: [String], nftService: NftService, profileService: ProfileService) {
+    init(nftIDs: [String], nftService: NftService, profileService: ProfileService, orderService: OrderService) {
         _viewModel = State(initialValue: StatisticsCollectionViewModel(
             nftIDs: nftIDs,
             nftService: nftService,
-            profileService: profileService
+            profileService: profileService,
+            orderService: orderService
         ))
     }
 
@@ -45,7 +46,7 @@ struct StatisticsCollectionView: View {
                             isFavorite: viewModel.favoriteNFTIDs.contains(nft.id),
                             isInCart: viewModel.cartNFTIDs.contains(nft.id),
                             onFavoriteTap: { Task { await viewModel.toggleFavorite(id: nft.id) } },
-                            onCartTap: { viewModel.toggleCart(id: nft.id) }
+                            onCartTap: { Task { await viewModel.toggleCart(id: nft.id) } }
                         )
                     }
                 }
@@ -164,7 +165,8 @@ private struct StatisticsNftCard: View {
         StatisticsCollectionView(
             nftIDs: ["1", "2", "3", "4", "5"],
             nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
-            profileService: ProfileServiceImpl(networkClient: networkClient)
+            profileService: ProfileServiceImpl(networkClient: networkClient),
+            orderService: OrderServiceImpl(networkClient: networkClient)
         )
     }
 }
