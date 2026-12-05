@@ -7,14 +7,14 @@ struct StatisticsUserDetailsView: View {
     @ScaledMetric(relativeTo: .title2) private var avatarSize = 70.0
     private let nftService: NftService
     private let profileService: ProfileService
-    private let orderService: OrderService
+    private let orderService: OrderServiceProtocol
 
     init(
         userID: String,
         usersService: UsersService,
         nftService: NftService,
         profileService: ProfileService,
-        orderService: OrderService
+        orderService: OrderServiceProtocol
     ) {
         self.nftService = nftService
         self.profileService = profileService
@@ -72,7 +72,7 @@ struct StatisticsUserDetailsView: View {
 
                 NavigationLink {
                     StatisticsCollectionView(
-                        nftIDs: user.nfts,
+                        collectionNFTIDs: user.nfts,
                         nftService: nftService,
                         profileService: profileService,
                         orderService: orderService
@@ -128,7 +128,7 @@ struct StatisticsUserDetailsView: View {
             usersService: UsersService(networkClient: networkClient),
             nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
             profileService: ProfileServiceImpl(networkClient: networkClient),
-            orderService: OrderServiceImpl(networkClient: networkClient)
+            orderService: OrderService(networkClient: networkClient)
         )
     }
 }

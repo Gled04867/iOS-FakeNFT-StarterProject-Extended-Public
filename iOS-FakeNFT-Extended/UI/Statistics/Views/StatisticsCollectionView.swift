@@ -7,9 +7,14 @@ struct StatisticsCollectionView: View {
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3)
 
-    init(nftIDs: [String], nftService: NftService, profileService: ProfileService, orderService: OrderService) {
+    init(
+        collectionNFTIDs: [String],
+        nftService: NftService,
+        profileService: ProfileService,
+        orderService: OrderServiceProtocol
+    ) {
         _viewModel = State(initialValue: StatisticsCollectionViewModel(
-            nftIDs: nftIDs,
+            collectionNFTIDs: collectionNFTIDs,
             nftService: nftService,
             profileService: profileService,
             orderService: orderService
@@ -17,8 +22,6 @@ struct StatisticsCollectionView: View {
     }
 
     var body: some View {
-        @Bindable var viewModel = viewModel
-
         content
             .navigationTitle("Statistics.collection.title")
             .navigationBarTitleDisplayMode(.inline)
@@ -26,10 +29,23 @@ struct StatisticsCollectionView: View {
             .task(id: retryCount) {
                 await viewModel.load()
             }
-            .alert("Statistics.collection.updateError", isPresented: $viewModel.showsUpdateError) {
-                Button("Error.cancel", role: .cancel, action: viewModel.dismissUpdateError)
-                Button("Error.repeat") { Task { await viewModel.retryUpdate() } }
+            .alert(
+                "Statistics.collection.updateError",
+                isPresented: showsUpdateError,
+                presenting: viewModel.failedUpdate
+            ) { update in
+                Button("Error.cancel", role: .cancel) {}
+                Button("Error.repeat") { Task { await viewModel.performUpdate(update) } }
             }
+    }
+
+    private var showsUpdateError: Binding<Bool> {
+        Binding(
+            get: { viewModel.failedUpdate != nil },
+            set: { isPresented in
+                if !isPresented { viewModel.dismissUpdateError() }
+            }
+        )
     }
 
     @ViewBuilder
@@ -52,8 +68,8 @@ struct StatisticsCollectionView: View {
                             isFavorite: viewModel.favoriteNFTIDs.contains(nft.id),
                             isInCart: viewModel.cartNFTIDs.contains(nft.id),
                             pendingUpdate: viewModel.pendingUpdate,
-                            onFavoriteTap: { Task { await viewModel.toggleFavorite(id: nft.id) } },
-                            onCartTap: { Task { await viewModel.toggleCart(id: nft.id) } }
+                            onFavoriteTap: { Task { await viewModel.toggleFavorite(nftID: nft.id) } },
+                            onCartTap: { Task { await viewModel.toggleCart(nftID: nft.id) } }
                         )
                     }
                 }
@@ -76,7 +92,7 @@ private struct StatisticsNftCard: View {
     let nft: Nft
     let isFavorite: Bool
     let isInCart: Bool
-    let pendingUpdate: StatisticsCollectionViewModel.Update?
+    let pendingUpdate: StatisticsCollectionUpdate?
     let onFavoriteTap: () -> Void
     let onCartTap: () -> Void
     @ScaledMetric(relativeTo: .caption2) private var priceSize = 10.0
@@ -142,7 +158,7 @@ private struct StatisticsNftCard: View {
             Label {
                 Text(isFavorite ? "Statistics.collection.favorite.remove" : "Statistics.collection.favorite.add")
             } icon: {
-                if case .favorite(let id, _) = pendingUpdate, id == nft.id {
+                if case .favorite(let nftID, _) = pendingUpdate, nftID == nft.id {
                     ProgressView().controlSize(.small)
                 } else {
                     Image(.like)
@@ -161,7 +177,7 @@ private struct StatisticsNftCard: View {
             Label {
                 Text(isInCart ? "Statistics.collection.cart.remove" : "Statistics.collection.cart.add")
             } icon: {
-                if case .cart(let id, _) = pendingUpdate, id == nft.id {
+                if case .cart(let nftID, _) = pendingUpdate, nftID == nft.id {
                     ProgressView().controlSize(.small)
                 } else {
                     Image(isInCart ? .cartRemove : .cartAdd)
@@ -180,10 +196,10 @@ private struct StatisticsNftCard: View {
     let networkClient = StatisticsPreviewClient()
     NavigationStack {
         StatisticsCollectionView(
-            nftIDs: ["1", "2", "3", "4", "5"],
+            collectionNFTIDs: ["1", "2", "3", "4", "5"],
             nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
             profileService: ProfileServiceImpl(networkClient: networkClient),
-            orderService: OrderServiceImpl(networkClient: networkClient)
+            orderService: OrderService(networkClient: networkClient)
         )
     }
 }

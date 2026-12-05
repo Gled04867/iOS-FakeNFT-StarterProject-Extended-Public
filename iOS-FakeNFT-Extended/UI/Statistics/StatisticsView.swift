@@ -9,9 +9,14 @@ struct StatisticsView: View {
     private let usersService: UsersService
     private let nftService: NftService
     private let profileService: ProfileService
-    private let orderService: OrderService
+    private let orderService: OrderServiceProtocol
 
-    init(usersService: UsersService, nftService: NftService, profileService: ProfileService, orderService: OrderService) {
+    init(
+        usersService: UsersService,
+        nftService: NftService,
+        profileService: ProfileService,
+        orderService: OrderServiceProtocol
+    ) {
         self.usersService = usersService
         self.nftService = nftService
         self.profileService = profileService
@@ -250,7 +255,7 @@ struct StatisticsAvatarView: View {
         usersService: UsersService(networkClient: networkClient),
         nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
         profileService: ProfileServiceImpl(networkClient: networkClient),
-        orderService: OrderServiceImpl(networkClient: networkClient)
+        orderService: OrderService(networkClient: networkClient)
     )
 }
 
@@ -260,8 +265,8 @@ actor StatisticsPreviewClient: NetworkClient {
 
     func send(request: NetworkRequest) async throws -> Data {
         if let request = request as? OrderRequest {
-            if let nfts = request.nfts {
-                orderNFTs = nfts
+            if let nftIDs = request.nftIDs {
+                orderNFTs = nftIDs
             }
             return try JSONEncoder().encode(Order(id: "1", nfts: orderNFTs))
         }

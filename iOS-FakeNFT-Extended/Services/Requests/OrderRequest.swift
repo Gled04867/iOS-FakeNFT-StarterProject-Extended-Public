@@ -1,10 +1,10 @@
 import Foundation
 
 struct OrderRequest: NetworkRequest {
-    let nfts: [String]?
+    let nftIDs: [String]?
 
-    init(nfts: [String]? = nil) {
-        self.nfts = nfts
+    init(nftIDs: [String]? = nil) {
+        self.nftIDs = nftIDs
     }
 
     var endpoint: URL? {
@@ -12,16 +12,16 @@ struct OrderRequest: NetworkRequest {
     }
 
     var httpMethod: HttpMethod {
-        nfts == nil ? .get : .put
+        nftIDs == nil ? .get : .put
     }
 
     var formParameters: [(String, String)]? {
-        guard let nfts else { return nil }
+        guard let nftIDs else { return nil }
 
-        if nfts.isEmpty {
+        if nftIDs.isEmpty {
             return [("nfts", "null")]
         }
 
-        return nfts.map { ("nfts", $0) }
+        return nftIDs.map { ("nfts", $0) }
     }
 }
