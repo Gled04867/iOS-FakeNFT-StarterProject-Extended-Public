@@ -53,6 +53,17 @@
 		F17E9D3C452A4DD49EA10019 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10009 /* WebView.swift */; };
 		F17E9D3C452A4DD49EA1001A /* StatisticsCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */; };
 		F17E9D3C452A4DD49EA1001B /* StatisticsCollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */; };
+		F17E9D3C452A4DD49EA1001C /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000C /* Profile.swift */; };
+		F17E9D3C452A4DD49EA1001D /* ProfileRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000D /* ProfileRequest.swift */; };
+		F17E9D3C452A4DD49EA1001E /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000E /* ProfileService.swift */; };
+		F17E9D3C452A4DD49EA1001F /* Order.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000F /* Order.swift */; };
+		F17E9D3C452A4DD49EA10023 /* OrderRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10024 /* OrderRequest.swift */; };
+		F17E9D3C452A4DD49EA10025 /* OrderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10026 /* OrderService.swift */; };
+		F17E9D3C452A4DD49EA10037 /* OrderServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10027 /* OrderServiceProtocol.swift */; };
+		F17E9D3C452A4DD49EA10038 /* OrderServiceError.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */; };
+		F17E9D3C452A4DD49EA10039 /* StatisticsCollectionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */; };
+		F17E9D3C452A4DD49EA1003A /* StatisticsCollectionUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */; };
+		F17E9D3C452A4DD49EA1003B /* StatisticsCollectionUpdateState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -120,6 +131,17 @@
 		F17E9D3C452A4DD49EA10009 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionView.swift; sourceTree = "<group>"; };
 		F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionViewModel.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000C /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000D /* ProfileRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequest.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000E /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000F /* Order.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Order.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10024 /* OrderRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderRequest.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10026 /* OrderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderService.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10027 /* OrderServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderServiceProtocol.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderServiceError.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionState.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionUpdate.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionUpdateState.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -249,6 +271,8 @@
 			children = (
 				ABC5E1A02C31F6D7002B4068 /* Nft.swift */,
 				F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */,
+				F17E9D3C452A4DD49EA1000C /* Profile.swift */,
+				F17E9D3C452A4DD49EA1000F /* Order.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -269,8 +293,20 @@
 				ABC5E1AA2C31FACD002B4068 /* NftService.swift */,
 				ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */,
 				F17E9D3C452A4DD49EA10003 /* UsersService.swift */,
+				F17E9D3C452A4DD49EA1000E /* ProfileService.swift */,
+				F17E9D3C452A4DD49EA10041 /* Order */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		F17E9D3C452A4DD49EA10041 /* Order */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA10026 /* OrderService.swift */,
+				F17E9D3C452A4DD49EA10027 /* OrderServiceProtocol.swift */,
+				F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */,
+			);
+			path = Order;
 			sourceTree = "<group>";
 		};
 		ABC5E1AC2C31FB6C002B4068 /* Requests */ = {
@@ -281,6 +317,8 @@
 				ABC5E1AF2C31FB90002B4068 /* RequestConstants.swift */,
 				F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */,
 				F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */,
+				F17E9D3C452A4DD49EA1000D /* ProfileRequest.swift */,
+				F17E9D3C452A4DD49EA10024 /* OrderRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -340,10 +378,37 @@
 				F17E9D3C452A4DD49EA10005 /* StatisticsViewModel.swift */,
 				F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */,
 				F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */,
-				F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */,
-				F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */,
+				F17E9D3C452A4DD49EA10042 /* Models */,
+				F17E9D3C452A4DD49EA10043 /* ViewModels */,
+				F17E9D3C452A4DD49EA10044 /* Views */,
 			);
 			path = Statistics;
+			sourceTree = "<group>";
+		};
+		F17E9D3C452A4DD49EA10042 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */,
+				F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */,
+				F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F17E9D3C452A4DD49EA10043 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F17E9D3C452A4DD49EA10044 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -504,6 +569,17 @@
 				F17E9D3C452A4DD49EA10019 /* WebView.swift in Sources */,
 				F17E9D3C452A4DD49EA1001A /* StatisticsCollectionView.swift in Sources */,
 				F17E9D3C452A4DD49EA1001B /* StatisticsCollectionViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA1001C /* Profile.swift in Sources */,
+				F17E9D3C452A4DD49EA1001D /* ProfileRequest.swift in Sources */,
+				F17E9D3C452A4DD49EA1001E /* ProfileService.swift in Sources */,
+				F17E9D3C452A4DD49EA1001F /* Order.swift in Sources */,
+				F17E9D3C452A4DD49EA10023 /* OrderRequest.swift in Sources */,
+				F17E9D3C452A4DD49EA10025 /* OrderService.swift in Sources */,
+				F17E9D3C452A4DD49EA10037 /* OrderServiceProtocol.swift in Sources */,
+				F17E9D3C452A4DD49EA10038 /* OrderServiceError.swift in Sources */,
+				F17E9D3C452A4DD49EA10039 /* StatisticsCollectionState.swift in Sources */,
+				F17E9D3C452A4DD49EA1003A /* StatisticsCollectionUpdate.swift in Sources */,
+				F17E9D3C452A4DD49EA1003B /* StatisticsCollectionUpdateState.swift in Sources */,
 				ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */,
 				ABC5E1A62C31F815002B4068 /* NetworkRequest.swift in Sources */,
 				ABC5E1D52C320446002B4068 /* NftDetailInput.swift in Sources */,

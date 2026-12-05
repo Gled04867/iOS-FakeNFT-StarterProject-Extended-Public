@@ -8,10 +8,19 @@ struct StatisticsView: View {
     @State private var selectedUserID: String?
     private let usersService: UsersService
     private let nftService: NftService
+    private let profileService: ProfileService
+    private let orderService: OrderServiceProtocol
 
-    init(usersService: UsersService, nftService: NftService) {
+    init(
+        usersService: UsersService,
+        nftService: NftService,
+        profileService: ProfileService,
+        orderService: OrderServiceProtocol
+    ) {
         self.usersService = usersService
         self.nftService = nftService
+        self.profileService = profileService
+        self.orderService = orderService
         _viewModel = State(initialValue: StatisticsViewModel(usersService: usersService))
     }
 
@@ -22,7 +31,13 @@ struct StatisticsView: View {
             content
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationDestination(item: $selectedUserID) { id in
-                    StatisticsUserDetailsView(userID: id, usersService: usersService, nftService: nftService)
+                    StatisticsUserDetailsView(
+                        userID: id,
+                        usersService: usersService,
+                        nftService: nftService,
+                        profileService: profileService,
+                        orderService: orderService
+                    )
                 }
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -238,12 +253,38 @@ struct StatisticsAvatarView: View {
     let networkClient = StatisticsPreviewClient()
     StatisticsView(
         usersService: UsersService(networkClient: networkClient),
-        nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl())
+        nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
+        profileService: ProfileServiceImpl(networkClient: networkClient),
+        orderService: OrderService(networkClient: networkClient)
     )
 }
 
-struct StatisticsPreviewClient: NetworkClient {
+actor StatisticsPreviewClient: NetworkClient {
+    private var likes = ["2"]
+    private var orderNFTs = ["3"]
+
     func send(request: NetworkRequest) async throws -> Data {
+        if let request = request as? OrderRequest {
+            if let nftIDs = request.nftIDs {
+                orderNFTs = nftIDs
+            }
+            return try JSONEncoder().encode(Order(id: "1", nfts: orderNFTs))
+        }
+
+        if let request = request as? ProfileRequest {
+            if case .updateLikes(let newLikes) = request {
+                likes = newLikes
+            }
+            let profile: [String: Any] = [
+                "id": "1",
+                "name": "Алиса",
+                "description": "Коллекционирую цифровое искусство.",
+                "nfts": [String](),
+                "likes": likes
+            ]
+            return try JSONSerialization.data(withJSONObject: profile)
+        }
+
         if let request = request as? NFTRequest {
             let names: [String: String] = [
                 "1": "Archie",
