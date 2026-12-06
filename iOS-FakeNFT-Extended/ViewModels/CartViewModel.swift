@@ -67,6 +67,11 @@ final class CartViewModel {
         nfts.removeAll { $0.id == id }
         state = nfts.isEmpty ? .empty : .loaded
     }
+    
+    func applyClearedOrder() {
+        nfts.removeAll()
+        state = .empty
+    }
 
     func sortedNfts(by option: SortOption) -> [Nft] {
         switch option {

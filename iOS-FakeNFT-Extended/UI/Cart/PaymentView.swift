@@ -4,6 +4,7 @@ struct PaymentView: View {
     @Environment(\.dismiss) private var dismiss
     
     let viewModel: PaymentViewModel
+    let onCartCleared: () -> Void
 
     private let columns = [
         GridItem(.flexible(), spacing: 8),
@@ -12,11 +13,26 @@ struct PaymentView: View {
 
     var body: some View {
         Group {
-            if viewModel.paymentState == .succeeded {
+            switch viewModel.paymentState {
+            case .succeeded:
                 PaymentSuccessView {
+                    onCartCleared()
                     dismiss()
                 }
-            } else {
+
+            case .cartCleanupFailed:
+                VStack(spacing: 16) {
+                    Text("Payment.clearCart.error")
+                        .multilineTextAlignment(.center)
+
+                    Button("Error.repeat") {
+                        Task { await viewModel.retryCartCleanup() }
+                    }
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            default:
                 VStack(spacing: 0) {
                     content
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -28,6 +44,10 @@ struct PaymentView: View {
         .background(Color.ypWhite)
         .navigationTitle(Text("Payment.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(
+            viewModel.paymentState == .processing
+                || viewModel.paymentState == .cartCleanupFailed
+        )
         .toolbar(
             viewModel.paymentState == .succeeded ? .hidden : .visible,
             for: .navigationBar
@@ -166,7 +186,8 @@ struct PaymentView: View {
             viewModel: PaymentViewModel(
                 currencyService: services.currencyService,
                 orderService: services.orderService
-            )
+            ),
+            onCartCleared: {}
         )
     }
 }

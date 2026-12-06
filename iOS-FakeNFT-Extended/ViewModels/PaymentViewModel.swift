@@ -19,6 +19,7 @@ final class PaymentViewModel {
         case succeeded
         case rejected
         case failed
+        case cartCleanupFailed
     }
 
     private(set) var state: State = .idle
@@ -31,6 +32,7 @@ final class PaymentViewModel {
             && selectedCurrencyID != nil
             && paymentState != .processing
             && paymentState != .succeeded
+            && paymentState != .cartCleanupFailed
     }
 
     private let currencyService: CurrencyService
@@ -83,9 +85,31 @@ final class PaymentViewModel {
 
         do {
             let response = try await orderService.payOrder(currencyID: selectedCurrencyID)
-            paymentState = response.success ? .succeeded : .rejected
+            guard response.success else {
+                paymentState = .rejected
+                return
+            }
         } catch {
             paymentState = .failed
+            return
+        }
+
+        await clearPaidOrder()
+    }
+
+    func retryCartCleanup() async {
+        guard paymentState == .cartCleanupFailed else { return }
+
+        paymentState = .processing
+        await clearPaidOrder()
+    }
+
+    private func clearPaidOrder() async {
+        do {
+            let order = try await orderService.updateOrder(nftIDs: [])
+            paymentState = order.nfts.isEmpty ? .succeeded : .cartCleanupFailed
+        } catch {
+            paymentState = .cartCleanupFailed
         }
     }
 }
