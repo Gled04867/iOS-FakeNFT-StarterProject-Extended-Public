@@ -93,6 +93,7 @@ struct PaymentView: View {
             .contentShape(shape)
         }
         .buttonStyle(.plain)
+        .disabled(viewModel.paymentState == .processing || viewModel.paymentState == .succeeded)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -113,12 +114,27 @@ struct PaymentView: View {
             Text("Payment.terms.link")
                 .foregroundStyle(Color.blueUniversal)
 
-            Text("Payment.pay")
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(Color.whiteUniversal)
+            Button {
+                Task { await viewModel.pay() }
+            } label: {
+                Group {
+                    if viewModel.paymentState == .processing {
+                        ProgressView()
+                            .tint(Color.whiteUniversal)
+                    } else {
+                        Text("Payment.pay")
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(Color.whiteUniversal)
+                    }
+                }
                 .frame(maxWidth: .infinity, minHeight: 60)
                 .background(Color.blackUniversal, in: RoundedRectangle(cornerRadius: 16))
-                .padding(.top, 14)
+                .opacity(viewModel.canPay || viewModel.paymentState == .processing ? 1 : 0.6)
+            }
+            .buttonStyle(.plain)
+            .disabled(!viewModel.canPay)
+            .accessibilityLabel(Text("Payment.pay"))
+            .padding(.top, 14)
         }
         .font(.system(size: 13))
         .padding(16)

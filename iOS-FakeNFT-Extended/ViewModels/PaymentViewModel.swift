@@ -13,14 +13,25 @@ final class PaymentViewModel {
         case error
     }
     
-    enum PaymentError: Error {
-        case currencyNotSelected
-        case paymentRejected
+    enum PaymentState {
+        case idle
+        case processing
+        case succeeded
+        case rejected
+        case failed
     }
 
     private(set) var state: State = .idle
     private(set) var currencies: [Currency] = []
     private(set) var selectedCurrencyID: String?
+    private(set) var paymentState: PaymentState = .idle
+
+    var canPay: Bool {
+        state == .loaded
+            && selectedCurrencyID != nil
+            && paymentState != .processing
+            && paymentState != .succeeded
+    }
 
     private let currencyService: CurrencyService
     private let orderService: OrderService
@@ -58,19 +69,23 @@ final class PaymentViewModel {
 
     func selectCurrency(id: String) {
         guard state == .loaded,
+              paymentState != .processing,
+              paymentState != .succeeded,
               currencies.contains(where: { $0.id == id }) else { return }
 
         selectedCurrencyID = id
     }
     
-    func pay() async throws {
-        guard let selectedCurrencyID else {
-            throw PaymentError.currencyNotSelected
-        }
+    func pay() async {
+        guard canPay, let selectedCurrencyID else { return }
 
-        let response = try await orderService.payOrder(currencyID: selectedCurrencyID)
-        guard response.success else {
-            throw PaymentError.paymentRejected
+        paymentState = .processing
+
+        do {
+            let response = try await orderService.payOrder(currencyID: selectedCurrencyID)
+            paymentState = response.success ? .succeeded : .rejected
+        } catch {
+            paymentState = .failed
         }
     }
 }
