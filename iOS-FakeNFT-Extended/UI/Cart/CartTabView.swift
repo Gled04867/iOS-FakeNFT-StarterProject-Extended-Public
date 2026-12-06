@@ -30,7 +30,10 @@ struct CartTabView: View {
     }
 
     private func openPayment() {
-        paymentViewModel = PaymentViewModel(currencyService: services.currencyService)
+        paymentViewModel = PaymentViewModel(
+            currencyService: services.currencyService,
+            orderService: services.orderService
+        )
         isPaymentPresented = true
     }
 }

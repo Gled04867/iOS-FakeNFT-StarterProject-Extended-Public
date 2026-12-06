@@ -134,7 +134,10 @@ struct PaymentView: View {
 
     NavigationStack {
         PaymentView(
-            viewModel: PaymentViewModel(currencyService: services.currencyService)
+            viewModel: PaymentViewModel(
+                currencyService: services.currencyService,
+                orderService: services.orderService
+            )
         )
     }
 }

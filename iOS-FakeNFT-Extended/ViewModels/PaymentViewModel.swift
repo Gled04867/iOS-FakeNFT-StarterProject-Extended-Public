@@ -12,15 +12,22 @@ final class PaymentViewModel {
         case empty
         case error
     }
+    
+    enum PaymentError: Error {
+        case currencyNotSelected
+        case paymentRejected
+    }
 
     private(set) var state: State = .idle
     private(set) var currencies: [Currency] = []
     private(set) var selectedCurrencyID: String?
 
     private let currencyService: CurrencyService
+    private let orderService: OrderService
 
-    init(currencyService: CurrencyService) {
+    init(currencyService: CurrencyService, orderService: OrderService) {
         self.currencyService = currencyService
+        self.orderService = orderService
     }
 
     func loadCurrencies() async {
@@ -54,5 +61,16 @@ final class PaymentViewModel {
               currencies.contains(where: { $0.id == id }) else { return }
 
         selectedCurrencyID = id
+    }
+    
+    func pay() async throws {
+        guard let selectedCurrencyID else {
+            throw PaymentError.currencyNotSelected
+        }
+
+        let response = try await orderService.payOrder(currencyID: selectedCurrencyID)
+        guard response.success else {
+            throw PaymentError.paymentRejected
+        }
     }
 }
