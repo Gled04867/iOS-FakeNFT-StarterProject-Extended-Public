@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PaymentView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var isPaymentErrorPresented = false
     
     let viewModel: PaymentViewModel
     let onCartCleared: () -> Void
@@ -53,6 +54,11 @@ struct PaymentView: View {
             for: .navigationBar
         )
         .toolbar(.hidden, for: .tabBar)
+        .alert("Payment.error.title", isPresented: $isPaymentErrorPresented) {
+            Button("Payment.error.cancel", role: .cancel) {}
+
+            Button("Error.repeat", action: submitPayment)
+        }
         .task {
             if viewModel.state == .idle {
                 await viewModel.loadCurrencies()
@@ -147,9 +153,7 @@ struct PaymentView: View {
             Text("Payment.terms.link")
                 .foregroundStyle(Color.blueUniversal)
 
-            Button {
-                Task { await viewModel.pay() }
-            } label: {
+            Button(action: submitPayment) {
                 Group {
                     if viewModel.paymentState == .processing {
                         ProgressView()
@@ -161,7 +165,10 @@ struct PaymentView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: 60)
-                .background(Color.blackUniversal, in: RoundedRectangle(cornerRadius: 16))
+                .background(
+                    Color.blackUniversal,
+                    in: RoundedRectangle(cornerRadius: 16)
+                )
                 .opacity(viewModel.canPay || viewModel.paymentState == .processing ? 1 : 0.6)
             }
             .buttonStyle(.plain)
@@ -172,6 +179,21 @@ struct PaymentView: View {
         .font(.system(size: 13))
         .padding(16)
         .background(Color.ypLightGray, in: RoundedRectangle(cornerRadius: 12))
+    }
+    
+    private func submitPayment() {
+        guard viewModel.canPay else { return }
+
+        Task {
+            await viewModel.pay()
+
+            switch viewModel.paymentState {
+            case .rejected, .failed:
+                isPaymentErrorPresented = true
+            default:
+                break
+            }
+        }
     }
 }
 

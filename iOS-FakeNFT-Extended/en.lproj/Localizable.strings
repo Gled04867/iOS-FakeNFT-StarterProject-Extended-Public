@@ -25,3 +25,5 @@
 "Payment.success.message" = "Успех! Оплата прошла, поздравляем с покупкой!";
 "Payment.success.returnToCart" = "Вернуться в корзину";
 "Payment.clearCart.error" = "Оплата прошла. Не удалось обновить корзину.";
+"Payment.error.title" = "Не удалось произвести оплату";
+"Payment.error.cancel" = "Отмена";
