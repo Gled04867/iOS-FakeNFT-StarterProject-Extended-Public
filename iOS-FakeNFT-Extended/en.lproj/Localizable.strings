@@ -22,3 +22,5 @@
 "Payment.terms.notice" = "Совершая покупку, вы соглашаетесь с условиями";
 "Payment.terms.link" = "Пользовательского соглашения";
 "Payment.pay" = "Оплатить";
+"Payment.success.message" = "Успех! Оплата прошла, поздравляем с покупкой!";
+"Payment.success.returnToCart" = "Вернуться в корзину";

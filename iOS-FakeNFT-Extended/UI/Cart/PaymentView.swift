@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct PaymentView: View {
+    @Environment(\.dismiss) private var dismiss
+    
     let viewModel: PaymentViewModel
 
     private let columns = [
@@ -9,16 +11,27 @@ struct PaymentView: View {
     ]
 
     var body: some View {
-        VStack(spacing: 0) {
-            content
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        Group {
+            if viewModel.paymentState == .succeeded {
+                PaymentSuccessView {
+                    dismiss()
+                }
+            } else {
+                VStack(spacing: 0) {
+                    content
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            paymentPanel
+                    paymentPanel
+                }
+            }
         }
         .background(Color.ypWhite)
         .navigationTitle(Text("Payment.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
+        .toolbar(
+            viewModel.paymentState == .succeeded ? .hidden : .visible,
+            for: .navigationBar
+        )
         .toolbar(.hidden, for: .tabBar)
         .task {
             if viewModel.state == .idle {
