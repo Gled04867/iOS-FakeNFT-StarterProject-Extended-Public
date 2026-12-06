@@ -27,3 +27,5 @@
 "Payment.clearCart.error" = "Оплата прошла. Не удалось обновить корзину.";
 "Payment.error.title" = "Не удалось произвести оплату";
 "Payment.error.cancel" = "Отмена";
+"Payment.terms.title" = "Пользовательское соглашение";
+"Payment.terms.close" = "Закрыть";

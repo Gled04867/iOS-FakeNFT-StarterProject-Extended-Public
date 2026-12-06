@@ -3,6 +3,7 @@ import SwiftUI
 struct PaymentView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isPaymentErrorPresented = false
+    @State private var isTermsPresented = false
     
     let viewModel: PaymentViewModel
     let onCartCleared: () -> Void
@@ -54,6 +55,20 @@ struct PaymentView: View {
             for: .navigationBar
         )
         .toolbar(.hidden, for: .tabBar)
+        .sheet(isPresented: $isTermsPresented) {
+            NavigationStack {
+                PaymentTermsWebView()
+                    .navigationTitle(Text("Payment.terms.title"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Payment.terms.close") {
+                                isTermsPresented = false
+                            }
+                        }
+                    }
+            }
+        }
         .alert("Payment.error.title", isPresented: $isPaymentErrorPresented) {
             Button("Payment.error.cancel", role: .cancel) {}
 
@@ -150,8 +165,14 @@ struct PaymentView: View {
             Text("Payment.terms.notice")
                 .foregroundStyle(Color.ypBlack)
 
-            Text("Payment.terms.link")
-                .foregroundStyle(Color.blueUniversal)
+            Button {
+                isTermsPresented = true
+            } label: {
+                Text("Payment.terms.link")
+                    .foregroundStyle(Color.blueUniversal)
+            }
+            .buttonStyle(.plain)
+            .disabled(viewModel.paymentState == .processing)
 
             Button(action: submitPayment) {
                 Group {

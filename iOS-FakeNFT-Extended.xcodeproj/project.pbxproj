@@ -12,6 +12,7 @@
 		33573FB530C565B100E6CE7A /* PaymentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FB430C565B100E6CE7A /* PaymentResponse.swift */; };
 		33573FB730C565F800E6CE7A /* PaymentRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FB630C565F800E6CE7A /* PaymentRequest.swift */; };
 		33573FB930C5773400E6CE7A /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */; };
+		33573FBB30C58E5B00E6CE7A /* PaymentTermsWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */; };
 		336BE9B930B436AF001975EF /* Order.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9B830B436AF001975EF /* Order.swift */; };
 		336BE9BB30B43954001975EF /* OrderRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9BA30B43954001975EF /* OrderRequest.swift */; };
 		336BE9BD30B43A32001975EF /* OrderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9BC30B43A32001975EF /* OrderService.swift */; };
@@ -87,6 +88,7 @@
 		33573FB430C565B100E6CE7A /* PaymentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentResponse.swift; sourceTree = "<group>"; };
 		33573FB630C565F800E6CE7A /* PaymentRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentRequest.swift; sourceTree = "<group>"; };
 		33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSuccessView.swift; sourceTree = "<group>"; };
+		33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentTermsWebView.swift; sourceTree = "<group>"; };
 		336BE9B830B436AF001975EF /* Order.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Order.swift; sourceTree = "<group>"; };
 		336BE9BA30B43954001975EF /* OrderRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderRequest.swift; sourceTree = "<group>"; };
 		336BE9BC30B43A32001975EF /* OrderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderService.swift; sourceTree = "<group>"; };
@@ -186,6 +188,7 @@
 				331DC6BF30B6E2C7008D200A /* CartPaymentPanel.swift */,
 				33B2B02330BF012E000613A7 /* PaymentView.swift */,
 				33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */,
+				33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */,
 			);
 			path = Cart;
 			sourceTree = "<group>";
@@ -541,6 +544,7 @@
 				ABC5E1DF2C3204FB002B4068 /* LoadingView.swift in Sources */,
 				ABC5E1972C31F656002B4068 /* Colors.swift in Sources */,
 				ABC5E1A42C31F800002B4068 /* NetworkClient.swift in Sources */,
+				33573FBB30C58E5B00E6CE7A /* PaymentTermsWebView.swift in Sources */,
 				ABC5E1D32C320438002B4068 /* NftDetailAssembly.swift in Sources */,
 				ABC5E1A12C31F6D7002B4068 /* Nft.swift in Sources */,
 				ABC5E1AE2C31FB7F002B4068 /* NftByIdRequest.swift in Sources */,
