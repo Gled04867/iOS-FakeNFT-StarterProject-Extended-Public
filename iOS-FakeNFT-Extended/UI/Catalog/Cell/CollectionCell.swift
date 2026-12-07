@@ -24,7 +24,7 @@ struct CollectionCell: View {
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 12))
 
-            Text("\(collection.name.prefix(1).uppercased() + collection.name.dropFirst()) (\(collection.nfts.count))")
+            Text("\(collection.name.prefix(1).uppercased() + collection.name.dropFirst()) (\(collection.uniqueNftCount))")
                 .font(.bodyBold)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .frame(height: 22)
