@@ -123,8 +123,7 @@ struct ProfileView: View {
                     Text("Нет NFT")
                 }
             case .favorites:
-                Text("У Вас ещё нет избранных NFT")
-                    .font(.system(size: 18, weight: .bold))
+                FavoritesNftView(favoriteIds: viewModel.profile?.likes ?? [], services: services)
             case .editProfile:
                 if let profile = viewModel.profile {
                     EditProfileView(
