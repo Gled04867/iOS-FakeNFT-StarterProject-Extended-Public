@@ -1,33 +1,42 @@
-//
-//  ProfileRequest.swift
-//  iOS-FakeNFT-Extended
-//
-//  Created by Олег Сергеевич on 03.12.2026.
-//
-
 import Foundation
 
-struct ProfileRequest: NetworkRequest {
-    let profile: Profile?
+enum ProfileRequest: NetworkRequest {
+    case load
+    case updateLikes([String])
+    case updateProfile(Profile)
 
     var endpoint: URL? {
         URL(string: "\(RequestConstants.baseURL)/api/v1/profile/1")
     }
 
     var httpMethod: HttpMethod {
-        profile == nil ? .get : .put
+        switch self {
+        case .load:
+            .get
+        case .updateLikes, .updateProfile:
+            .put
+        }
     }
 
     var formParameters: [(String, String)]? {
-        guard let profile else { return nil }
+        switch self {
+        case .load:
+            nil
 
-        return [
-            ("name", profile.name),
-            ("description", profile.description),
-            ("avatar", profile.avatar?.absoluteString ?? ""),
-            ("website", profile.website?.absoluteString ?? "")
-        ] + (profile.likes.isEmpty
-             ? [("likes", "null")]
-             : profile.likes.map { ("likes", $0) })
+        case .updateLikes(let likes):
+            likes.isEmpty
+                ? [("likes", "null")]
+                : likes.map { ("likes", $0) }
+
+        case .updateProfile(let profile):
+            [
+                ("name", profile.name),
+                ("description", profile.description),
+                ("avatar", profile.avatar?.absoluteString ?? ""),
+                ("website", profile.website?.absoluteString ?? "")
+            ] + (profile.likes.isEmpty
+                 ? [("likes", "null")]
+                 : profile.likes.map { ("likes", $0) })
+        }
     }
 }

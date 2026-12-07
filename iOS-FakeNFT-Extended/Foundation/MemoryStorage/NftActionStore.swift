@@ -11,7 +11,7 @@ import Observation
 @Observable
 @MainActor
 final class NftActionStore {
-    private let orderService: OrderService
+    private let orderService: OrderServiceProtocol
     private let profileService: ProfileService
 
     private(set) var cartIDs: Set<String> = []
@@ -38,7 +38,7 @@ final class NftActionStore {
     private var failedAction: FailedAction?
 
     init(
-        orderService: OrderService,
+        orderService: OrderServiceProtocol,
         profileService: ProfileService
     ) {
         self.orderService = orderService
@@ -89,7 +89,7 @@ final class NftActionStore {
         }
 
         do {
-            let order = try await orderService.updateOrder(nfts: Array(updatedIDs))
+            let order = try await orderService.updateOrder(nftIDs: Array(updatedIDs))
             cartIDs = Set(order.nfts)
             failedAction = nil
         } catch {

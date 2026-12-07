@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct TabBarView: View {
+    @Environment(ServicesAssembly.self) private var servicesAssembly
+
     var body: some View {
         TabView {
             CatalogTabView()
@@ -11,6 +13,20 @@ struct TabBarView: View {
                     )
                 }
                 .backgroundStyle(.background)
+
+            StatisticsView(
+                usersService: servicesAssembly.usersService,
+                nftService: servicesAssembly.nftService,
+                profileService: servicesAssembly.profileService,
+                orderService: servicesAssembly.orderService
+            )
+                .tabItem {
+                    Label {
+                        Text("Tab.statistics")
+                    } icon: {
+                        Image(.statisticsTab).renderingMode(.template)
+                    }
+                }
         }
     }
 }

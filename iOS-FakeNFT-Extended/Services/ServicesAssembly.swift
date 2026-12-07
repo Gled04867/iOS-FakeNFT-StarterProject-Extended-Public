@@ -7,6 +7,10 @@ final class ServicesAssembly {
     private let networkClient: NetworkClient
     private let nftStorage: NftStorage
 
+    let usersService: UsersService
+    let profileService: ProfileService
+    let orderService: OrderServiceProtocol
+
     let nftActionStore: NftActionStore
 
     init(
@@ -15,9 +19,18 @@ final class ServicesAssembly {
     ) {
         self.networkClient = networkClient
         self.nftStorage = nftStorage
+
+        let usersService = UsersService(networkClient: networkClient)
+        let profileService = ProfileServiceImpl(networkClient: networkClient)
+        let orderService = OrderService(networkClient: networkClient)
+
+        self.usersService = usersService
+        self.profileService = profileService
+        self.orderService = orderService
+
         self.nftActionStore = NftActionStore(
-            orderService: OrderServiceImpl(networkClient: networkClient),
-            profileService: ProfileServiceImpl(networkClient: networkClient)
+            orderService: orderService,
+            profileService: profileService
         )
     }
 
@@ -29,14 +42,9 @@ final class ServicesAssembly {
     }
 
     var catalogService: CatalogService {
-        CatalogServiceImpl(networkClient: networkClient, storage: nftStorage)
-    }
-
-    var orderService: OrderService {
-        OrderServiceImpl(networkClient: networkClient)
-    }
-
-    var profileService: ProfileService {
-        ProfileServiceImpl(networkClient: networkClient)
+        CatalogServiceImpl(
+            networkClient: networkClient,
+            storage: nftStorage
+        )
     }
 }

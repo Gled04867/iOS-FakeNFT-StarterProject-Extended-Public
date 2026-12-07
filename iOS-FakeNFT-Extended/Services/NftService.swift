@@ -1,6 +1,7 @@
 import Foundation
 
-protocol NftService {
+@MainActor
+protocol NftService: Sendable {
     func loadNft(id: String) async throws -> Nft
     func loadNfts(ids: [String]) async throws -> [Nft]
 }
@@ -31,47 +32,28 @@ final class NftServiceImpl: NftService {
     }
 
     func loadNfts(ids: [String]) async throws -> [Nft] {
-        var nftById: [String: Nft] = [:]
-        var missingIds: [String] = []
+        try await withThrowingTaskGroup(of: (Int, Nft).self) { group in
+            let maxConcurrentRequests = 4
+            var results = Array<Nft?>(repeating: nil, count: ids.count)
 
-        for id in ids {
-            let nft = await storage.getNft(with: id)
-            if let nft {
-                nftById[nft.id] = nft
-            } else {
-                missingIds.append(id)
-            }
-        }
+            for (index, id) in ids.enumerated() {
+                if index >= maxConcurrentRequests,
+                   let (finishedIndex, nft) = try await group.next() {
+                    results[finishedIndex] = nft
+                }
 
-        try await withThrowingTaskGroup(of: Nft.self) { group in
-            for id in missingIds {
                 group.addTask {
-                    let request = NFTRequest(id: id)
-                    let nft: Nft = try await self.networkClient.send(request: request)
-
-                    guard nft.id == id else {
-                        throw CatalogServiceError.nftIDMismatch(expected: id, received: nft.id)
-                    }
-
-                    await self.storage.saveNft(nft)
-                    return nft
+                    try Task.checkCancellation()
+                    return (index, try await self.loadNft(id: id))
                 }
             }
 
-            for try await nft in group {
-                nftById[nft.id] = nft
+            for try await (index, nft) in group {
+                results[index] = nft
             }
+
+            try Task.checkCancellation()
+            return results.compactMap { $0 }
         }
-
-        var result: [Nft] = []
-
-        for id in ids {
-            guard let nft = nftById[id] else {
-                throw CatalogServiceError.missingNft(id: id)
-            }
-            result.append(nft)
-        }
-
-        return result
     }
 }

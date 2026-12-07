@@ -1,4 +1,6 @@
+import Foundation
+
 enum RequestConstants {
     static let baseURL = "https://d5dn3j2ouj72b0ejucbl.apigw.yandexcloud.net"
-    static let token = "431a48d1-40cf-4242-9b09-492dc61af689"
+    static let token = ProcessInfo.processInfo.environment["FAKENFT_API_TOKEN"] ?? ""
 }
