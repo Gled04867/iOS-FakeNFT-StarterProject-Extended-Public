@@ -1,5 +1,5 @@
 //
-//  FavoriteNftCell.swift
+//  FavoriteNftCardView.swift
 //  iOS-FakeNFT-Extended
 //
 //  Created by Наринэ  Овсепян on 30.11.2026.
