@@ -9,10 +9,22 @@ import Foundation
 
 struct Profile: Codable, Sendable {
     let id: String
-    var name: String
-    var avatar: URL?
-    var description: String
-    var website: URL?
-    var nfts: [String]
-    var likes: [String]
+    let name: String
+    let avatar: URL?
+    let description: String
+    let website: URL?
+    let nfts: [String]
+    let likes: [String]
+
+    func updatingLikes(_ likes: [String]) -> Profile {
+        Profile(
+            id: id,
+            name: name,
+            avatar: avatar,
+            description: description,
+            website: website,
+            nfts: nfts,
+            likes: likes
+        )
+    }
 }

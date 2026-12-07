@@ -99,7 +99,7 @@ final class NftActionStore {
     }
 
     func toggleFavorite(for id: String) async {
-        guard hasLoaded, !isUpdating, var updatedProfile = profile else { return }
+        guard hasLoaded, !isUpdating, let profile else { return }
 
         error = nil
         isUpdating = true
@@ -117,11 +117,11 @@ final class NftActionStore {
             updatedIDs.insert(id)
         }
 
-        updatedProfile.likes = Array(updatedIDs)
+        let updatedProfile = profile.updatingLikes(Array(updatedIDs))
 
         do {
             let result = try await profileService.updateProfile(updatedProfile)
-            profile = result
+            self.profile = result
             favoriteIDs = Set(result.likes)
             failedAction = nil
         } catch {
