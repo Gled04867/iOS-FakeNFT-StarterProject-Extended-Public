@@ -8,7 +8,7 @@ enum NetworkClientError: Error {
     case incorrectRequest(String)
 }
 
-protocol NetworkClient {
+protocol NetworkClient: Sendable {
     func send(request: NetworkRequest) async throws -> Data
     func send<T: Decodable>(request: NetworkRequest) async throws -> T
 }
@@ -55,6 +55,7 @@ actor DefaultNetworkClient: NetworkClient {
         var urlRequest = URLRequest(url: endpoint)
         urlRequest.httpMethod = request.httpMethod.rawValue
 
+<<<<<<< HEAD
         if let dto = request.dto {
         
             if let formDto = dto as? UpdateProfileDto {
@@ -65,6 +66,20 @@ actor DefaultNetworkClient: NetworkClient {
                                             urlRequest.httpBody = try? encoder.encode(dto)
                                         }
                             
+=======
+        if let formParameters = request.formParameters {
+            var components = URLComponents()
+            components.queryItems = formParameters.map { name, value in
+                URLQueryItem(name: name, value: value)
+            }
+            urlRequest.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            let formBody = components.percentEncodedQuery
+            urlRequest.httpBody = formBody?.data(using: .utf8)
+        } else if let dto = request.dto,
+           let dtoEncoded = try? encoder.encode(dto) {
+            urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            urlRequest.httpBody = dtoEncoded
+>>>>>>> e51f9c1fcb5e7b6290fb927a5a367a3667febe61
         }
         
         

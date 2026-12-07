@@ -5,12 +5,12 @@
       "scale" : "1x"
     },
     {
-      "filename" : "Dark-1.png",
+      "filename" : "Property 1=Add.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "Dark.png",
+      "filename" : "Property 1=Add@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
