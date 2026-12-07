@@ -10,6 +10,7 @@ import WebKit
 
 struct WebView: UIViewRepresentable {
     @Binding var isLoading: Bool
+    @Binding var loadingError: String?
     let url: URL
 
     func makeUIView(context: Context) -> WKWebView {
@@ -26,18 +27,29 @@ struct WebView: UIViewRepresentable {
 
     func makeCoordinator() -> Coordinator {
         let binding = $isLoading
+        let errorBinding = $loadingError
 
-        return Coordinator { isLoading in
-            binding.wrappedValue = isLoading
-        }
+        return Coordinator(
+            onLoadingChanged: { isLoading in
+                binding.wrappedValue = isLoading
+            },
+            onError: { error in
+                errorBinding.wrappedValue = error
+            }
+        )
     }
 }
 
-class Coordinator: NSObject, WKNavigationDelegate {
+final class Coordinator: NSObject, WKNavigationDelegate {
     var onLoadingChanged: ((Bool) -> Void)?
+    var onError: ((String) -> Void)?
 
-    init(onLoadingChanged: ((Bool) -> Void)? = nil) {
+    init(
+        onLoadingChanged: ((Bool) -> Void)? = nil,
+        onError: ((String) -> Void)? = nil
+    ) {
         self.onLoadingChanged = onLoadingChanged
+        self.onError = onError
         super.init()
     }
 
@@ -46,6 +58,7 @@ class Coordinator: NSObject, WKNavigationDelegate {
         didStartProvisionalNavigation navigation: WKNavigation?
     ) {
         onLoadingChanged?(true)
+        onError?("")
     }
 
     func webView(
@@ -53,5 +66,26 @@ class Coordinator: NSObject, WKNavigationDelegate {
         didFinish navigation: WKNavigation?
     ) {
         onLoadingChanged?(false)
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        didFailProvisionalNavigation navigation: WKNavigation?,
+        withError error: Error
+    ) {
+        handleError(error)
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        didFail navigation: WKNavigation?,
+        withError error: Error
+    ) {
+        handleError(error)
+    }
+
+    private func handleError(_ error: Error) {
+        onLoadingChanged?(false)
+        onError?(error.localizedDescription)
     }
 }

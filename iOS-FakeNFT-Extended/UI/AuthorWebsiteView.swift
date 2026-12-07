@@ -9,11 +9,25 @@ import SwiftUI
 
 struct AuthorWebsiteView: View {
     @State private var isLoading = true
+    @State private var loadingError: String?
     let url: URL
 
     var body: some View {
         ZStack {
-            WebView(isLoading: $isLoading, url: url)
+            WebView(
+                isLoading: $isLoading,
+                loadingError: $loadingError,
+                url: url
+            )
+
+            if let loadingError, !loadingError.isEmpty {
+                ContentUnavailableView(
+                    "Не удалось загрузить страницу",
+                    systemImage: SystemImage.wifiExclamationmark,
+                    description: Text(loadingError)
+                )
+            }
+
             if isLoading {
                 ProgressView()
             }
