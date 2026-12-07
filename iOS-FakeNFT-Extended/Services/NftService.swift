@@ -24,6 +24,9 @@ final class NftServiceImpl: NftService {
 
         let request = NFTRequest(id: id)
         let nft: Nft = try await networkClient.send(request: request)
+        guard nft.id == id else {
+            throw CatalogServiceError.nftIDMismatch(expected: id, received: nft.id)
+        }
         await storage.saveNft(nft)
         return nft
     }
@@ -34,7 +37,8 @@ final class NftServiceImpl: NftService {
             var results = Array<Nft?>(repeating: nil, count: ids.count)
 
             for (index, id) in ids.enumerated() {
-                if index >= maxConcurrentRequests, let (finishedIndex, nft) = try await group.next() {
+                if index >= maxConcurrentRequests,
+                   let (finishedIndex, nft) = try await group.next() {
                     results[finishedIndex] = nft
                 }
 

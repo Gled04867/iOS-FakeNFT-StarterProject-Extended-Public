@@ -4,6 +4,8 @@ import SwiftUI
 struct StatisticsUserDetailsView: View {
     @State private var viewModel: StatisticsUserDetailsViewModel
     @State private var retryCount = 0
+    @State private var isWebViewLoading = false
+    @State private var webViewError: String?
     @ScaledMetric(relativeTo: .title2) private var avatarSize = 70.0
     private let nftService: NftService
     private let profileService: ProfileService
@@ -97,7 +99,11 @@ struct StatisticsUserDetailsView: View {
 
     private func websiteLink(to url: URL) -> some View {
         NavigationLink {
-            WebView(url: url)
+            WebView(
+                isLoading: $isWebViewLoading,
+                loadingError: $webViewError,
+                url: url
+            )
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar(.hidden, for: .tabBar)
         } label: {
