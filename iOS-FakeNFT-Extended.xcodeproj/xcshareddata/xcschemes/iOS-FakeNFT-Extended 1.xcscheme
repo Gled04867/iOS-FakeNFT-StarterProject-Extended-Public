@@ -34,13 +34,8 @@
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-<<<<<<< HEAD
-               BlueprintIdentifier = "ABC5E1772C31F5B0002B4068"
-               BuildableName = "iOS-FakeNFT-ExtendedTests.xctest"
-=======
                BlueprintIdentifier = "ABC5E1812C31F5B0002B4068"
                BuildableName = "iOS-FakeNFT-ExtendedUITests.xctest"
->>>>>>> 8f1b079f7762619189620350249f072863e1de55
                ReferencedContainer = "container:iOS-FakeNFT-Extended.xcodeproj">
             </BuildableReference>
          </TestableReference>
@@ -49,13 +44,8 @@
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-<<<<<<< HEAD
-               BlueprintIdentifier = "ABC5E1812C31F5B0002B4068"
-               BuildableName = "iOS-FakeNFT-ExtendedUITests.xctest"
-=======
                BlueprintIdentifier = "ABC5E1772C31F5B0002B4068"
                BuildableName = "iOS-FakeNFT-ExtendedTests.xctest"
->>>>>>> 8f1b079f7762619189620350249f072863e1de55
                ReferencedContainer = "container:iOS-FakeNFT-Extended.xcodeproj">
             </BuildableReference>
          </TestableReference>

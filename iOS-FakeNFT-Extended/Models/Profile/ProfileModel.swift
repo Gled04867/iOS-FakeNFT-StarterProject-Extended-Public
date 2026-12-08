@@ -1,5 +1,5 @@
 //
-//  Profile.swift
+//  ProfileModel.swift
 //  iOS-FakeNFT-Extended
 //
 //  Created by Наринэ  Овсепян on 25.11.2026.
