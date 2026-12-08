@@ -73,7 +73,7 @@
       </BuildableProductRunnable>
       <EnvironmentVariables>
          <EnvironmentVariable
-            key = "token"
+            key = "FAKENFT_API_TOKEN"
             value = "431a48d1-40cf-4242-9b09-492dc61af689"
             isEnabled = "YES">
          </EnvironmentVariable>
