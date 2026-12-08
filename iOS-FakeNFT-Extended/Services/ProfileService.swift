@@ -1,6 +1,4 @@
-<<<<<<< HEAD
 //
-//  Untitled.swift
 //  iOS-FakeNFT-Extended
 //
 //  Created by Наринэ  Овсепян on 26.11.2026.
@@ -50,37 +48,4 @@ class ProfileService: ProfileServiceProtocol {
             let request = UpdateProfileRequest(id: profileId, dto: dto)
             return try await networkClient.send(request: request)
         }
-protocol ProfileService: Sendable {
-    func loadProfile() async throws -> Profile
-    func setFavorite(id: String, isFavorite: Bool) async throws -> Profile
-}
-
-actor ProfileServiceImpl: ProfileService {
-    private enum UpdateError: Error {
-        case inProgress
-    }
-
-    private let networkClient: NetworkClient
-    private var isUpdatingLikes = false
-
-    init(networkClient: NetworkClient) {
-        self.networkClient = networkClient
-    }
-
-    func loadProfile() async throws -> Profile {
-        try await networkClient.send(request: ProfileRequest.load)
-    }
-
-    func setFavorite(id: String, isFavorite: Bool) async throws -> Profile {
-        guard !isUpdatingLikes else { throw UpdateError.inProgress }
-        isUpdatingLikes = true
-        defer { isUpdatingLikes = false }
-
-        let profile = try await loadProfile()
-        guard profile.likes.contains(id) != isFavorite else { return profile }
-        let likes = isFavorite ? profile.likes + [id] : profile.likes.filter { $0 != id }
-
-        try Task.checkCancellation()
-        return try await networkClient.send(request: ProfileRequest.updateLikes(likes))
-    }
 }
