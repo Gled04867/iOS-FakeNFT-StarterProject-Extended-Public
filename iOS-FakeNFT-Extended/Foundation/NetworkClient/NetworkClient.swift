@@ -55,7 +55,6 @@ actor DefaultNetworkClient: NetworkClient {
         var urlRequest = URLRequest(url: endpoint)
         urlRequest.httpMethod = request.httpMethod.rawValue
 
-<<<<<<< HEAD
         if let dto = request.dto {
         
             if let formDto = dto as? UpdateProfileDto {
@@ -65,8 +64,7 @@ actor DefaultNetworkClient: NetworkClient {
                             urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
                                             urlRequest.httpBody = try? encoder.encode(dto)
                                         }
-                            
-=======
+                   
         if let formParameters = request.formParameters {
             var components = URLComponents()
             components.queryItems = formParameters.map { name, value in
@@ -79,7 +77,6 @@ actor DefaultNetworkClient: NetworkClient {
            let dtoEncoded = try? encoder.encode(dto) {
             urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
             urlRequest.httpBody = dtoEncoded
->>>>>>> e51f9c1fcb5e7b6290fb927a5a367a3667febe61
         }
         
         

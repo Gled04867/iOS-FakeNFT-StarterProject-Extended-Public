@@ -16,15 +16,12 @@ final class ServicesAssembly {
     ) {
         self.networkClient = networkClient
         self.nftStorage = nftStorage
-<<<<<<< HEAD
         
-        
-=======
         self.usersService = UsersService(networkClient: networkClient)
         self.profileService = ProfileServiceImpl(networkClient: networkClient)
         self.orderService = OrderService(networkClient: networkClient)
->>>>>>> e51f9c1fcb5e7b6290fb927a5a367a3667febe61
     }
+
 
     var nftService: NftService {
         NftServiceImpl(
@@ -32,7 +29,7 @@ final class ServicesAssembly {
             storage: nftStorage
         )
     }
-    var profileService: ProfileServiceProtocol {
+ /*   var profileService: ProfileServiceProtocol {
             ProfileService(networkClient: networkClient)
-        }
+        }*/
 }

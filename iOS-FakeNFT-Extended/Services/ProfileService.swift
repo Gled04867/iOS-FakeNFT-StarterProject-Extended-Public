@@ -50,7 +50,6 @@ class ProfileService: ProfileServiceProtocol {
             let request = UpdateProfileRequest(id: profileId, dto: dto)
             return try await networkClient.send(request: request)
         }
-=======
 protocol ProfileService: Sendable {
     func loadProfile() async throws -> Profile
     func setFavorite(id: String, isFavorite: Bool) async throws -> Profile
@@ -84,5 +83,4 @@ actor ProfileServiceImpl: ProfileService {
         try Task.checkCancellation()
         return try await networkClient.send(request: ProfileRequest.updateLikes(likes))
     }
->>>>>>> e51f9c1fcb5e7b6290fb927a5a367a3667febe61
 }

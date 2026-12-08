@@ -19,5 +19,4 @@ struct Nft: Decodable, Sendable {
     let name: String?
     let rating: Int?
     let price: Double?
->>>>>>> e51f9c1fcb5e7b6290fb927a5a367a3667febe61
 }
