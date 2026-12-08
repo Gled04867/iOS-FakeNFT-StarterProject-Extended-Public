@@ -1,4 +1,4 @@
-import SwiftUI
+/*import SwiftUI
 
 @MainActor
 struct StatisticsUserDetailsView: View {
@@ -132,4 +132,4 @@ struct StatisticsUserDetailsView: View {
         )
     }
 }
-#endif
+#endif*/

@@ -18,7 +18,7 @@ final class ServicesAssembly {
         self.nftStorage = nftStorage
         
         self.usersService = UsersService(networkClient: networkClient)
-        self.profileService = ProfileServiceImpl(networkClient: networkClient)
+        self.profileService = ProfileService(networkClient: networkClient)
         self.orderService = OrderService(networkClient: networkClient)
     }
 
