@@ -1,4 +1,4 @@
-/*import Observation
+import Observation
 
 @MainActor
 @Observable
@@ -87,4 +87,4 @@ final class StatisticsCollectionViewModel {
             updateState = Task.isCancelled ? .idle : .failure(update, error)
         }
     }
-}*/
+}

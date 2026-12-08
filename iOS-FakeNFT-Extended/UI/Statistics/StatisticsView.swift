@@ -1,4 +1,4 @@
-/*import SwiftUI
+import SwiftUI
 
 @MainActor
 struct StatisticsView: View {
@@ -330,4 +330,4 @@ actor StatisticsPreviewClient: NetworkClient {
         return try JSONDecoder().decode(T.self, from: data)
     }
 }
-#endif*/
+#endif

@@ -1,4 +1,4 @@
-/*import SwiftUI
+import SwiftUI
 
 @MainActor
 struct StatisticsCollectionView: View {
@@ -203,4 +203,4 @@ private struct StatisticsNftCard: View {
         )
     }
 }
-#endif*/
+#endif

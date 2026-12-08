@@ -29,12 +29,12 @@ struct TabBarView: View {
                 }
                 .backgroundStyle(.background)
 
-           /* StatisticsView(
+            StatisticsView(
                 usersService: servicesAssembly.usersService,
                 nftService: servicesAssembly.nftService,
                 profileService: servicesAssembly.profileService,
                 orderService: servicesAssembly.orderService
-            )*/
+            )
                 .tabItem {
                     Label {
                         Text("Tab.statistics")
