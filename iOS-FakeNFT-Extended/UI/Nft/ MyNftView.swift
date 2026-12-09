@@ -47,7 +47,7 @@ struct MyNftView: View {
                     } label: {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.blackDay)
+                            .foregroundColor(.ypBlack)
                     }
                 }
                 
@@ -57,7 +57,7 @@ struct MyNftView: View {
                     } label: {
                         Image(systemName: "line.3.horizontal.decrease")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.blackDay)
+                            .foregroundColor(.ypBlack)
                     }
                 }
             }

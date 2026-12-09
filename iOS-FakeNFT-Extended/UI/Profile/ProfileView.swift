@@ -114,10 +114,28 @@ struct ProfileView: View {
                 
                 Spacer()
             }
+<<<<<<< HEAD
             .padding(.horizontal)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .task {
                 await viewModel.loadProfile()
+=======
+            
+            VStack(alignment: .leading, spacing: 12) {
+                Text(viewModel.profile?.description ?? "")
+                    .font(.system(size: 13))
+                    .foregroundColor(.ypBlack)
+                
+                if let url = viewModel.websiteURL {
+                    Link(viewModel.profile?.website ?? "", destination: url)
+                        .font(.subheadline)
+                        .foregroundColor(.blueUniversal)
+                } else {
+                    Text(viewModel.profile?.website ?? "")
+                        .font(.subheadline)
+                        .foregroundColor(.blueUniversal)
+                }
+>>>>>>> 44940883a24a2023e3733ddfc819f7b7311a3825
             }
             .fullScreenCover(item: $activeDestination) { destination in
                 switch destination {
