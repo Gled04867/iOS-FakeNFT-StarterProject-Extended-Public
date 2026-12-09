@@ -29,7 +29,7 @@ struct MyNftView: View {
                     // Список карточек
                     List {
                         ForEach(viewModel.nfts) { nft in
-                            NftCell(nft: nft, isLiked: false) {
+                            MyNftCell(nft: nft, isLiked: false) {
                                 print("Нажат лайк на \(nft.name)")
                             }
                             .listRowSeparator(.hidden)

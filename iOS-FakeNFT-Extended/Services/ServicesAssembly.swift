@@ -9,6 +9,7 @@ final class ServicesAssembly {
 
     let usersService: UsersService
     let profileService: ProfileServiceProtocol
+    let nftProfileService: ProfileService
     let orderService: OrderServiceProtocol
 
     let nftActionStore: NftActionStore
@@ -22,17 +23,19 @@ final class ServicesAssembly {
         
         let usersService = UsersService(networkClient: networkClient)
         
-        let profileService = ProfileService(networkClient: networkClient) 
-        
+        let profileService = UserProfileService(networkClient: networkClient)
+        let nftProfileService = ProfileServiceImpl(networkClient: networkClient)
+
         let orderService = OrderService(networkClient: networkClient)
 
         self.usersService = usersService
         self.profileService = profileService
+        self.nftProfileService = nftProfileService
         self.orderService = orderService
 
         self.nftActionStore = NftActionStore(
             orderService: orderService,
-            profileService: profileService
+            profileService: nftProfileService
         )
     }
 

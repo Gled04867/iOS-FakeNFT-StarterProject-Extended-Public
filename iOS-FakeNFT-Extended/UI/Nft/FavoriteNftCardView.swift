@@ -14,7 +14,7 @@ struct FavoriteNftCardView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             ZStack(alignment: .topTrailing) {
-                AsyncImage(url: nft.images.first) { image in
+                AsyncImage(url: nft.imagesURL.first) { image in
                     image
                         .resizable()
                         .scaledToFill()

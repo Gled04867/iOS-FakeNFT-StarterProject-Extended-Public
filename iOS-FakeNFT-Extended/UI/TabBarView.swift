@@ -5,15 +5,13 @@ struct TabBarView: View {
 
     var body: some View {
         TabView {
-            NavigationStack {
-                ProfileView(services: servicesAssembly)
-            }
-            .tabItem {
-                Label(
-                    NSLocalizedString("Tab.profile", comment: "Профиль"),
-                    image: "profile_No_Active"
-                )
-            }
+            ProfileView(services: servicesAssembly)
+                .tabItem {
+                    Label(
+                        NSLocalizedString("Tab.profile", comment: "Профиль"),
+                        image: "profile_No_Active"
+                    )
+                }
 
             CatalogTabView()
                 .tabItem {
@@ -33,7 +31,7 @@ struct TabBarView: View {
             StatisticsView(
                 usersService: servicesAssembly.usersService,
                 nftService: servicesAssembly.nftService,
-                profileService: servicesAssembly.profileService,
+                profileService: servicesAssembly.nftProfileService,
                 orderService: servicesAssembly.orderService
             )
             .tabItem {

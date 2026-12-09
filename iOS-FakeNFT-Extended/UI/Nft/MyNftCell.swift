@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-struct NftCell: View {
+struct MyNftCell: View {
     let nft: Nft
     let isLiked: Bool
     let onLikeTap: () -> Void
@@ -16,7 +16,7 @@ struct NftCell: View {
             
             // 1. Картинка с сердечком поверх
             ZStack(alignment: .topTrailing) {
-                AsyncImage(url: nft.images.first) { image in
+                AsyncImage(url: nft.imagesURL.first) { image in
                     image
                         .resizable()
                         .scaledToFill()
