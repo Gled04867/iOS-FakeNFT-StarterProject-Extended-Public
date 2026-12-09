@@ -79,7 +79,10 @@ struct ProfileView: View {
                         .foregroundColor(.ypBlack)
 
                     if let url = viewModel.websiteURL {
-                        NavigationLink(destination: AuthorWebsiteView(url: url)) {
+                        NavigationLink {
+                            AuthorWebsiteView(url: url)
+                                .toolbar(.hidden, for: .tabBar)
+                        } label: {
                             Text(viewModel.profile?.website ?? "")
                                 .font(.subheadline)
                                 .foregroundStyle(.blueUniversal)
