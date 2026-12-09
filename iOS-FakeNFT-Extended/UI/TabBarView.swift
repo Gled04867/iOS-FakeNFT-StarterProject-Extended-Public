@@ -9,11 +9,7 @@ struct TabBarView: View {
                 .tabItem {
                     Label(
                         NSLocalizedString("Tab.profile", comment: "Профиль"),
-<<<<<<< HEAD
                         systemImage:"person.crop.circle.fill"
-=======
-                        systemImage: "person.crop.circle.fill"
->>>>>>> 44940883a24a2023e3733ddfc819f7b7311a3825
                     )
                 }
 

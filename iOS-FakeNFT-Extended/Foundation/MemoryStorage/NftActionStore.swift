@@ -13,30 +13,30 @@ import Observation
 final class NftActionStore {
     private let orderService: OrderServiceProtocol
     private let profileService: ProfileService
-
+    
     private(set) var cartIDs: Set<String> = []
     private(set) var favoriteIDs: Set<String> = []
-
+    
     private var profile: Profile?
     private(set) var isLoading = false
     private(set) var isUpdating = false
     private(set) var hasLoaded = false
     private(set) var error: CatalogError?
-
+    
     enum ActiveAction: Equatable {
         case cart(String)
         case favorite(String)
     }
     private(set) var activeAction: ActiveAction?
-
+    
     private enum FailedAction {
         case load
         case cart(String)
         case favorite(String)
     }
-
+    
     private var failedAction: FailedAction?
-
+    
     init(
         orderService: OrderServiceProtocol,
         profileService: ProfileService
@@ -44,20 +44,20 @@ final class NftActionStore {
         self.orderService = orderService
         self.profileService = profileService
     }
-
+    
     func load() async {
         guard !isLoading, !hasLoaded else { return }
-
+        
         error = nil
         isLoading = true
         defer { isLoading = false }
-
+        
         do {
             async let order = orderService.loadOrder()
             async let loadedProfile = profileService.loadProfile()
-
+            
             let (orderResult, profileResult) = try await (order, loadedProfile)
-
+            
             cartIDs = Set(orderResult.nfts)
             favoriteIDs = Set(profileResult.likes)
             profile = profileResult
@@ -68,10 +68,10 @@ final class NftActionStore {
             self.error = mapError(error)
         }
     }
-
+    
     func toggleCart(for id: String) async {
         guard hasLoaded, !isUpdating else { return }
-
+        
         error = nil
         isUpdating = true
         activeAction = .cart(id)
@@ -79,7 +79,7 @@ final class NftActionStore {
             isUpdating = false
             activeAction = nil
         }
-
+        
         do {
             let order = try await orderService.setInCart(
                 nftID: id,
@@ -96,31 +96,27 @@ final class NftActionStore {
     func syncCartIDs(_ ids: [String]) {
         cartIDs = Set(ids)
     }
-
+    
     func toggleFavorite(for id: String) async {
-        guard hasLoaded, !isUpdating, let profile else { return }
-
+        guard hasLoaded, !isUpdating else { return }
+        
         error = nil
+        
         isUpdating = true
         activeAction = .favorite(id)
+        
         defer {
             isUpdating = false
             activeAction = nil
         }
-
-        var updatedIDs = favoriteIDs
-
-        if updatedIDs.contains(id) {
-            updatedIDs.remove(id)
-        } else {
-            updatedIDs.insert(id)
-        }
-
-        let updatedProfile = profile.updatingLikes(Array(updatedIDs))
-
+        
         do {
-            let result = try await profileService.updateProfile(updatedProfile)
-            self.profile = result
+            let result = try await profileService.setFavorite(
+                id: id,
+                isFavorite: !favoriteIDs.contains(id)
+            )
+            
+            profile = result
             favoriteIDs = Set(result.likes)
             failedAction = nil
         } catch {
@@ -128,12 +124,12 @@ final class NftActionStore {
             self.error = mapError(error)
         }
     }
-
+    
     func retryLastAction() async {
         guard let failedAction else { return }
-
+        
         error = nil
-
+        
         switch failedAction {
         case .load:
             await load()
@@ -143,12 +139,12 @@ final class NftActionStore {
             await toggleFavorite(for: id)
         }
     }
-
+    
     func clearError() {
         error = nil
         failedAction = nil
     }
-
+    
     private func mapError(_ error: Error) -> CatalogError {
         if let networkError = error as? NetworkClientError {
             switch networkError {
@@ -174,21 +170,21 @@ final class NftActionStore {
                 return .requestError
             }
         }
-
+        
         if let urlError = error as? URLError {
             return mapURLError(urlError)
         }
-
+        
         return .unknownError
     }
-
+    
     private func mapURLError(_ error: URLError) -> CatalogError {
         switch error.code {
         case .notConnectedToInternet,
-             .cannotFindHost,
-             .cannotConnectToHost,
-             .dnsLookupFailed,
-             .networkConnectionLost:
+                .cannotFindHost,
+                .cannotConnectToHost,
+                .dnsLookupFailed,
+                .networkConnectionLost:
             return .networkError
         case .timedOut:
             return .timeoutError
