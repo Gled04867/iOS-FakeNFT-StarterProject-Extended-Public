@@ -98,29 +98,24 @@ final class NftActionStore {
     }
 
     func toggleFavorite(for id: String) async {
-        guard hasLoaded, !isUpdating, let profile else { return }
+        guard hasLoaded, !isUpdating else { return }
 
         error = nil
         isUpdating = true
         activeAction = .favorite(id)
+
         defer {
             isUpdating = false
             activeAction = nil
         }
 
-        var updatedIDs = favoriteIDs
-
-        if updatedIDs.contains(id) {
-            updatedIDs.remove(id)
-        } else {
-            updatedIDs.insert(id)
-        }
-
-        let updatedProfile = profile.updatingLikes(Array(updatedIDs))
-
         do {
-            let result = try await profileService.updateProfile(updatedProfile)
-            self.profile = result
+            let result = try await profileService.setFavorite(
+                id: id,
+                isFavorite: !favoriteIDs.contains(id)
+            )
+
+            profile = result
             favoriteIDs = Set(result.likes)
             failedAction = nil
         } catch {

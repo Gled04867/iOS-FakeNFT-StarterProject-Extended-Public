@@ -6,18 +6,20 @@ struct StatisticsCollectionView: View {
     @State private var retryCount = 0
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3)
+    private let nftActionStore: NftActionStore
 
     init(
         collectionNFTIDs: [String],
         nftService: NftService,
-        profileService: ProfileService,
-        orderService: OrderServiceProtocol
+        orderService: OrderServiceProtocol,
+        nftActionStore: NftActionStore
     ) {
+        self.nftActionStore = nftActionStore
         _viewModel = State(initialValue: StatisticsCollectionViewModel(
             collectionNFTIDs: collectionNFTIDs,
             nftService: nftService,
-            profileService: profileService,
-            orderService: orderService
+            orderService: orderService,
+            nftActionStore: nftActionStore
         ))
     }
 
@@ -191,12 +193,23 @@ private struct StatisticsNftCard: View {
 #if DEBUG
 #Preview("Коллекция NFT") {
     let networkClient = StatisticsPreviewClient()
+    let orderService = OrderService(networkClient: networkClient)
+    let profileService = ProfileServiceImpl(networkClient: networkClient)
+
+    let nftActionStore = NftActionStore(
+        orderService: orderService,
+        profileService: profileService
+    )
+
     NavigationStack {
         StatisticsCollectionView(
             collectionNFTIDs: ["1", "2", "3", "4", "5"],
-            nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
-            profileService: ProfileServiceImpl(networkClient: networkClient),
-            orderService: OrderService(networkClient: networkClient)
+            nftService: NftServiceImpl(
+                networkClient: networkClient,
+                storage: NftStorageImpl()
+            ),
+            orderService: orderService,
+            nftActionStore: nftActionStore
         )
     }
 }

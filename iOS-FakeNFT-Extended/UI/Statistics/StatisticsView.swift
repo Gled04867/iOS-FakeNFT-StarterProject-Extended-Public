@@ -8,19 +8,19 @@ struct StatisticsView: View {
     @State private var selectedUserID: String?
     private let usersService: UsersService
     private let nftService: NftService
-    private let profileService: ProfileService
     private let orderService: OrderServiceProtocol
+    private let nftActionStore: NftActionStore
 
     init(
         usersService: UsersService,
         nftService: NftService,
-        profileService: ProfileService,
-        orderService: OrderServiceProtocol
+        orderService: OrderServiceProtocol,
+        nftActionStore: NftActionStore
     ) {
         self.usersService = usersService
         self.nftService = nftService
-        self.profileService = profileService
         self.orderService = orderService
+        self.nftActionStore = nftActionStore
         _viewModel = State(initialValue: StatisticsViewModel(usersService: usersService))
     }
 
@@ -35,8 +35,8 @@ struct StatisticsView: View {
                         userID: id,
                         usersService: usersService,
                         nftService: nftService,
-                        profileService: profileService,
-                        orderService: orderService
+                        orderService: orderService,
+                        nftActionStore: nftActionStore
                     )
                 }
                 .toolbar {
@@ -251,11 +251,22 @@ struct StatisticsAvatarView: View {
 #if DEBUG
 #Preview("Статистика") {
     let networkClient = StatisticsPreviewClient()
+    let orderService = OrderService(networkClient: networkClient)
+    let profileService = ProfileServiceImpl(networkClient: networkClient)
+
+    let nftActionStore = NftActionStore(
+        orderService: orderService,
+        profileService: profileService
+    )
+
     StatisticsView(
         usersService: UsersService(networkClient: networkClient),
-        nftService: NftServiceImpl(networkClient: networkClient, storage: NftStorageImpl()),
-        profileService: ProfileServiceImpl(networkClient: networkClient),
-        orderService: OrderService(networkClient: networkClient)
+        nftService: NftServiceImpl(
+            networkClient: networkClient,
+            storage: NftStorageImpl()
+        ),
+        orderService: orderService,
+        nftActionStore: nftActionStore
     )
 }
 

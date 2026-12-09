@@ -15,13 +15,12 @@ struct FavoritesNftView: View {
         GridItem(.flexible(), spacing: 16)
     ]
     
-    init(favoriteIds: [String], services: ServicesAssembly) {
+    init(services: ServicesAssembly) {
         _viewModel = State(initialValue: FavoritesViewModel(
-            favoriteIds: favoriteIds,
             services: services
         ))
     }
-    
+
     var body: some View {
         VStack(spacing: 0) {
             // Кастомная шапка вместо NavigationStack
@@ -57,6 +56,13 @@ struct FavoritesNftView: View {
                     Spacer()
                     ProgressView("Загрузка...")
                     Spacer()
+                } else if let error = viewModel.errorMessage {
+                    Spacer()
+                    Text(error)
+                        .font(.system(size: 16))
+                        .multilineTextAlignment(.center)
+                        .padding()
+                    Spacer()
                 } else if viewModel.nfts.isEmpty {
                     Spacer()
                     Text("У вас ещё нет избранных NFT")
@@ -70,8 +76,8 @@ struct FavoritesNftView: View {
                                     nft: nft,
                                     isLiked: viewModel.isLiked(nft.id)
                                 ) {
-                                    withAnimation(.easeInOut(duration: 0.25)) {
-                                        viewModel.unlikeNft(nft.id)
+                                    Task {
+                                            await viewModel.unlikeNft(nft.id)
                                     }
                                 }
                             }

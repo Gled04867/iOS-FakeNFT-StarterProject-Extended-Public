@@ -5,12 +5,15 @@ import Observation
 final class StatisticsCollectionViewModel {
     private(set) var state: StatisticsCollectionState = .loading
     private(set) var updateState: StatisticsCollectionUpdateState = .idle
-    private(set) var favoriteNFTIDs: Set<String> = []
     private(set) var cartNFTIDs: Set<String> = []
     private let collectionNFTIDs: [String]
     private let nftService: NftService
-    private let profileService: ProfileService
     private let orderService: OrderServiceProtocol
+    private let nftActionStore: NftActionStore
+
+    var favoriteNFTIDs: Set<String> {
+        nftActionStore.favoriteIDs
+    }
 
     var pendingUpdate: StatisticsCollectionUpdate? {
         guard case .updating(let update) = updateState else { return nil }
@@ -25,13 +28,13 @@ final class StatisticsCollectionViewModel {
     init(
         collectionNFTIDs: [String],
         nftService: NftService,
-        profileService: ProfileService,
-        orderService: OrderServiceProtocol
+        orderService: OrderServiceProtocol,
+        nftActionStore: NftActionStore
     ) {
         self.collectionNFTIDs = collectionNFTIDs
         self.nftService = nftService
-        self.profileService = profileService
         self.orderService = orderService
+        self.nftActionStore = nftActionStore
     }
 
     func load() async {
@@ -42,12 +45,21 @@ final class StatisticsCollectionViewModel {
 
         state = .loading
         do {
-            async let profile = profileService.loadProfile()
             async let order = orderService.loadOrder()
             async let nfts = nftService.loadNfts(ids: collectionNFTIDs)
-            let (loadedProfile, loadedOrder, loadedNFTs) = try await (profile, order, nfts)
+
+            let (loadedOrder, loadedNFTs) = try await (order, nfts)
+
             try Task.checkCancellation()
-            favoriteNFTIDs = Set(loadedProfile.likes)
+
+            await nftActionStore.load()
+            
+            if let error = nftActionStore.error {
+                throw error
+            }
+
+            try Task.checkCancellation()
+
             cartNFTIDs = Set(loadedOrder.nfts)
             state = .loaded(loadedNFTs)
         } catch {
@@ -75,9 +87,13 @@ final class StatisticsCollectionViewModel {
 
         do {
             switch update {
-            case .favorite(let nftID, let isFavorite):
-                let profile = try await profileService.setFavorite(id: nftID, isFavorite: isFavorite)
-                favoriteNFTIDs = Set(profile.likes)
+            case .favorite(let nftID, _):
+                await nftActionStore.toggleFavorite(for: nftID)
+
+                if let error = nftActionStore.error {
+                    throw error
+                }
+
             case .cart(let nftID, let isInCart):
                 let order = try await orderService.setInCart(nftID: nftID, isInCart: isInCart)
                 cartNFTIDs = Set(order.nfts)

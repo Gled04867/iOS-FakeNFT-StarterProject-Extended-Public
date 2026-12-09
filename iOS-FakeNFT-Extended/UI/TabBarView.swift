@@ -31,8 +31,8 @@ struct TabBarView: View {
             StatisticsView(
                 usersService: servicesAssembly.usersService,
                 nftService: servicesAssembly.nftService,
-                profileService: servicesAssembly.nftProfileService,
-                orderService: servicesAssembly.orderService
+                orderService: servicesAssembly.orderService,
+                nftActionStore: servicesAssembly.nftActionStore
             )
             .tabItem {
                 Label {
