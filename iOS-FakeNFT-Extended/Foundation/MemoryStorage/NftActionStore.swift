@@ -80,8 +80,6 @@ final class NftActionStore {
             activeAction = nil
         }
 
-        var updatedIDs = cartIDs
-
         do {
             let order = try await orderService.setInCart(
                 nftID: id,

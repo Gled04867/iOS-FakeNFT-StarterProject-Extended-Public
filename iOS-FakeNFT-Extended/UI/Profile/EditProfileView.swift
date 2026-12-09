@@ -51,7 +51,7 @@ struct EditProfileView: View {
                             .font(.system(size: 14, weight: .bold)) // Размер иконки
                             .foregroundColor(.black)
                             .frame(width: 32, height: 32)
-                            .background(.grayLight)
+                            .background(.ypLightGray)
                             .clipShape(Circle())
                             .offset(x: 6, y: 6)
                         
@@ -69,7 +69,7 @@ struct EditProfileView: View {
                         TextField("Введите имя", text: $viewModel.name)
                             .padding(.horizontal, 16)
                             .frame(height: 44)
-                            .background(.lightGrey)
+                            .background(.ypLightGray)
                             .cornerRadius(12)
                         
                     }
@@ -80,7 +80,7 @@ struct EditProfileView: View {
                         
                         ZStack(alignment: .topLeading) {
                             RoundedRectangle(cornerRadius: 12)
-                                .fill(Color.lightGrey)
+                                .fill(Color.ypLightGray)
                             
                             TextEditor(text: $viewModel.description)
                                 .scrollContentBackground(.hidden)
@@ -99,7 +99,7 @@ struct EditProfileView: View {
                         TextField("Введите сайт", text: $viewModel.website)
                             .padding(.horizontal, 16)
                             .frame(height: 44)
-                            .background(.lightGrey)
+                            .background(.ypLightGray)
                             .cornerRadius(12)
                             .keyboardType(.URL)
                             .textInputAutocapitalization(.never) // Отключает заглавные буквы
@@ -127,7 +127,7 @@ struct EditProfileView: View {
                 .font(.system(size: 17, weight: .bold))
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(Color.blackDay)
+                .background(Color.ypBlack)
                 .foregroundColor(.white)
                 .cornerRadius(16)
                 .padding(.horizontal)

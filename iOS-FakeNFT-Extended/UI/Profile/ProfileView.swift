@@ -77,7 +77,7 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(viewModel.profile?.description ?? "")
                     .font(.system(size: 13))
-                    .foregroundColor(.blackDay)
+                    .foregroundColor(.ypBlack)
                 
                 if let url = viewModel.websiteURL {
                     Link(viewModel.profile?.website ?? "", destination: url)
