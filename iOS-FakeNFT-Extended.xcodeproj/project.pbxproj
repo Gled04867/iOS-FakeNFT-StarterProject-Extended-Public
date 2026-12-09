@@ -95,8 +95,7 @@
 		C0E717E530C861A300A85061 /* FavoritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717DF30C8616600A85061 /* FavoritesViewModel.swift */; };
 		C0E717E630C861A800A85061 /* EditProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717DE30C8616600A85061 /* EditProfileViewModel.swift */; };
 		C0E717E830C861DB00A85061 /* GetNftsRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717E730C861DB00A85061 /* GetNftsRequest.swift */; };
-		C0E717EA30C861E900A85061 /* ProfileRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717E930C861E900A85061 /* ProfileRequests.swift */; };
-		C0E717F030C862BA00A85061 /*  MyNftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EB30C862BA00A85061 /*  MyNftView.swift */; };
+		C0E717F030C862BA00A85061 /* MyNftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EB30C862BA00A85061 /* MyNftView.swift */; };
 		C0E717F130C862BA00A85061 /* FavoritesNftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717ED30C862BA00A85061 /* FavoritesNftView.swift */; };
 		C0E717F230C862BA00A85061 /* MyNftCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EE30C862BA00A85061 /* MyNftCell.swift */; };
 		C0E717F330C862BA00A85061 /* FavoriteNftCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EC30C862BA00A85061 /* FavoriteNftCardView.swift */; };
@@ -225,8 +224,7 @@
 		C0E717E030C8616600A85061 /* MyNftViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftViewModel.swift; sourceTree = "<group>"; };
 		C0E717E130C8616600A85061 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		C0E717E730C861DB00A85061 /* GetNftsRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNftsRequest.swift; sourceTree = "<group>"; };
-		C0E717E930C861E900A85061 /* ProfileRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequests.swift; sourceTree = "<group>"; };
-		C0E717EB30C862BA00A85061 /*  MyNftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = " MyNftView.swift"; sourceTree = "<group>"; };
+		C0E717EB30C862BA00A85061 /* MyNftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftView.swift; sourceTree = "<group>"; };
 		C0E717EC30C862BA00A85061 /* FavoriteNftCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteNftCardView.swift; sourceTree = "<group>"; };
 		C0E717ED30C862BA00A85061 /* FavoritesNftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesNftView.swift; sourceTree = "<group>"; };
 		C0E717EE30C862BA00A85061 /* MyNftCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftCell.swift; sourceTree = "<group>"; };
@@ -275,26 +273,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		336BE9C030B58ABD001975EF /* ViewModels */ = {
-			isa = PBXGroup;
-			children = (
-				336BE9C130B58AE2001975EF /* CartViewModel.swift */,
-				33B2B02130BEFBFD000613A7 /* PaymentViewModel.swift */,
-			);
-			path = ViewModels;
-			sourceTree = "<group>";
-		};
 		336BE9C330B59690001975EF /* Cart */ = {
 			isa = PBXGroup;
 			children = (
-				336BE9C430B596ED001975EF /* RatingView.swift */,
 				336BE9C830B599BD001975EF /* CartNftCell.swift */,
-				336BE9CA30B59CDE001975EF /* CartView.swift */,
-				336BE9CC30B59D3F001975EF /* CartTabView.swift */,
 				331DC6BF30B6E2C7008D200A /* CartPaymentPanel.swift */,
-				33B2B02330BF012E000613A7 /* PaymentView.swift */,
+				336BE9CC30B59D3F001975EF /* CartTabView.swift */,
+				336BE9CA30B59CDE001975EF /* CartView.swift */,
 				33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */,
 				33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */,
+				33B2B02330BF012E000613A7 /* PaymentView.swift */,
+				336BE9C430B596ED001975EF /* RatingView.swift */,
 			);
 			path = Cart;
 			sourceTree = "<group>";
@@ -302,9 +291,9 @@
 		7C0BAF0130B36BB9005D2E9F /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				7C0BAF0230B36BDD005D2E9F /* AppStorageKeys.swift */,
 				7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */,
 				7C0BAF0430B36C60005D2E9F /* SystemImages.swift */,
-				7C0BAF0230B36BDD005D2E9F /* AppStorageKeys.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -312,8 +301,10 @@
 		7C700D1D30AE109D0014EF9F /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				7C85ED4830B895BE00630348 /* CollectionViewModel.swift */,
-				7C700D1E30AE10DC0014EF9F /* CatalogViewModel.swift */,
+				7CD0C19830C9EB4E007BBEED /* Cart */,
+				7CD0C19730C9EB3E007BBEED /* Catalog */,
+				C0E717E230C8616600A85061 /* Profile */,
+				7CD0C19A30C9EC60007BBEED /* Statistics */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -321,8 +312,8 @@
 		7C85ED6430B8CE4000630348 /* Cell */ = {
 			isa = PBXGroup;
 			children = (
-				7C85ED6030B8CE2900630348 /* NftCell.swift */,
 				7C95702130AEF058000756F4 /* CollectionCell.swift */,
+				7C85ED6030B8CE2900630348 /* NftCell.swift */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -330,17 +321,63 @@
 		7C95701E30AEF00A000756F4 /* Catalog */ = {
 			isa = PBXGroup;
 			children = (
+				7C95701F30AEF050000756F4 /* CatalogView.swift */,
 				7C85ED6430B8CE4000630348 /* Cell */,
 				7C5F8DC930AF79FD002147A1 /* CollectionView.swift */,
-				7C95701F30AEF050000756F4 /* CatalogView.swift */,
 			);
 			path = Catalog;
+			sourceTree = "<group>";
+		};
+		7CD0C19730C9EB3E007BBEED /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				7C700D1E30AE10DC0014EF9F /* CatalogViewModel.swift */,
+				7C85ED4830B895BE00630348 /* CollectionViewModel.swift */,
+			);
+			path = Catalog;
+			sourceTree = "<group>";
+		};
+		7CD0C19830C9EB4E007BBEED /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				336BE9C130B58AE2001975EF /* CartViewModel.swift */,
+				33B2B02130BEFBFD000613A7 /* PaymentViewModel.swift */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		7CD0C19930C9EC1B007BBEED /* WebView */ = {
+			isa = PBXGroup;
+			children = (
+				7C85ED5A30B8AE5000630348 /* AuthorWebsiteView.swift */,
+				7C85ED5E30B8AFB100630348 /* WebView.swift */,
+			);
+			path = WebView;
+			sourceTree = "<group>";
+		};
+		7CD0C19A30C9EC60007BBEED /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */,
+				F17E9D3C452A4DD49EA10005 /* StatisticsViewModel.swift */,
+				F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
+		7CD0C19B30C9EC9A007BBEED /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */,
+				F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */,
+				F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */,
+			);
+			path = Statistics;
 			sourceTree = "<group>";
 		};
 		ABC5E15F2C31F5AF002B4068 = {
 			isa = PBXGroup;
 			children = (
-				C0E717E230C8616600A85061 /* ViewModels */,
 				ABC5E16A2C31F5AF002B4068 /* iOS-FakeNFT-Extended */,
 				ABC5E17B2C31F5B0002B4068 /* iOS-FakeNFT-ExtendedTests */,
 				ABC5E1852C31F5B0002B4068 /* iOS-FakeNFT-ExtendedUITests */,
@@ -361,7 +398,6 @@
 		ABC5E16A2C31F5AF002B4068 /* iOS-FakeNFT-Extended */ = {
 			isa = PBXGroup;
 			children = (
-				336BE9C030B58ABD001975EF /* ViewModels */,
 				ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */,
 				7C0BAF0630B3714B005D2E9F /* Localizable.xcstrings */,
 				ABC5E1952C31F64A002B4068 /* DesignSystem */,
@@ -434,9 +470,10 @@
 		ABC5E19E2C31F6C1002B4068 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				C0E717BE30C85E0100A85061 /* Profile */,
-				7C95702330AF3B47000756F4 /* CatalogSortOption.swift */,
 				ABC5E19F2C31F6CB002B4068 /* Network */,
+				C0E717BE30C85E0100A85061 /* Profile */,
+				7CD0C19B30C9EC9A007BBEED /* Statistics */,
+				7C95702330AF3B47000756F4 /* CatalogSortOption.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -444,16 +481,16 @@
 		ABC5E19F2C31F6CB002B4068 /* Network */ = {
 			isa = PBXGroup;
 			children = (
-				7C8D6A3930C1A44C0043CB99 /* Profile.swift */,
-				7CE34C9730C0C1230099554F /* Order.swift */,
 				7C5F8DC730AF6A77002147A1 /* CatalogError.swift */,
 				7CAEF2EC30B4D4C900EDAB7F /* CatalogServiceError.swift */,
-				7C700D1330AE04740014EF9F /* NftCollection.swift */,
-				ABC5E1A02C31F6D7002B4068 /* Nft.swift */,
-				7CAEF2E430B4BECF00EDAB7F /* User.swift */,
-				F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */,
 				33B2B01B30BEE515000613A7 /* Currency.swift */,
+				ABC5E1A02C31F6D7002B4068 /* Nft.swift */,
+				7C700D1330AE04740014EF9F /* NftCollection.swift */,
+				7CE34C9730C0C1230099554F /* Order.swift */,
 				33573FB430C565B100E6CE7A /* PaymentResponse.swift */,
+				7C8D6A3930C1A44C0043CB99 /* Profile.swift */,
+				F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */,
+				7CAEF2E430B4BECF00EDAB7F /* User.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -470,16 +507,16 @@
 		ABC5E1A92C31FABA002B4068 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				F17E9D3C452A4DD49EA10041 /* Order */,
 				ABC5E1AC2C31FB6C002B4068 /* Requests */,
+				336BE9BE30B44B94001975EF /* CartService.swift */,
 				7C700D1730AE05620014EF9F /* CatalogService.swift */,
+				33B2B01F30BEE567000613A7 /* CurrencyService.swift */,
 				ABC5E1AA2C31FACD002B4068 /* NftService.swift */,
 				7C8D6A3D30C1AC620043CB99 /* ProfileService.swift */,
-				7C8C3B8A30C9BA8900F56BD8 /* UserProfileService.swift */,
 				ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */,
+				7C8C3B8A30C9BA8900F56BD8 /* UserProfileService.swift */,
 				F17E9D3C452A4DD49EA10003 /* UsersService.swift */,
-				F17E9D3C452A4DD49EA10041 /* Order */,
-				336BE9BE30B44B94001975EF /* CartService.swift */,
-				33B2B01F30BEE567000613A7 /* CurrencyService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -487,20 +524,19 @@
 		ABC5E1AC2C31FB6C002B4068 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
-				C0E717E930C861E900A85061 /* ProfileRequests.swift */,
-				C0E717E730C861DB00A85061 /* GetNftsRequest.swift */,
-				7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */,
-				7CE34C9930C0C1A50099554F /* OrderRequest.swift */,
-				7C700D1530AE04A30014EF9F /* NftCollectionsRequest.swift */,
-				7CAEF2EA30B4CBEF00EDAB7F /* NftCollectionRequest.swift */,
-				7CAEF2E830B4C4A500EDAB7F /* UserRequest.swift */,
-				ABC5E1B12C31FBD4002B4068 /* ExampleRequest.swift */,
-				ABC5E1AD2C31FB7F002B4068 /* NftByIdRequest.swift */,
-				ABC5E1AF2C31FB90002B4068 /* RequestConstants.swift */,
-				F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */,
-				F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */,
 				33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */,
+				ABC5E1B12C31FBD4002B4068 /* ExampleRequest.swift */,
+				C0E717E730C861DB00A85061 /* GetNftsRequest.swift */,
+				ABC5E1AD2C31FB7F002B4068 /* NftByIdRequest.swift */,
+				7CAEF2EA30B4CBEF00EDAB7F /* NftCollectionRequest.swift */,
+				7C700D1530AE04A30014EF9F /* NftCollectionsRequest.swift */,
+				7CE34C9930C0C1A50099554F /* OrderRequest.swift */,
 				33573FB630C565F800E6CE7A /* PaymentRequest.swift */,
+				7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */,
+				ABC5E1AF2C31FB90002B4068 /* RequestConstants.swift */,
+				7CAEF2E830B4C4A500EDAB7F /* UserRequest.swift */,
+				F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */,
+				F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -508,17 +544,16 @@
 		ABC5E1B32C31FC03002B4068 /* UI */ = {
 			isa = PBXGroup;
 			children = (
-				C0E717EF30C862BA00A85061 /* Nft */,
-				C0E717B930C85DDE00A85061 /* Profile */,
-				7C85ED5E30B8AFB100630348 /* WebView.swift */,
-				7C85ED5A30B8AE5000630348 /* AuthorWebsiteView.swift */,
 				7C95701E30AEF00A000756F4 /* Catalog */,
 				336BE9C330B59690001975EF /* Cart */,
-				ABC5E16D2C31F5AF002B4068 /* ContentView.swift */,
-				ABC5E1B42C31FC57002B4068 /* TabBarView.swift */,
-				ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */,
+				C0E717EF30C862BA00A85061 /* Nft */,
 				ABC5E1C82C3203E9002B4068 /* NftDetails */,
+				C0E717B930C85DDE00A85061 /* Profile */,
 				F17E9D3C452A4DD49EA10021 /* Statistics */,
+				7CD0C19930C9EC1B007BBEED /* WebView */,
+				ABC5E16D2C31F5AF002B4068 /* ContentView.swift */,
+				ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */,
+				ABC5E1B42C31FC57002B4068 /* TabBarView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -528,10 +563,10 @@
 			children = (
 				ABC5E1D92C3204C7002B4068 /* Common */,
 				ABC5E1C92C3203F2002B4068 /* Cell */,
-				ABC5E1CE2C32041D002B4068 /* NftDetailViewController.swift */,
-				ABC5E1D02C32042C002B4068 /* NftDetailPresenter.swift */,
 				ABC5E1D22C320438002B4068 /* NftDetailAssembly.swift */,
 				ABC5E1D42C320446002B4068 /* NftDetailInput.swift */,
+				ABC5E1D02C32042C002B4068 /* NftDetailPresenter.swift */,
+				ABC5E1CE2C32041D002B4068 /* NftDetailViewController.swift */,
 			);
 			path = NftDetails;
 			sourceTree = "<group>";
@@ -548,11 +583,11 @@
 		ABC5E1D92C3204C7002B4068 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				ABC5E1DA2C3204CE002B4068 /* UIView+Constraints.swift */,
 				ABC5E1DC2C3204DC002B4068 /* CellsReusingUtils.swift */,
-				ABC5E1DE2C3204FB002B4068 /* LoadingView.swift */,
 				ABC5E1E32C32055B002B4068 /* ErrorView.swift */,
 				ABC5E1E52C320585002B4068 /* LinePageControl.swift */,
+				ABC5E1DE2C3204FB002B4068 /* LoadingView.swift */,
+				ABC5E1DA2C3204CE002B4068 /* UIView+Constraints.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -575,7 +610,7 @@
 			path = Profile;
 			sourceTree = "<group>";
 		};
-		C0E717E230C8616600A85061 /* ViewModels */ = {
+		C0E717E230C8616600A85061 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
 				C0E717DE30C8616600A85061 /* EditProfileViewModel.swift */,
@@ -583,16 +618,16 @@
 				C0E717E030C8616600A85061 /* MyNftViewModel.swift */,
 				C0E717E130C8616600A85061 /* ProfileViewModel.swift */,
 			);
-			path = ViewModels;
+			path = Profile;
 			sourceTree = "<group>";
 		};
 		C0E717EF30C862BA00A85061 /* Nft */ = {
 			isa = PBXGroup;
 			children = (
-				C0E717EB30C862BA00A85061 /*  MyNftView.swift */,
 				C0E717EC30C862BA00A85061 /* FavoriteNftCardView.swift */,
 				C0E717ED30C862BA00A85061 /* FavoritesNftView.swift */,
 				C0E717EE30C862BA00A85061 /* MyNftCell.swift */,
+				C0E717EB30C862BA00A85061 /* MyNftView.swift */,
 			);
 			path = Nft;
 			sourceTree = "<group>";
@@ -600,13 +635,9 @@
 		F17E9D3C452A4DD49EA10021 /* Statistics */ = {
 			isa = PBXGroup;
 			children = (
-				F17E9D3C452A4DD49EA10004 /* StatisticsView.swift */,
-				F17E9D3C452A4DD49EA10005 /* StatisticsViewModel.swift */,
+				F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */,
 				F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */,
-				F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */,
-				F17E9D3C452A4DD49EA10042 /* Models */,
-				F17E9D3C452A4DD49EA10043 /* ViewModels */,
-				F17E9D3C452A4DD49EA10044 /* Views */,
+				F17E9D3C452A4DD49EA10004 /* StatisticsView.swift */,
 			);
 			path = Statistics;
 			sourceTree = "<group>";
@@ -619,32 +650,6 @@
 				F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */,
 			);
 			path = Order;
-			sourceTree = "<group>";
-		};
-		F17E9D3C452A4DD49EA10042 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */,
-				F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */,
-				F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		F17E9D3C452A4DD49EA10043 /* ViewModels */ = {
-			isa = PBXGroup;
-			children = (
-				F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */,
-			);
-			path = ViewModels;
-			sourceTree = "<group>";
-		};
-		F17E9D3C452A4DD49EA10044 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */,
-			);
-			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -810,7 +815,7 @@
 				F17E9D3C452A4DD49EA10011 /* StatisticsUser.swift in Sources */,
 				F17E9D3C452A4DD49EA10012 /* UsersListRequest.swift in Sources */,
 				F17E9D3C452A4DD49EA10013 /* UsersService.swift in Sources */,
-				C0E717F030C862BA00A85061 /*  MyNftView.swift in Sources */,
+				C0E717F030C862BA00A85061 /* MyNftView.swift in Sources */,
 				C0E717F130C862BA00A85061 /* FavoritesNftView.swift in Sources */,
 				7C8C3B8B30C9BA9300F56BD8 /* UserProfileService.swift in Sources */,
 				C0E717F230C862BA00A85061 /* MyNftCell.swift in Sources */,
@@ -871,7 +876,6 @@
 				33B2B02030BEE567000613A7 /* CurrencyService.swift in Sources */,
 				336BE9C730B59996001975EF /* Nft+Mock.swift in Sources */,
 				ABC5E1CB2C3203FC002B4068 /* NftDetailCellModel.swift in Sources */,
-				C0E717EA30C861E900A85061 /* ProfileRequests.swift in Sources */,
 				7C700D1F30AE10E20014EF9F /* CatalogViewModel.swift in Sources */,
 				7C8D6A3A30C1A4560043CB99 /* Profile.swift in Sources */,
 				336BE9C930B599BD001975EF /* CartNftCell.swift in Sources */,

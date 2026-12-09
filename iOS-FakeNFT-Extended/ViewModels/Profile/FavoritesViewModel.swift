@@ -4,7 +4,6 @@
 //
 //  Created by Наринэ  Овсепян on 29.11.2026.
 //
-
 import Foundation
 import Observation
 
@@ -27,15 +26,6 @@ class FavoritesViewModel {
     func loadNfts() async {
         isLoading = true
         errorMessage = nil
-        await actionStore.load()
-
-        if let error = actionStore.error {
-            errorMessage = "Не удалось загрузить избранное: \(error)"
-            isLoading = false
-            return
-        }
-
-        defer { isLoading = false }
 
         likedIds = Array(actionStore.favoriteIDs)
 

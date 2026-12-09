@@ -22,7 +22,6 @@ enum ProfileDestination: Identifiable {
 
 struct ProfileView: View {
     @State private var activeDestination: ProfileDestination?
-
     @StateObject var viewModel: ProfileViewModel
     let services: ServicesAssembly
 
@@ -34,7 +33,6 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
-
                 HStack {
                     Spacer()
                     Button {
@@ -81,9 +79,7 @@ struct ProfileView: View {
                         .foregroundColor(.ypBlack)
 
                     if let url = viewModel.websiteURL {
-                        NavigationLink(
-                            destination: AuthorWebsiteView(url: url)
-                        ) {
+                        NavigationLink(destination: AuthorWebsiteView(url: url)) {
                             Text(viewModel.profile?.website ?? "")
                                 .font(.subheadline)
                                 .foregroundStyle(.blueUniversal)
