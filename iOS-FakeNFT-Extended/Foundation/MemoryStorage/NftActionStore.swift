@@ -82,20 +82,21 @@ final class NftActionStore {
 
         var updatedIDs = cartIDs
 
-        if updatedIDs.contains(id) {
-            updatedIDs.remove(id)
-        } else {
-            updatedIDs.insert(id)
-        }
-
         do {
-            let order = try await orderService.updateOrder(nftIDs: Array(updatedIDs))
+            let order = try await orderService.setInCart(
+                nftID: id,
+                isInCart: !cartIDs.contains(id)
+            )
             cartIDs = Set(order.nfts)
             failedAction = nil
         } catch {
             failedAction = .cart(id)
             self.error = mapError(error)
         }
+    }
+    
+    func syncCartIDs(_ ids: [String]) {
+        cartIDs = Set(ids)
     }
 
     func toggleFavorite(for id: String) async {

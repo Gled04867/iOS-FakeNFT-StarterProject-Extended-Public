@@ -14,6 +14,12 @@ struct TabBarView: View {
                 }
                 .backgroundStyle(.background)
 
+            CartTabView()
+                .tabItem {
+                    Label("Tab.cart", systemImage: "bag.fill")
+                }
+                .backgroundStyle(.background)
+
             StatisticsView(
                 usersService: servicesAssembly.usersService,
                 nftService: servicesAssembly.nftService,

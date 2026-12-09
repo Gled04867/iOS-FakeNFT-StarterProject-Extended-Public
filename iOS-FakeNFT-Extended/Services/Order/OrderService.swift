@@ -32,6 +32,10 @@ actor OrderService: OrderServiceProtocol {
         }
     }
 
+    func payOrder(currencyID: String) async throws -> PaymentResponse {
+        try await networkClient.send(request: PaymentRequest(currencyID: currencyID))
+    }
+
     // MARK: - Private Methods
 
     private func performUpdate(_ operation: () async throws -> Order) async throws -> Order {

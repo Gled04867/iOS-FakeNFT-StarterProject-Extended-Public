@@ -61,8 +61,7 @@ actor DefaultNetworkClient: NetworkClient {
                 URLQueryItem(name: name, value: value)
             }
             urlRequest.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-            let formBody = components.percentEncodedQuery
-            urlRequest.httpBody = formBody?.data(using: .utf8)
+            urlRequest.httpBody = Data((components.percentEncodedQuery ?? "").utf8)
         } else if let dto = request.dto,
            let dtoEncoded = try? encoder.encode(dto) {
             urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
