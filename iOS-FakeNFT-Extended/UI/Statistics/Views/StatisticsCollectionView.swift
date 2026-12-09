@@ -102,7 +102,7 @@ private struct StatisticsNftCard: View {
             Color(.ypLightGray)
                 .aspectRatio(1, contentMode: .fit)
                 .overlay {
-                    AsyncImage(url: nft.images.first) { phase in
+                    AsyncImage(url: nft.imagesURL.first) { phase in
                         if let image = phase.image {
                             image.resizable().scaledToFill()
                         } else {
@@ -117,31 +117,28 @@ private struct StatisticsNftCard: View {
                 }
 
             VStack(alignment: .leading, spacing: 4) {
-                if let rating = nft.rating {
-                    HStack(spacing: 2) {
-                        ForEach(0..<5) { index in
-                            Image(.star)
-                                .resizable()
-                                .frame(width: 12, height: 12)
-                                .foregroundStyle(index < rating ? Color(.yellowUniversal) : Color(.ypLightGray))
-                        }
+                let rating = nft.rating
+                HStack(spacing: 2) {
+                    ForEach(0..<5) { index in
+                        Image(.star)
+                            .resizable()
+                            .frame(width: 12, height: 12)
+                            .foregroundStyle(index < rating ? Color(.yellowUniversal) : Color(.ypLightGray))
                     }
                 }
 
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 4) {
-                        if let name = nft.name {
-                            Text(verbatim: name)
-                                .font(.body.bold())
-                                .lineLimit(2)
-                        }
+                        Text(verbatim: nft.name)
+                            .font(.body.bold())
+                            .lineLimit(2)
 
-                        if let price = nft.price {
-                            let amount = price.formatted(.number.precision(.fractionLength(2)))
-                            Text("Statistics.collection.price \(amount)")
-                                .font(.system(size: priceSize, weight: .medium))
-                                .tracking(-0.24)
-                        }
+
+                        let amount = nft.price.formatted(.number.precision(.fractionLength(2)))
+                        Text("Statistics.collection.price \(amount)")
+                            .font(.system(size: priceSize, weight: .medium))
+                            .tracking(-0.24)
+
                     }
                     .frame(maxWidth: .infinity, minHeight: 40, alignment: .topLeading)
 

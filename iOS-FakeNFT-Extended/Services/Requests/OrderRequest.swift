@@ -18,10 +18,7 @@ struct OrderRequest: NetworkRequest {
     var formParameters: [(String, String)]? {
         guard let nftIDs else { return nil }
 
-        if nftIDs.isEmpty {
-            return [("nfts", "null")]
-        }
-
-        return nftIDs.map { ("nfts", $0) }
+        guard !nftIDs.isEmpty else { return [] }
+        return [("nfts", nftIDs.joined(separator: ","))]
     }
 }

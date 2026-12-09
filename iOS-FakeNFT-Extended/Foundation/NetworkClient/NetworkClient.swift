@@ -55,23 +55,20 @@ actor DefaultNetworkClient: NetworkClient {
         var urlRequest = URLRequest(url: endpoint)
         urlRequest.httpMethod = request.httpMethod.rawValue
 
-        if let dto = request.dto {
-        
-            if let formDto = dto as? UpdateProfileDto {
-                            urlRequest.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-                            urlRequest.httpBody = formDto.toFormURLEncoded()
-                        } else {
-                            urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
-                                            urlRequest.httpBody = try? encoder.encode(dto)
-                                        }
-                            
+        if let formParameters = request.formParameters {
+            var components = URLComponents()
+            components.queryItems = formParameters.map { name, value in
+                URLQueryItem(name: name, value: value)
+            }
+            urlRequest.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            urlRequest.httpBody = Data((components.percentEncodedQuery ?? "").utf8)
+        } else if let dto = request.dto,
+           let dtoEncoded = try? encoder.encode(dto) {
+            urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            urlRequest.httpBody = dtoEncoded
         }
         
-        
         urlRequest.addValue(RequestConstants.token, forHTTPHeaderField: "X-Practicum-Mobile-Token")
-
-        
-
         
         return urlRequest
     }

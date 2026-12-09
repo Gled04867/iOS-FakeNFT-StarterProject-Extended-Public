@@ -1,31 +1,32 @@
 import SwiftUI
 
 struct TabBarView: View {
-    
-    let services: ServicesAssembly
-    
-
     @Environment(ServicesAssembly.self) private var servicesAssembly
-
 
     var body: some View {
         TabView {
             NavigationStack {
-                ProfileView(services: services)
+                ProfileView(services: servicesAssembly)
             }
             .tabItem {
                 Label(
-                    NSLocalizedString("Профиль", comment: ""),
+                    NSLocalizedString("Tab.profile", comment: "Профиль"),
                     image: "profile_No_Active"
                 )
             }
-            
-            TestCatalogView()
+
+            CatalogTabView()
                 .tabItem {
                     Label(
-                        NSLocalizedString("Каталог", comment: ""),
-                        systemImage: "square.stack.3d.up.fill"
+                        NSLocalizedString("Tab.catalog", comment: ""),
+                        systemImage: SystemImage.squareStack3dUpFill
                     )
+                }
+                .backgroundStyle(.background)
+
+            CartTabView()
+                .tabItem {
+                    Label("Tab.cart", systemImage: "bag.fill")
                 }
                 .backgroundStyle(.background)
 
@@ -35,14 +36,36 @@ struct TabBarView: View {
                 profileService: servicesAssembly.profileService,
                 orderService: servicesAssembly.orderService
             )
-                .tabItem {
-                    Label {
-                        Text("Tab.statistics")
-                    } icon: {
-                        Image(.statisticsTab).renderingMode(.template)
-                    }
+            .tabItem {
+                Label {
+                    Text("Tab.statistics")
+                } icon: {
+                    Image(.statisticsTab).renderingMode(.template)
                 }
+            }
         }
         .backgroundStyle(.background)
+    }
+}
+
+// MARK: - CatalogTabView
+
+struct CatalogTabView: View {
+    @Environment(ServicesAssembly.self) private var service
+    @State private var viewModel: CatalogViewModel?
+
+    var body: some View {
+        Group {
+            if let viewModel {
+                CatalogView(viewModel: viewModel)
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            if viewModel == nil {
+                viewModel = CatalogViewModel(catalogService: service.catalogService)
+            }
+        }
     }
 }
