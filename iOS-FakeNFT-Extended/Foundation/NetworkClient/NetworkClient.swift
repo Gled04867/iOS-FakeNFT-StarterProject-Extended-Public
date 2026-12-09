@@ -70,6 +70,7 @@ actor DefaultNetworkClient: NetworkClient {
         
         urlRequest.addValue(RequestConstants.token, forHTTPHeaderField: "X-Practicum-Mobile-Token")
         
+        print("🌐 URL: \(endpoint.absoluteString)")
         return urlRequest
     }
 

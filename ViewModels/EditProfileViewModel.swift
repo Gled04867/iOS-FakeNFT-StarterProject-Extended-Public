@@ -6,17 +6,19 @@
 //
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-class EditProfileViewModel: ObservableObject {
-    @Published var name: String
-    @Published var description: String
-    @Published var website: String
-    @Published var avatarUrl: String?
+final class EditProfileViewModel {
+    var name: String
+    var description: String
+    var website: String
+    var avatarUrl: String?
     
-    @Published var selectedImageData: Data?
-    @Published var isSaving = false
-    @Published var showError = false
+    var selectedImageData: Data?
+    var isSaving = false
+    var showError = false
     
     private let profileService: ProfileServiceProtocol
     private let onSaveSuccess: (UserProfile) -> Void
@@ -41,22 +43,22 @@ class EditProfileViewModel: ObservableObject {
     
     func saveProfile() async {
         isSaving = true
-                showError = false
-                
-                do {
-                    let updatedProfile = try await profileService.updateProfile(
-                                    name: name,
-                                    description: description,
-                                    website: website,
-                                    avatarUrl: avatarUrl
-                                )
-                    onSaveSuccess(updatedProfile)
-                                isSaving = false
-                                
-                } catch {
-                    print("❌ Ошибка сохранения: \(error)")
-                    isSaving = false
-                    showError = true
-                }
+        showError = false
+        
+        do {
+            let updatedProfile = try await profileService.updateProfile(
+                name: name,
+                description: description,
+                website: website,
+                avatarUrl: avatarUrl
+            )
+            onSaveSuccess(updatedProfile)
+            isSaving = false
+            
+        } catch {
+            print("❌ Ошибка сохранения: \(error)")
+            isSaving = false
+            showError = true
+        }
     }
 }

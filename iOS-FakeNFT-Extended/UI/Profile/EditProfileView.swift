@@ -10,20 +10,18 @@ import SwiftUI
 struct EditProfileView: View {
     
     @Environment(\.dismiss) private var dismiss
-    @StateObject private var viewModel: EditProfileViewModel
-    
+    @State private var viewModel: EditProfileViewModel
     @State private var isPhotoDialogPresented = false
     @State private var isUrlAlertPresented = false
     @State private var inputUrl: String = ""
     
     init(profile: UserProfile, services: ServicesAssembly, onSaveSuccess: @escaping (UserProfile) -> Void) {
-        _viewModel = StateObject(wrappedValue: EditProfileViewModel(
+        _viewModel = State(initialValue: EditProfileViewModel(
             profile: profile,
             service: services.profileService,
             onSaveSuccess: onSaveSuccess
         ))
     }
-    
     
     
     var body: some View {
@@ -174,4 +172,3 @@ struct EditProfileView: View {
         }
     }
 }
-    

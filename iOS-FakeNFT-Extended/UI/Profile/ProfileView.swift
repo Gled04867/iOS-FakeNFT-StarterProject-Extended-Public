@@ -32,108 +32,114 @@ struct ProfileView: View {
     }
     
     var body: some View {
-        VStack(spacing: 24) {
-            
-            HStack {
-                Spacer()
-                Button {
-                    viewModel.openEditScreen()
-                    activeDestination = .editProfile
-                } label: {
-                    Image("update")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 42, height: 42)
-                }
-                .frame(width: 42, height: 42)
-            }
-            
-            HStack(spacing: 16) {
-                if let avatarUrlString = viewModel.profile?.avatar,
-                   let url = URL(string: avatarUrlString) {
-                    AsyncImage(url: url) { image in
-                        image.resizable().scaledToFill()
-                    } placeholder: {
-                        ProgressView()
+        NavigationStack {
+            VStack(spacing: 24) {
+                
+                HStack {
+                    Spacer()
+                    Button {
+                        viewModel.openEditScreen()
+                        activeDestination = .editProfile
+                    } label: {
+                        Image("update")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 42, height: 42)
                     }
-                    .frame(width: 72, height: 72)
-                    .clipShape(Circle())
-                    .overlay(Circle().stroke(Color.gray.opacity(0.3), lineWidth: 1))
-                } else {
-                    Image("avatar")
-                        .resizable()
+                    .frame(width: 42, height: 42)
+                }
+                
+                HStack(spacing: 16) {
+                    if let avatarUrlString = viewModel.profile?.avatar,
+                       let url = URL(string: avatarUrlString) {
+                        AsyncImage(url: url) { image in
+                            image.resizable().scaledToFill()
+                        } placeholder: {
+                            ProgressView()
+                        }
                         .frame(width: 72, height: 72)
                         .clipShape(Circle())
-                        .foregroundColor(.gray.opacity(0.5))
+                        .overlay(Circle().stroke(Color.gray.opacity(0.3), lineWidth: 1))
+                    } else {
+                        Image("avatar")
+                            .resizable()
+                            .frame(width: 72, height: 72)
+                            .clipShape(Circle())
+                            .foregroundColor(.gray.opacity(0.5))
+                    }
+                    
+                    Text(viewModel.profile?.name ?? "Загрузка...")
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                    
+                    Spacer()
                 }
                 
-                Text(viewModel.profile?.name ?? "Загрузка...")
-                    .font(.title3)
-                    .fontWeight(.semibold)
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(viewModel.profile?.description ?? "")
+                        .font(.system(size: 13))
+                        .foregroundColor(.blackDay)
+                    
+                    if let url = viewModel.websiteURL {
+                        NavigationLink(
+                            destination: AuthorWebsiteView(url: url)
+                        ) {
+                            Text(viewModel.profile?.website ?? "")
+                                .font(.subheadline)
+                                .foregroundStyle(.blueUniversal)
+                        }
+                    } else {
+                        Text(viewModel.profile?.website ?? "")
+                            .font(.subheadline)
+                            .foregroundColor(.blueUniversal)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                
+                VStack(spacing: 0) {
+                    Button {
+                        activeDestination = .myNft
+                    } label: {
+                        ProfileMenuRow(title: "Мои NFT", count: viewModel.nftCount)
+                    }
+                    .buttonStyle(.plain)
+                    
+                    Button {
+                        activeDestination = .favorites
+                    } label: {
+                        ProfileMenuRow(title: "Избранные NFT", count: viewModel.profile?.likes.count ?? 0)
+                    }
+                    .buttonStyle(.plain)
+                }
                 
                 Spacer()
             }
-            
-            VStack(alignment: .leading, spacing: 12) {
-                Text(viewModel.profile?.description ?? "")
-                    .font(.system(size: 13))
-                    .foregroundColor(.blackDay)
-                
-                if let url = viewModel.websiteURL {
-                    Link(viewModel.profile?.website ?? "", destination: url)
-                        .font(.subheadline)
-                        .foregroundColor(.blueUniversal)
-                } else {
-                    Text(viewModel.profile?.website ?? "")
-                        .font(.subheadline)
-                        .foregroundColor(.blueUniversal)
-                }
+            .padding(.horizontal)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .task {
+                await viewModel.loadProfile()
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            
-            VStack(spacing: 0) {
-                Button {
-                    activeDestination = .myNft
-                } label: {
-                    ProfileMenuRow(title: "Мои NFT", count: viewModel.nftCount)
-                }
-                .buttonStyle(.plain)
-                
-                Button {
-                    activeDestination = .favorites
-                } label: {
-                    ProfileMenuRow(title: "Избранные NFT", count: viewModel.profile?.likes.count ?? 0)
-                }
-                .buttonStyle(.plain)
-            }
-            
-            Spacer()
-        }
-        .padding(.horizontal)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .task {
-            await viewModel.loadProfile()
-        }
-        .fullScreenCover(item: $activeDestination) { destination in
-            switch destination {
-            case .myNft:
-                if let nftIds = viewModel.profile?.nfts {
-                    MyNftView(myNftIds: nftIds, services: services)
-                } else {
-                    Text("Нет NFT")
-                }
-            case .favorites:
-                FavoritesNftView(favoriteIds: viewModel.profile?.likes ?? [], services: services)
-            case .editProfile:
-                if let profile = viewModel.profile {
-                    EditProfileView(
-                        profile: profile,
-                        services: services,
-                        onSaveSuccess: { updatedProfile in
-                            viewModel.profile = updatedProfile
-                            viewModel.isEditing = false
-                        }
-                    )
+            .fullScreenCover(item: $activeDestination) { destination in
+                switch destination {
+                case .myNft:
+                    if let nftIds = viewModel.profile?.nfts {
+                        MyNftView(myNftIds: nftIds, services: services)
+                    } else {
+                        Text("Нет NFT")
+                    }
+                case .favorites:
+                    FavoritesNftView(favoriteIds: viewModel.profile?.likes ?? [], services: services)
+                case .editProfile:
+                    if let profile = viewModel.profile {
+                        EditProfileView(
+                            profile: profile,
+                            services: services,
+                            onSaveSuccess: { updatedProfile in
+                                viewModel.profile = updatedProfile
+                                viewModel.isEditing = false
+                            }
+                        )
+                    }
                 }
             }
         }

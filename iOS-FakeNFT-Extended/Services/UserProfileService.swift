@@ -12,19 +12,19 @@ protocol ProfileServiceProtocol: Sendable {
 }
 
 final class UserProfileService: ProfileServiceProtocol {
-
+    
     private let networkClient: NetworkClient
-    private let profileId = "431a48d1-40cf-4242-9b09-492dc61af689"
-
+    private let profileId = "1"
+    
     init(networkClient: NetworkClient) {
         self.networkClient = networkClient
     }
-
+    
     func fetchProfile() async throws -> UserProfile {
         let request = GetProfileRequest(id: profileId)
         return try await networkClient.send(request: request)
     }
-
+    
     func updateProfile(
         name: String,
         description: String,
@@ -32,27 +32,27 @@ final class UserProfileService: ProfileServiceProtocol {
         avatarUrl: String?
     ) async throws -> UserProfile {
         let current = try await fetchProfile()
-        let dto = UpdateProfileDto(
+        let request = UpdateProfileRequest(
+            id: profileId,
             name: name,
             description: description,
             website: website,
             avatar: avatarUrl,
             likes: current.likes
         )
-        let request = UpdateProfileRequest(id: profileId, dto: dto)
         return try await networkClient.send(request: request)
     }
-
+    
     func updateLikes(_ likes: [String]) async throws -> UserProfile {
         let current = try await fetchProfile()
-        let dto = UpdateProfileDto(
-            name: current.name,
-            description: current.description,
-            website: current.website,
-            avatar: current.avatar,
-            likes: likes
-        )
-        let request = UpdateProfileRequest(id: profileId, dto: dto)
-        return try await networkClient.send(request: request)
-    }
-}
+        let request = UpdateProfileRequest(
+                    id: profileId,
+                    name: current.name,
+                    description: current.description,
+                    website: current.website,
+                    avatar: current.avatar,
+                    likes: likes
+                )
+                return try await networkClient.send(request: request)
+            }
+        }
