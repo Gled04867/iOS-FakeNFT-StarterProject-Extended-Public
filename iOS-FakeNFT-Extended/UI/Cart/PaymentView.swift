@@ -1,7 +1,12 @@
 import SwiftUI
 
 struct PaymentView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var isPaymentErrorPresented = false
+    @State private var isTermsPresented = false
+    
     let viewModel: PaymentViewModel
+    let onCartCleared: () -> Void
 
     private let columns = [
         GridItem(.flexible(), spacing: 8),
@@ -9,17 +14,66 @@ struct PaymentView: View {
     ]
 
     var body: some View {
-        VStack(spacing: 0) {
-            content
+        Group {
+            switch viewModel.paymentState {
+            case .succeeded:
+                PaymentSuccessView {
+                    onCartCleared()
+                    dismiss()
+                }
+
+            case .cartCleanupFailed:
+                VStack(spacing: 16) {
+                    Text("Payment.clearCart.error")
+                        .multilineTextAlignment(.center)
+
+                    Button("Error.repeat") {
+                        Task { await viewModel.retryCartCleanup() }
+                    }
+                }
+                .padding(24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            paymentPanel
+            default:
+                VStack(spacing: 0) {
+                    content
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    paymentPanel
+                }
+            }
         }
         .background(Color.ypWhite)
         .navigationTitle(Text("Payment.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
+        .navigationBarBackButtonHidden(
+            viewModel.paymentState == .processing
+                || viewModel.paymentState == .cartCleanupFailed
+        )
+        .toolbar(
+            viewModel.paymentState == .succeeded ? .hidden : .visible,
+            for: .navigationBar
+        )
         .toolbar(.hidden, for: .tabBar)
+        .sheet(isPresented: $isTermsPresented) {
+            NavigationStack {
+                PaymentTermsWebView()
+                    .navigationTitle(Text("Payment.terms.title"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Payment.terms.close") {
+                                isTermsPresented = false
+                            }
+                        }
+                    }
+            }
+        }
+        .alert("Payment.error.title", isPresented: $isPaymentErrorPresented) {
+            Button("Payment.error.cancel", role: .cancel) {}
+
+            Button("Error.repeat", action: submitPayment)
+        }
         .task {
             if viewModel.state == .idle {
                 await viewModel.loadCurrencies()
@@ -93,6 +147,7 @@ struct PaymentView: View {
             .contentShape(shape)
         }
         .buttonStyle(.plain)
+        .disabled(viewModel.paymentState == .processing || viewModel.paymentState == .succeeded)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -110,19 +165,56 @@ struct PaymentView: View {
             Text("Payment.terms.notice")
                 .foregroundStyle(Color.ypBlack)
 
-            Text("Payment.terms.link")
-                .foregroundStyle(Color.blueUniversal)
+            Button {
+                isTermsPresented = true
+            } label: {
+                Text("Payment.terms.link")
+                    .foregroundStyle(Color.blueUniversal)
+            }
+            .buttonStyle(.plain)
+            .disabled(viewModel.paymentState == .processing)
 
-            Text("Payment.pay")
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(Color.whiteUniversal)
+            Button(action: submitPayment) {
+                Group {
+                    if viewModel.paymentState == .processing {
+                        ProgressView()
+                            .tint(Color.whiteUniversal)
+                    } else {
+                        Text("Payment.pay")
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(Color.whiteUniversal)
+                    }
+                }
                 .frame(maxWidth: .infinity, minHeight: 60)
-                .background(Color.blackUniversal, in: RoundedRectangle(cornerRadius: 16))
-                .padding(.top, 14)
+                .background(
+                    Color.blackUniversal,
+                    in: RoundedRectangle(cornerRadius: 16)
+                )
+                .opacity(viewModel.canPay || viewModel.paymentState == .processing ? 1 : 0.6)
+            }
+            .buttonStyle(.plain)
+            .disabled(!viewModel.canPay)
+            .accessibilityLabel(Text("Payment.pay"))
+            .padding(.top, 14)
         }
         .font(.system(size: 13))
         .padding(16)
         .background(Color.ypLightGray, in: RoundedRectangle(cornerRadius: 12))
+    }
+    
+    private func submitPayment() {
+        guard viewModel.canPay else { return }
+
+        Task {
+            await viewModel.pay()
+
+            switch viewModel.paymentState {
+            case .rejected, .failed:
+                isPaymentErrorPresented = true
+            default:
+                break
+            }
+        }
     }
 }
 
@@ -134,7 +226,11 @@ struct PaymentView: View {
 
     NavigationStack {
         PaymentView(
-            viewModel: PaymentViewModel(currencyService: services.currencyService)
+            viewModel: PaymentViewModel(
+                currencyService: services.currencyService,
+                orderService: services.orderService
+            ),
+            onCartCleared: {}
         )
     }
 }

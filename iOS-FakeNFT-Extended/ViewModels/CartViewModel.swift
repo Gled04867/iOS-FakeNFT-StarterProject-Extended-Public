@@ -42,17 +42,21 @@ final class CartViewModel {
         isLoadingCart = true
         defer { isLoadingCart = false }
 
-        if nfts.isEmpty {
+        let previousState = state
+        if nfts.isEmpty || state == .error {
             state = .loading
         }
 
         do {
-            nfts = try await cartService.loadCartNfts()
+            let loadedNfts = try await cartService.loadCartNfts()
+            try Task.checkCancellation()
+
+            nfts = loadedNfts
             state = nfts.isEmpty ? .empty : .loaded
         } catch is CancellationError {
-            return
+            state = previousState
         } catch let error as URLError where error.code == .cancelled {
-            return
+            state = previousState
         } catch {
             state = .error
         }
@@ -66,6 +70,11 @@ final class CartViewModel {
         try await cartService.removeNft(id: id)
         nfts.removeAll { $0.id == id }
         state = nfts.isEmpty ? .empty : .loaded
+    }
+    
+    func applyClearedOrder() {
+        nfts.removeAll()
+        state = .empty
     }
 
     func sortedNfts(by option: SortOption) -> [Nft] {

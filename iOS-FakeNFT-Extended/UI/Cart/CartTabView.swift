@@ -18,7 +18,9 @@ struct CartTabView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $isPaymentPresented) {
                 if let paymentViewModel {
-                    PaymentView(viewModel: paymentViewModel)
+                    PaymentView(viewModel: paymentViewModel) {
+                        viewModel?.applyClearedOrder()
+                    }
                 }
             }
         }
@@ -30,7 +32,10 @@ struct CartTabView: View {
     }
 
     private func openPayment() {
-        paymentViewModel = PaymentViewModel(currencyService: services.currencyService)
+        paymentViewModel = PaymentViewModel(
+            currencyService: services.currencyService,
+            orderService: services.orderService
+        )
         isPaymentPresented = true
     }
 }
