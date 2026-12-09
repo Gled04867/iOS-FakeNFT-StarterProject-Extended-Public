@@ -5,6 +5,16 @@ struct TabBarView: View {
 
     var body: some View {
         TabView {
+            NavigationStack {
+                ProfileView(services: servicesAssembly)
+            }
+            .tabItem {
+                Label(
+                    NSLocalizedString("Tab.profile", comment: "Профиль"),
+                    image: "profile_No_Active"
+                )
+            }
+
             CatalogTabView()
                 .tabItem {
                     Label(
@@ -26,14 +36,15 @@ struct TabBarView: View {
                 profileService: servicesAssembly.profileService,
                 orderService: servicesAssembly.orderService
             )
-                .tabItem {
-                    Label {
-                        Text("Tab.statistics")
-                    } icon: {
-                        Image(.statisticsTab).renderingMode(.template)
-                    }
+            .tabItem {
+                Label {
+                    Text("Tab.statistics")
+                } icon: {
+                    Image(.statisticsTab).renderingMode(.template)
                 }
+            }
         }
+        .backgroundStyle(.background)
     }
 }
 
