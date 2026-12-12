@@ -1,16 +1,69 @@
 import SwiftUI
 
 struct TabBarView: View {
+    @Environment(ServicesAssembly.self) private var servicesAssembly
+
     var body: some View {
         TabView {
-            TestCatalogView()
+            ProfileView(services: servicesAssembly)
+                .tabItem {
+                    Label(
+                        NSLocalizedString("Tab.profile", comment: "Профиль"),
+                        systemImage:"person.crop.circle.fill"
+                    )
+                }
+
+            CatalogTabView()
                 .tabItem {
                     Label(
                         NSLocalizedString("Tab.catalog", comment: ""),
-                        systemImage: "square.stack.3d.up.fill"
+                        systemImage: SystemImage.squareStack3dUpFill
                     )
                 }
                 .backgroundStyle(.background)
+
+            CartTabView()
+                .tabItem {
+                    Label("Tab.cart", systemImage: "bag.fill")
+                }
+                .backgroundStyle(.background)
+
+            StatisticsView(
+                usersService: servicesAssembly.usersService,
+                nftService: servicesAssembly.nftService,
+                orderService: servicesAssembly.orderService,
+                nftActionStore: servicesAssembly.nftActionStore
+            )
+            .tabItem {
+                Label {
+                    Text("Tab.statistics")
+                } icon: {
+                    Image(.statisticsTab).renderingMode(.template)
+                }
+            }
+        }
+        .backgroundStyle(.background)
+    }
+}
+
+// MARK: - CatalogTabView
+
+struct CatalogTabView: View {
+    @Environment(ServicesAssembly.self) private var service
+    @State private var viewModel: CatalogViewModel?
+
+    var body: some View {
+        Group {
+            if let viewModel {
+                CatalogView(viewModel: viewModel)
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            if viewModel == nil {
+                viewModel = CatalogViewModel(catalogService: service.catalogService)
+            }
         }
     }
 }

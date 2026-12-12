@@ -7,6 +7,52 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		331DC6BE30B6DF9E008D200A /* Double+ETH.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331DC6BD30B6DF9E008D200A /* Double+ETH.swift */; };
+		331DC6C030B6E2C7008D200A /* CartPaymentPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331DC6BF30B6E2C7008D200A /* CartPaymentPanel.swift */; };
+		33573FB530C565B100E6CE7A /* PaymentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FB430C565B100E6CE7A /* PaymentResponse.swift */; };
+		33573FB730C565F800E6CE7A /* PaymentRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FB630C565F800E6CE7A /* PaymentRequest.swift */; };
+		33573FB930C5773400E6CE7A /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */; };
+		33573FBB30C58E5B00E6CE7A /* PaymentTermsWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */; };
+		336BE9BF30B44B94001975EF /* CartService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9BE30B44B94001975EF /* CartService.swift */; };
+		336BE9C230B58AE2001975EF /* CartViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9C130B58AE2001975EF /* CartViewModel.swift */; };
+		336BE9C530B596ED001975EF /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9C430B596ED001975EF /* RatingView.swift */; };
+		336BE9C730B59996001975EF /* Nft+Mock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9C630B59996001975EF /* Nft+Mock.swift */; };
+		336BE9C930B599BD001975EF /* CartNftCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9C830B599BD001975EF /* CartNftCell.swift */; };
+		336BE9CB30B59CDE001975EF /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9CA30B59CDE001975EF /* CartView.swift */; };
+		336BE9CD30B59D3F001975EF /* CartTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336BE9CC30B59D3F001975EF /* CartTabView.swift */; };
+		33B2B01C30BEE515000613A7 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B01B30BEE515000613A7 /* Currency.swift */; };
+		33B2B01E30BEE52B000613A7 /* CurrenciesRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */; };
+		33B2B02030BEE567000613A7 /* CurrencyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B01F30BEE567000613A7 /* CurrencyService.swift */; };
+		33B2B02230BEFBFD000613A7 /* PaymentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B02130BEFBFD000613A7 /* PaymentViewModel.swift */; };
+		33B2B02430BF012E000613A7 /* PaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B2B02330BF012E000613A7 /* PaymentView.swift */; };
+		7C0BAF0330B36BE1005D2E9F /* AppStorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0BAF0230B36BDD005D2E9F /* AppStorageKeys.swift */; };
+		7C0BAF0530B36C70005D2E9F /* SystemImages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0BAF0430B36C60005D2E9F /* SystemImages.swift */; };
+		7C0BAF0730B3714B005D2E9F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7C0BAF0630B3714B005D2E9F /* Localizable.xcstrings */; };
+		7C5F8DC830AF6A82002147A1 /* CatalogError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5F8DC730AF6A77002147A1 /* CatalogError.swift */; };
+		7C5F8DCA30AF7A01002147A1 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5F8DC930AF79FD002147A1 /* CollectionView.swift */; };
+		7C700D1430AE047A0014EF9F /* NftCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C700D1330AE04740014EF9F /* NftCollection.swift */; };
+		7C700D1630AE04AD0014EF9F /* NftCollectionsRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C700D1530AE04A30014EF9F /* NftCollectionsRequest.swift */; };
+		7C700D1830AE05680014EF9F /* CatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C700D1730AE05620014EF9F /* CatalogService.swift */; };
+		7C700D1F30AE10E20014EF9F /* CatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C700D1E30AE10DC0014EF9F /* CatalogViewModel.swift */; };
+		7C85ED4930B895CD00630348 /* CollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C85ED4830B895BE00630348 /* CollectionViewModel.swift */; };
+		7C85ED5B30B8AE5800630348 /* AuthorWebsiteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C85ED5A30B8AE5000630348 /* AuthorWebsiteView.swift */; };
+		7C85ED5F30B8AFB400630348 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C85ED5E30B8AFB100630348 /* WebView.swift */; };
+		7C85ED6130B8CE3100630348 /* NftCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C85ED6030B8CE2900630348 /* NftCell.swift */; };
+		7C8C3B8B30C9BA9300F56BD8 /* UserProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8C3B8A30C9BA8900F56BD8 /* UserProfileService.swift */; };
+		7C8D6A3A30C1A4560043CB99 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3930C1A44C0043CB99 /* Profile.swift */; };
+		7C8D6A3C30C1A7CB0043CB99 /* ProfileRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */; };
+		7C8D6A3E30C1AC6C0043CB99 /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3D30C1AC620043CB99 /* ProfileService.swift */; };
+		7C8D6A4030C1AF410043CB99 /* NftActionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A3F30C1AF320043CB99 /* NftActionStore.swift */; };
+		7C8D6A4230C1B6D80043CB99 /* ArrayExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */; };
+		7C95702030AEF056000756F4 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95701F30AEF050000756F4 /* CatalogView.swift */; };
+		7C95702230AEF05E000756F4 /* CollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95702130AEF058000756F4 /* CollectionCell.swift */; };
+		7C95702430AF3B50000756F4 /* CatalogSortOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C95702330AF3B47000756F4 /* CatalogSortOption.swift */; };
+		7CAEF2E530B4BEDA00EDAB7F /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CAEF2E430B4BECF00EDAB7F /* User.swift */; };
+		7CAEF2E930B4C4AD00EDAB7F /* UserRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CAEF2E830B4C4A500EDAB7F /* UserRequest.swift */; };
+		7CAEF2EB30B4CC1800EDAB7F /* NftCollectionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CAEF2EA30B4CBEF00EDAB7F /* NftCollectionRequest.swift */; };
+		7CAEF2ED30B4D4D000EDAB7F /* CatalogServiceError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CAEF2EC30B4D4C900EDAB7F /* CatalogServiceError.swift */; };
+		7CE34C9830C0C1260099554F /* Order.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE34C9730C0C1230099554F /* Order.swift */; };
+		7CE34C9A30C0C1AF0099554F /* OrderRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE34C9930C0C1A50099554F /* OrderRequest.swift */; };
 		ABC5E16C2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */; };
 		ABC5E16E2C31F5AF002B4068 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E16D2C31F5AF002B4068 /* ContentView.swift */; };
 		ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E16F2C31F5AF002B4068 /* Assets.xcassets */; };
@@ -26,7 +72,6 @@
 		ABC5E1B22C31FBD4002B4068 /* ExampleRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1B12C31FBD4002B4068 /* ExampleRequest.swift */; };
 		ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1B42C31FC57002B4068 /* TabBarView.swift */; };
 		ABC5E1B72C31FC70002B4068 /* ServicesAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */; };
-		ABC5E1B92C31FD51002B4068 /* TestCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1B82C31FD51002B4068 /* TestCatalogView.swift */; };
 		ABC5E1CB2C3203FC002B4068 /* NftDetailCellModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1CA2C3203FC002B4068 /* NftDetailCellModel.swift */; };
 		ABC5E1CD2C32040C002B4068 /* NftImageCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1CC2C32040C002B4068 /* NftImageCollectionViewCell.swift */; };
 		ABC5E1CF2C32041D002B4068 /* NftDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1CE2C32041D002B4068 /* NftDetailViewController.swift */; };
@@ -41,7 +86,35 @@
 		ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1E32C32055B002B4068 /* ErrorView.swift */; };
 		ABC5E1E62C320585002B4068 /* LinePageControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1E52C320585002B4068 /* LinePageControl.swift */; };
 		ABC5E1E82C320610002B4068 /* NftDetailBridgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */; };
-		ABC5E1EB2C32084F002B4068 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E1E92C32084F002B4068 /* Localizable.strings */; };
+		C0E717BA30C85DDE00A85061 /* ProfileMenuRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717B730C85DDE00A85061 /* ProfileMenuRow.swift */; };
+		C0E717BB30C85DDE00A85061 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717B630C85DDE00A85061 /* EditProfileView.swift */; };
+		C0E717BC30C85DDE00A85061 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717B830C85DDE00A85061 /* ProfileView.swift */; };
+		C0E717BF30C85E0100A85061 /* ProfileModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717BD30C85E0100A85061 /* ProfileModel.swift */; };
+		C0E717E330C8619A00A85061 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717E130C8616600A85061 /* ProfileViewModel.swift */; };
+		C0E717E430C8619E00A85061 /* MyNftViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717E030C8616600A85061 /* MyNftViewModel.swift */; };
+		C0E717E530C861A300A85061 /* FavoritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717DF30C8616600A85061 /* FavoritesViewModel.swift */; };
+		C0E717E630C861A800A85061 /* EditProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717DE30C8616600A85061 /* EditProfileViewModel.swift */; };
+		C0E717E830C861DB00A85061 /* GetNftsRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717E730C861DB00A85061 /* GetNftsRequest.swift */; };
+		C0E717F030C862BA00A85061 /* MyNftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EB30C862BA00A85061 /* MyNftView.swift */; };
+		C0E717F130C862BA00A85061 /* FavoritesNftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717ED30C862BA00A85061 /* FavoritesNftView.swift */; };
+		C0E717F230C862BA00A85061 /* MyNftCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EE30C862BA00A85061 /* MyNftCell.swift */; };
+		C0E717F330C862BA00A85061 /* FavoriteNftCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E717EC30C862BA00A85061 /* FavoriteNftCardView.swift */; };
+		F17E9D3C452A4DD49EA10011 /* StatisticsUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */; };
+		F17E9D3C452A4DD49EA10012 /* UsersListRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */; };
+		F17E9D3C452A4DD49EA10013 /* UsersService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10003 /* UsersService.swift */; };
+		F17E9D3C452A4DD49EA10014 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10004 /* StatisticsView.swift */; };
+		F17E9D3C452A4DD49EA10015 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10005 /* StatisticsViewModel.swift */; };
+		F17E9D3C452A4DD49EA10016 /* UserByIdRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */; };
+		F17E9D3C452A4DD49EA10017 /* StatisticsUserDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */; };
+		F17E9D3C452A4DD49EA10018 /* StatisticsUserDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */; };
+		F17E9D3C452A4DD49EA1001A /* StatisticsCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */; };
+		F17E9D3C452A4DD49EA1001B /* StatisticsCollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */; };
+		F17E9D3C452A4DD49EA10025 /* OrderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10026 /* OrderService.swift */; };
+		F17E9D3C452A4DD49EA10037 /* OrderServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10027 /* OrderServiceProtocol.swift */; };
+		F17E9D3C452A4DD49EA10038 /* OrderServiceError.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */; };
+		F17E9D3C452A4DD49EA10039 /* StatisticsCollectionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */; };
+		F17E9D3C452A4DD49EA1003A /* StatisticsCollectionUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */; };
+		F17E9D3C452A4DD49EA1003B /* StatisticsCollectionUpdateState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +135,52 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		331DC6BD30B6DF9E008D200A /* Double+ETH.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+ETH.swift"; sourceTree = "<group>"; };
+		331DC6BF30B6E2C7008D200A /* CartPaymentPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartPaymentPanel.swift; sourceTree = "<group>"; };
+		33573FB430C565B100E6CE7A /* PaymentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentResponse.swift; sourceTree = "<group>"; };
+		33573FB630C565F800E6CE7A /* PaymentRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentRequest.swift; sourceTree = "<group>"; };
+		33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSuccessView.swift; sourceTree = "<group>"; };
+		33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentTermsWebView.swift; sourceTree = "<group>"; };
+		336BE9BE30B44B94001975EF /* CartService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartService.swift; sourceTree = "<group>"; };
+		336BE9C130B58AE2001975EF /* CartViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartViewModel.swift; sourceTree = "<group>"; };
+		336BE9C430B596ED001975EF /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
+		336BE9C630B59996001975EF /* Nft+Mock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Nft+Mock.swift"; sourceTree = "<group>"; };
+		336BE9C830B599BD001975EF /* CartNftCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartNftCell.swift; sourceTree = "<group>"; };
+		336BE9CA30B59CDE001975EF /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
+		336BE9CC30B59D3F001975EF /* CartTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartTabView.swift; sourceTree = "<group>"; };
+		33B2B01B30BEE515000613A7 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
+		33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrenciesRequest.swift; sourceTree = "<group>"; };
+		33B2B01F30BEE567000613A7 /* CurrencyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyService.swift; sourceTree = "<group>"; };
+		33B2B02130BEFBFD000613A7 /* PaymentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentViewModel.swift; sourceTree = "<group>"; };
+		33B2B02330BF012E000613A7 /* PaymentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentView.swift; sourceTree = "<group>"; };
+		7C0BAF0230B36BDD005D2E9F /* AppStorageKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageKeys.swift; sourceTree = "<group>"; };
+		7C0BAF0430B36C60005D2E9F /* SystemImages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemImages.swift; sourceTree = "<group>"; };
+		7C0BAF0630B3714B005D2E9F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		7C5F8DC730AF6A77002147A1 /* CatalogError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogError.swift; sourceTree = "<group>"; };
+		7C5F8DC930AF79FD002147A1 /* CollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionView.swift; sourceTree = "<group>"; };
+		7C700D1330AE04740014EF9F /* NftCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftCollection.swift; sourceTree = "<group>"; };
+		7C700D1530AE04A30014EF9F /* NftCollectionsRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftCollectionsRequest.swift; sourceTree = "<group>"; };
+		7C700D1730AE05620014EF9F /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogService.swift; sourceTree = "<group>"; };
+		7C700D1E30AE10DC0014EF9F /* CatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModel.swift; sourceTree = "<group>"; };
+		7C85ED4830B895BE00630348 /* CollectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModel.swift; sourceTree = "<group>"; };
+		7C85ED5A30B8AE5000630348 /* AuthorWebsiteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorWebsiteView.swift; sourceTree = "<group>"; };
+		7C85ED5E30B8AFB100630348 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
+		7C85ED6030B8CE2900630348 /* NftCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftCell.swift; sourceTree = "<group>"; };
+		7C8C3B8A30C9BA8900F56BD8 /* UserProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileService.swift; sourceTree = "<group>"; };
+		7C8D6A3930C1A44C0043CB99 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequest.swift; sourceTree = "<group>"; };
+		7C8D6A3D30C1AC620043CB99 /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
+		7C8D6A3F30C1AF320043CB99 /* NftActionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftActionStore.swift; sourceTree = "<group>"; };
+		7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrayExtension.swift; sourceTree = "<group>"; };
+		7C95701F30AEF050000756F4 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		7C95702130AEF058000756F4 /* CollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionCell.swift; sourceTree = "<group>"; };
+		7C95702330AF3B47000756F4 /* CatalogSortOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSortOption.swift; sourceTree = "<group>"; };
+		7CAEF2E430B4BECF00EDAB7F /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		7CAEF2E830B4C4A500EDAB7F /* UserRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRequest.swift; sourceTree = "<group>"; };
+		7CAEF2EA30B4CBEF00EDAB7F /* NftCollectionRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftCollectionRequest.swift; sourceTree = "<group>"; };
+		7CAEF2EC30B4D4C900EDAB7F /* CatalogServiceError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogServiceError.swift; sourceTree = "<group>"; };
+		7CE34C9730C0C1230099554F /* Order.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Order.swift; sourceTree = "<group>"; };
+		7CE34C9930C0C1A50099554F /* OrderRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderRequest.swift; sourceTree = "<group>"; };
 		ABC5E1682C31F5AF002B4068 /* iOS-FakeNFT-Extended.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "iOS-FakeNFT-Extended.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS_FakeNFT_ExtendedApp.swift; sourceTree = "<group>"; };
 		ABC5E16D2C31F5AF002B4068 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -84,7 +203,6 @@
 		ABC5E1B12C31FBD4002B4068 /* ExampleRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleRequest.swift; sourceTree = "<group>"; };
 		ABC5E1B42C31FC57002B4068 /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
 		ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesAssembly.swift; sourceTree = "<group>"; };
-		ABC5E1B82C31FD51002B4068 /* TestCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestCatalogView.swift; sourceTree = "<group>"; };
 		ABC5E1CA2C3203FC002B4068 /* NftDetailCellModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftDetailCellModel.swift; sourceTree = "<group>"; };
 		ABC5E1CC2C32040C002B4068 /* NftImageCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftImageCollectionViewCell.swift; sourceTree = "<group>"; };
 		ABC5E1CE2C32041D002B4068 /* NftDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftDetailViewController.swift; sourceTree = "<group>"; };
@@ -97,7 +215,35 @@
 		ABC5E1E32C32055B002B4068 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
 		ABC5E1E52C320585002B4068 /* LinePageControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinePageControl.swift; sourceTree = "<group>"; };
 		ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftDetailBridgeView.swift; sourceTree = "<group>"; };
-		ABC5E1EA2C32084F002B4068 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		C0E717B630C85DDE00A85061 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
+		C0E717B730C85DDE00A85061 /* ProfileMenuRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMenuRow.swift; sourceTree = "<group>"; };
+		C0E717B830C85DDE00A85061 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		C0E717BD30C85E0100A85061 /* ProfileModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileModel.swift; sourceTree = "<group>"; };
+		C0E717DE30C8616600A85061 /* EditProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileViewModel.swift; sourceTree = "<group>"; };
+		C0E717DF30C8616600A85061 /* FavoritesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewModel.swift; sourceTree = "<group>"; };
+		C0E717E030C8616600A85061 /* MyNftViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftViewModel.swift; sourceTree = "<group>"; };
+		C0E717E130C8616600A85061 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		C0E717E730C861DB00A85061 /* GetNftsRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNftsRequest.swift; sourceTree = "<group>"; };
+		C0E717EB30C862BA00A85061 /* MyNftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftView.swift; sourceTree = "<group>"; };
+		C0E717EC30C862BA00A85061 /* FavoriteNftCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteNftCardView.swift; sourceTree = "<group>"; };
+		C0E717ED30C862BA00A85061 /* FavoritesNftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesNftView.swift; sourceTree = "<group>"; };
+		C0E717EE30C862BA00A85061 /* MyNftCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftCell.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsUser.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsersListRequest.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10003 /* UsersService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsersService.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10004 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10005 /* StatisticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModel.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserByIdRequest.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsUserDetailsView.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsUserDetailsViewModel.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionView.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionViewModel.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10026 /* OrderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderService.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10027 /* OrderServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderServiceProtocol.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderServiceError.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionState.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionUpdate.swift; sourceTree = "<group>"; };
+		F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCollectionUpdateState.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -127,6 +273,108 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		336BE9C330B59690001975EF /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				336BE9C830B599BD001975EF /* CartNftCell.swift */,
+				331DC6BF30B6E2C7008D200A /* CartPaymentPanel.swift */,
+				336BE9CC30B59D3F001975EF /* CartTabView.swift */,
+				336BE9CA30B59CDE001975EF /* CartView.swift */,
+				33573FB830C5773400E6CE7A /* PaymentSuccessView.swift */,
+				33573FBA30C58E5B00E6CE7A /* PaymentTermsWebView.swift */,
+				33B2B02330BF012E000613A7 /* PaymentView.swift */,
+				336BE9C430B596ED001975EF /* RatingView.swift */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		7C0BAF0130B36BB9005D2E9F /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				7C0BAF0230B36BDD005D2E9F /* AppStorageKeys.swift */,
+				7C8D6A4130C1B6CC0043CB99 /* ArrayExtension.swift */,
+				7C0BAF0430B36C60005D2E9F /* SystemImages.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		7C700D1D30AE109D0014EF9F /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				7CD0C19830C9EB4E007BBEED /* Cart */,
+				7CD0C19730C9EB3E007BBEED /* Catalog */,
+				C0E717E230C8616600A85061 /* Profile */,
+				7CD0C19A30C9EC60007BBEED /* Statistics */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		7C85ED6430B8CE4000630348 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				7C95702130AEF058000756F4 /* CollectionCell.swift */,
+				7C85ED6030B8CE2900630348 /* NftCell.swift */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		7C95701E30AEF00A000756F4 /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				7C95701F30AEF050000756F4 /* CatalogView.swift */,
+				7C85ED6430B8CE4000630348 /* Cell */,
+				7C5F8DC930AF79FD002147A1 /* CollectionView.swift */,
+			);
+			path = Catalog;
+			sourceTree = "<group>";
+		};
+		7CD0C19730C9EB3E007BBEED /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				7C700D1E30AE10DC0014EF9F /* CatalogViewModel.swift */,
+				7C85ED4830B895BE00630348 /* CollectionViewModel.swift */,
+			);
+			path = Catalog;
+			sourceTree = "<group>";
+		};
+		7CD0C19830C9EB4E007BBEED /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				336BE9C130B58AE2001975EF /* CartViewModel.swift */,
+				33B2B02130BEFBFD000613A7 /* PaymentViewModel.swift */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		7CD0C19930C9EC1B007BBEED /* WebView */ = {
+			isa = PBXGroup;
+			children = (
+				7C85ED5A30B8AE5000630348 /* AuthorWebsiteView.swift */,
+				7C85ED5E30B8AFB100630348 /* WebView.swift */,
+			);
+			path = WebView;
+			sourceTree = "<group>";
+		};
+		7CD0C19A30C9EC60007BBEED /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA1000B /* StatisticsCollectionViewModel.swift */,
+				F17E9D3C452A4DD49EA10005 /* StatisticsViewModel.swift */,
+				F17E9D3C452A4DD49EA10008 /* StatisticsUserDetailsViewModel.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
+		7CD0C19B30C9EC9A007BBEED /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA10029 /* StatisticsCollectionState.swift */,
+				F17E9D3C452A4DD49EA1002A /* StatisticsCollectionUpdate.swift */,
+				F17E9D3C452A4DD49EA1002B /* StatisticsCollectionUpdateState.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
 		ABC5E15F2C31F5AF002B4068 = {
 			isa = PBXGroup;
 			children = (
@@ -151,12 +399,14 @@
 			isa = PBXGroup;
 			children = (
 				ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */,
-				ABC5E1E92C32084F002B4068 /* Localizable.strings */,
+				7C0BAF0630B3714B005D2E9F /* Localizable.xcstrings */,
 				ABC5E1952C31F64A002B4068 /* DesignSystem */,
 				ABC5E19A2C31F687002B4068 /* Foundation */,
+				7C0BAF0130B36BB9005D2E9F /* Helpers */,
 				ABC5E19E2C31F6C1002B4068 /* Models */,
 				ABC5E1A92C31FABA002B4068 /* Services */,
 				ABC5E1B32C31FC03002B4068 /* UI */,
+				7C700D1D30AE109D0014EF9F /* ViewModels */,
 				ABC5E16F2C31F5AF002B4068 /* Assets.xcassets */,
 				ABC5E1712C31F5AF002B4068 /* Preview Content */,
 			);
@@ -167,6 +417,7 @@
 			isa = PBXGroup;
 			children = (
 				ABC5E1722C31F5AF002B4068 /* Preview Assets.xcassets */,
+				336BE9C630B59996001975EF /* Nft+Mock.swift */,
 			);
 			path = "Preview Content";
 			sourceTree = "<group>";
@@ -202,6 +453,7 @@
 				ABC5E19B2C31F69C002B4068 /* MemoryStorage */,
 				ABC5E1A22C31F7E8002B4068 /* NetworkClient */,
 				ABC5E1A72C31FA90002B4068 /* DateFormatters+Presets.swift */,
+				331DC6BD30B6DF9E008D200A /* Double+ETH.swift */,
 			);
 			path = Foundation;
 			sourceTree = "<group>";
@@ -209,6 +461,7 @@
 		ABC5E19B2C31F69C002B4068 /* MemoryStorage */ = {
 			isa = PBXGroup;
 			children = (
+				7C8D6A3F30C1AF320043CB99 /* NftActionStore.swift */,
 				ABC5E19C2C31F6A6002B4068 /* NftStorage.swift */,
 			);
 			path = MemoryStorage;
@@ -218,6 +471,9 @@
 			isa = PBXGroup;
 			children = (
 				ABC5E19F2C31F6CB002B4068 /* Network */,
+				C0E717BE30C85E0100A85061 /* Profile */,
+				7CD0C19B30C9EC9A007BBEED /* Statistics */,
+				7C95702330AF3B47000756F4 /* CatalogSortOption.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -225,7 +481,16 @@
 		ABC5E19F2C31F6CB002B4068 /* Network */ = {
 			isa = PBXGroup;
 			children = (
+				7C5F8DC730AF6A77002147A1 /* CatalogError.swift */,
+				7CAEF2EC30B4D4C900EDAB7F /* CatalogServiceError.swift */,
+				33B2B01B30BEE515000613A7 /* Currency.swift */,
 				ABC5E1A02C31F6D7002B4068 /* Nft.swift */,
+				7C700D1330AE04740014EF9F /* NftCollection.swift */,
+				7CE34C9730C0C1230099554F /* Order.swift */,
+				33573FB430C565B100E6CE7A /* PaymentResponse.swift */,
+				7C8D6A3930C1A44C0043CB99 /* Profile.swift */,
+				F17E9D3C452A4DD49EA10001 /* StatisticsUser.swift */,
+				7CAEF2E430B4BECF00EDAB7F /* User.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -242,9 +507,16 @@
 		ABC5E1A92C31FABA002B4068 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				F17E9D3C452A4DD49EA10041 /* Order */,
 				ABC5E1AC2C31FB6C002B4068 /* Requests */,
+				336BE9BE30B44B94001975EF /* CartService.swift */,
+				7C700D1730AE05620014EF9F /* CatalogService.swift */,
+				33B2B01F30BEE567000613A7 /* CurrencyService.swift */,
 				ABC5E1AA2C31FACD002B4068 /* NftService.swift */,
+				7C8D6A3D30C1AC620043CB99 /* ProfileService.swift */,
 				ABC5E1B62C31FC70002B4068 /* ServicesAssembly.swift */,
+				7C8C3B8A30C9BA8900F56BD8 /* UserProfileService.swift */,
+				F17E9D3C452A4DD49EA10003 /* UsersService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -252,9 +524,19 @@
 		ABC5E1AC2C31FB6C002B4068 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				33B2B01D30BEE52B000613A7 /* CurrenciesRequest.swift */,
 				ABC5E1B12C31FBD4002B4068 /* ExampleRequest.swift */,
+				C0E717E730C861DB00A85061 /* GetNftsRequest.swift */,
 				ABC5E1AD2C31FB7F002B4068 /* NftByIdRequest.swift */,
+				7CAEF2EA30B4CBEF00EDAB7F /* NftCollectionRequest.swift */,
+				7C700D1530AE04A30014EF9F /* NftCollectionsRequest.swift */,
+				7CE34C9930C0C1A50099554F /* OrderRequest.swift */,
+				33573FB630C565F800E6CE7A /* PaymentRequest.swift */,
+				7C8D6A3B30C1A7C30043CB99 /* ProfileRequest.swift */,
 				ABC5E1AF2C31FB90002B4068 /* RequestConstants.swift */,
+				7CAEF2E830B4C4A500EDAB7F /* UserRequest.swift */,
+				F17E9D3C452A4DD49EA10006 /* UserByIdRequest.swift */,
+				F17E9D3C452A4DD49EA10002 /* UsersListRequest.swift */,
 			);
 			path = Requests;
 			sourceTree = "<group>";
@@ -262,11 +544,16 @@
 		ABC5E1B32C31FC03002B4068 /* UI */ = {
 			isa = PBXGroup;
 			children = (
-				ABC5E16D2C31F5AF002B4068 /* ContentView.swift */,
-				ABC5E1B42C31FC57002B4068 /* TabBarView.swift */,
-				ABC5E1B82C31FD51002B4068 /* TestCatalogView.swift */,
-				ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */,
+				7C95701E30AEF00A000756F4 /* Catalog */,
+				336BE9C330B59690001975EF /* Cart */,
+				C0E717EF30C862BA00A85061 /* Nft */,
 				ABC5E1C82C3203E9002B4068 /* NftDetails */,
+				C0E717B930C85DDE00A85061 /* Profile */,
+				F17E9D3C452A4DD49EA10021 /* Statistics */,
+				7CD0C19930C9EC1B007BBEED /* WebView */,
+				ABC5E16D2C31F5AF002B4068 /* ContentView.swift */,
+				ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */,
+				ABC5E1B42C31FC57002B4068 /* TabBarView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -276,10 +563,10 @@
 			children = (
 				ABC5E1D92C3204C7002B4068 /* Common */,
 				ABC5E1C92C3203F2002B4068 /* Cell */,
-				ABC5E1CE2C32041D002B4068 /* NftDetailViewController.swift */,
-				ABC5E1D02C32042C002B4068 /* NftDetailPresenter.swift */,
 				ABC5E1D22C320438002B4068 /* NftDetailAssembly.swift */,
 				ABC5E1D42C320446002B4068 /* NftDetailInput.swift */,
+				ABC5E1D02C32042C002B4068 /* NftDetailPresenter.swift */,
+				ABC5E1CE2C32041D002B4068 /* NftDetailViewController.swift */,
 			);
 			path = NftDetails;
 			sourceTree = "<group>";
@@ -296,13 +583,73 @@
 		ABC5E1D92C3204C7002B4068 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				ABC5E1DA2C3204CE002B4068 /* UIView+Constraints.swift */,
 				ABC5E1DC2C3204DC002B4068 /* CellsReusingUtils.swift */,
-				ABC5E1DE2C3204FB002B4068 /* LoadingView.swift */,
 				ABC5E1E32C32055B002B4068 /* ErrorView.swift */,
 				ABC5E1E52C320585002B4068 /* LinePageControl.swift */,
+				ABC5E1DE2C3204FB002B4068 /* LoadingView.swift */,
+				ABC5E1DA2C3204CE002B4068 /* UIView+Constraints.swift */,
 			);
 			path = Common;
+			sourceTree = "<group>";
+		};
+		C0E717B930C85DDE00A85061 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				C0E717B630C85DDE00A85061 /* EditProfileView.swift */,
+				C0E717B730C85DDE00A85061 /* ProfileMenuRow.swift */,
+				C0E717B830C85DDE00A85061 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		C0E717BE30C85E0100A85061 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				C0E717BD30C85E0100A85061 /* ProfileModel.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		C0E717E230C8616600A85061 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				C0E717DE30C8616600A85061 /* EditProfileViewModel.swift */,
+				C0E717DF30C8616600A85061 /* FavoritesViewModel.swift */,
+				C0E717E030C8616600A85061 /* MyNftViewModel.swift */,
+				C0E717E130C8616600A85061 /* ProfileViewModel.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		C0E717EF30C862BA00A85061 /* Nft */ = {
+			isa = PBXGroup;
+			children = (
+				C0E717EC30C862BA00A85061 /* FavoriteNftCardView.swift */,
+				C0E717ED30C862BA00A85061 /* FavoritesNftView.swift */,
+				C0E717EE30C862BA00A85061 /* MyNftCell.swift */,
+				C0E717EB30C862BA00A85061 /* MyNftView.swift */,
+			);
+			path = Nft;
+			sourceTree = "<group>";
+		};
+		F17E9D3C452A4DD49EA10021 /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA1000A /* StatisticsCollectionView.swift */,
+				F17E9D3C452A4DD49EA10007 /* StatisticsUserDetailsView.swift */,
+				F17E9D3C452A4DD49EA10004 /* StatisticsView.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
+		F17E9D3C452A4DD49EA10041 /* Order */ = {
+			isa = PBXGroup;
+			children = (
+				F17E9D3C452A4DD49EA10026 /* OrderService.swift */,
+				F17E9D3C452A4DD49EA10027 /* OrderServiceProtocol.swift */,
+				F17E9D3C452A4DD49EA10028 /* OrderServiceError.swift */,
+			);
+			path = Order;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -418,7 +765,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ABC5E1732C31F5AF002B4068 /* Preview Assets.xcassets in Resources */,
-				ABC5E1EB2C32084F002B4068 /* Localizable.strings in Resources */,
+				7C0BAF0730B3714B005D2E9F /* Localizable.xcstrings in Resources */,
 				ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -444,34 +791,107 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7CAEF2ED30B4D4D000EDAB7F /* CatalogServiceError.swift in Sources */,
+				7C5F8DC830AF6A82002147A1 /* CatalogError.swift in Sources */,
+				7C700D1830AE05680014EF9F /* CatalogService.swift in Sources */,
 				ABC5E1992C31F666002B4068 /* Fonts.swift in Sources */,
+				7C85ED4930B895CD00630348 /* CollectionViewModel.swift in Sources */,
+				7C8D6A3E30C1AC6C0043CB99 /* ProfileService.swift in Sources */,
+				331DC6C030B6E2C7008D200A /* CartPaymentPanel.swift in Sources */,
 				ABC5E1CF2C32041D002B4068 /* NftDetailViewController.swift in Sources */,
+				7C85ED5F30B8AFB400630348 /* WebView.swift in Sources */,
 				ABC5E1B72C31FC70002B4068 /* ServicesAssembly.swift in Sources */,
+				7C8D6A4230C1B6D80043CB99 /* ArrayExtension.swift in Sources */,
 				ABC5E19D2C31F6A6002B4068 /* NftStorage.swift in Sources */,
+				7C0BAF0330B36BE1005D2E9F /* AppStorageKeys.swift in Sources */,
 				ABC5E1E82C320610002B4068 /* NftDetailBridgeView.swift in Sources */,
 				ABC5E1E62C320585002B4068 /* LinePageControl.swift in Sources */,
+				7C95702030AEF056000756F4 /* CatalogView.swift in Sources */,
 				ABC5E1DD2C3204DC002B4068 /* CellsReusingUtils.swift in Sources */,
+				336BE9BF30B44B94001975EF /* CartService.swift in Sources */,
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
+				7CE34C9830C0C1260099554F /* Order.swift in Sources */,
+				7C0BAF0530B36C70005D2E9F /* SystemImages.swift in Sources */,
+				F17E9D3C452A4DD49EA10011 /* StatisticsUser.swift in Sources */,
+				F17E9D3C452A4DD49EA10012 /* UsersListRequest.swift in Sources */,
+				F17E9D3C452A4DD49EA10013 /* UsersService.swift in Sources */,
+				C0E717F030C862BA00A85061 /* MyNftView.swift in Sources */,
+				C0E717F130C862BA00A85061 /* FavoritesNftView.swift in Sources */,
+				7C8C3B8B30C9BA9300F56BD8 /* UserProfileService.swift in Sources */,
+				C0E717F230C862BA00A85061 /* MyNftCell.swift in Sources */,
+				C0E717F330C862BA00A85061 /* FavoriteNftCardView.swift in Sources */,
+				F17E9D3C452A4DD49EA10014 /* StatisticsView.swift in Sources */,
+				F17E9D3C452A4DD49EA10015 /* StatisticsViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA10016 /* UserByIdRequest.swift in Sources */,
+				F17E9D3C452A4DD49EA10017 /* StatisticsUserDetailsView.swift in Sources */,
+				F17E9D3C452A4DD49EA10018 /* StatisticsUserDetailsViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA1001A /* StatisticsCollectionView.swift in Sources */,
+				C0E717E530C861A300A85061 /* FavoritesViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA1001B /* StatisticsCollectionViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA10025 /* OrderService.swift in Sources */,
+				C0E717BF30C85E0100A85061 /* ProfileModel.swift in Sources */,
+				F17E9D3C452A4DD49EA10037 /* OrderServiceProtocol.swift in Sources */,
+				F17E9D3C452A4DD49EA10038 /* OrderServiceError.swift in Sources */,
+				C0E717BA30C85DDE00A85061 /* ProfileMenuRow.swift in Sources */,
+				C0E717E330C8619A00A85061 /* ProfileViewModel.swift in Sources */,
+				C0E717BB30C85DDE00A85061 /* EditProfileView.swift in Sources */,
+				C0E717BC30C85DDE00A85061 /* ProfileView.swift in Sources */,
+				F17E9D3C452A4DD49EA10039 /* StatisticsCollectionState.swift in Sources */,
+				C0E717E630C861A800A85061 /* EditProfileViewModel.swift in Sources */,
+				C0E717E830C861DB00A85061 /* GetNftsRequest.swift in Sources */,
+				C0E717E430C8619E00A85061 /* MyNftViewModel.swift in Sources */,
+				F17E9D3C452A4DD49EA1003A /* StatisticsCollectionUpdate.swift in Sources */,
+				F17E9D3C452A4DD49EA1003B /* StatisticsCollectionUpdateState.swift in Sources */,
+				33B2B01E30BEE52B000613A7 /* CurrenciesRequest.swift in Sources */,
 				ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */,
+				7C95702230AEF05E000756F4 /* CollectionCell.swift in Sources */,
 				ABC5E1A62C31F815002B4068 /* NetworkRequest.swift in Sources */,
+				33B2B01C30BEE515000613A7 /* Currency.swift in Sources */,
+				336BE9C530B596ED001975EF /* RatingView.swift in Sources */,
 				ABC5E1D52C320446002B4068 /* NftDetailInput.swift in Sources */,
 				ABC5E16E2C31F5AF002B4068 /* ContentView.swift in Sources */,
-				ABC5E1B92C31FD51002B4068 /* TestCatalogView.swift in Sources */,
+				7C700D1430AE047A0014EF9F /* NftCollection.swift in Sources */,
 				ABC5E1DF2C3204FB002B4068 /* LoadingView.swift in Sources */,
+				7C5F8DCA30AF7A01002147A1 /* CollectionView.swift in Sources */,
+				7C85ED5B30B8AE5800630348 /* AuthorWebsiteView.swift in Sources */,
 				ABC5E1972C31F656002B4068 /* Colors.swift in Sources */,
+				7CAEF2EB30B4CC1800EDAB7F /* NftCollectionRequest.swift in Sources */,
 				ABC5E1A42C31F800002B4068 /* NetworkClient.swift in Sources */,
+				33573FBB30C58E5B00E6CE7A /* PaymentTermsWebView.swift in Sources */,
 				ABC5E1D32C320438002B4068 /* NftDetailAssembly.swift in Sources */,
 				ABC5E1A12C31F6D7002B4068 /* Nft.swift in Sources */,
+				7CAEF2E930B4C4AD00EDAB7F /* UserRequest.swift in Sources */,
 				ABC5E1AE2C31FB7F002B4068 /* NftByIdRequest.swift in Sources */,
+				7C85ED6130B8CE3100630348 /* NftCell.swift in Sources */,
+				7CE34C9A30C0C1AF0099554F /* OrderRequest.swift in Sources */,
+				7C8D6A3C30C1A7CB0043CB99 /* ProfileRequest.swift in Sources */,
+				7CAEF2E530B4BEDA00EDAB7F /* User.swift in Sources */,
+				336BE9CB30B59CDE001975EF /* CartView.swift in Sources */,
+				33573FB530C565B100E6CE7A /* PaymentResponse.swift in Sources */,
 				ABC5E1DB2C3204CE002B4068 /* UIView+Constraints.swift in Sources */,
+				336BE9C230B58AE2001975EF /* CartViewModel.swift in Sources */,
+				336BE9CD30B59D3F001975EF /* CartTabView.swift in Sources */,
+				33B2B02430BF012E000613A7 /* PaymentView.swift in Sources */,
 				ABC5E16C2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift in Sources */,
+				33B2B02030BEE567000613A7 /* CurrencyService.swift in Sources */,
+				336BE9C730B59996001975EF /* Nft+Mock.swift in Sources */,
 				ABC5E1CB2C3203FC002B4068 /* NftDetailCellModel.swift in Sources */,
+				7C700D1F30AE10E20014EF9F /* CatalogViewModel.swift in Sources */,
+				7C8D6A3A30C1A4560043CB99 /* Profile.swift in Sources */,
+				336BE9C930B599BD001975EF /* CartNftCell.swift in Sources */,
+				33573FB930C5773400E6CE7A /* PaymentSuccessView.swift in Sources */,
 				ABC5E1AB2C31FACD002B4068 /* NftService.swift in Sources */,
+				7C8D6A4030C1AF410043CB99 /* NftActionStore.swift in Sources */,
 				ABC5E1B22C31FBD4002B4068 /* ExampleRequest.swift in Sources */,
 				ABC5E1CD2C32040C002B4068 /* NftImageCollectionViewCell.swift in Sources */,
 				ABC5E1A82C31FA90002B4068 /* DateFormatters+Presets.swift in Sources */,
+				7C95702430AF3B50000756F4 /* CatalogSortOption.swift in Sources */,
+				331DC6BE30B6DF9E008D200A /* Double+ETH.swift in Sources */,
+				33573FB730C565F800E6CE7A /* PaymentRequest.swift in Sources */,
 				ABC5E1D12C32042C002B4068 /* NftDetailPresenter.swift in Sources */,
+				7C700D1630AE04AD0014EF9F /* NftCollectionsRequest.swift in Sources */,
 				ABC5E1B02C31FB90002B4068 /* RequestConstants.swift in Sources */,
+				33B2B02230BEFBFD000613A7 /* PaymentViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -505,17 +925,6 @@
 			targetProxy = ABC5E1832C31F5B0002B4068 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin PBXVariantGroup section */
-		ABC5E1E92C32084F002B4068 /* Localizable.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				ABC5E1EA2C32084F002B4068 /* en */,
-			);
-			name = Localizable.strings;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		ABC5E18A2C31F5B0002B4068 /* Debug */ = {
@@ -577,6 +986,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -633,6 +1043,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -647,6 +1058,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"iOS-FakeNFT-Extended/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -675,6 +1087,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"iOS-FakeNFT-Extended/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
